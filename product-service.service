@@ -1,0 +1,10 @@
+[Unit]
+Description=webserver Daemon
+
+[Service]
+ExecStart=/usr/bin/java -jar /root/sample/ProductService.jar >/root/sample/product-service-logs/productservice.log
+User=root
+
+[Install]
+WantedBy=multi-user.target
+
