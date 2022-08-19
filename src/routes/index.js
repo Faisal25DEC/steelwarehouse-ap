@@ -135,9 +135,9 @@ export default function Router() {
         { path: 'coil/settings', element:  <CoilSettings /> },
         { path: 'appUser/list', element:  <CoilSettings /> },
         { path: 'org/companies', element:  <Company/> },
-        { path: 'org/departments', element:  <Department/> } ,
-        { path: 'org/designation', element:  <Designation/> } ,
-        { path: 'org/employees', element:  <Employee/> },  
+        { path: 'org/departments', element:  <Company/> } ,
+        { path: 'org/designation', element: <Company/> } ,
+        { path: 'org/employees', element:  <Company/> },  
       ]
     },
     // {
@@ -190,9 +190,9 @@ const NewSaleOrder = Loadable(lazy(() => import('../pages/sale/NewSaleOrder')));
 
 // Admin 
 const Company = Loadable(lazy(() => import('../pages/org/Company')));
-const Department = Loadable(lazy(() => import('../pages/org/Department')));
-const Designation = Loadable(lazy(() => import('../pages/org/Designation')));
-const Employee = Loadable(lazy(() => import('../pages/org/Employee')));
+// const Department = Loadable(lazy(() => import('../org/Department')));
+// const Designation = Loadable(lazy(() => import('../194/org/Designation')));
+// const Employee = Loadable(lazy(() => import('../pages/org/Employee')));
 
 // INVOICE
 const InvoiceList = Loadable(lazy(() => import('../pages/dashboard/InvoiceList')));

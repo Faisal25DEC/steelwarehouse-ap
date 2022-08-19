@@ -29,7 +29,7 @@ export default function Company() {
         <>
             <Page title="Item: List">
                 <Container maxWidth={themeStretch ? false : 'lg'}>
-                    ss
+                    Working on this
                 </Container>
             </Page>
         </>

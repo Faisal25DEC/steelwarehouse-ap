@@ -63,8 +63,8 @@ import CoilSettingTableRow from './CoilSettingTableRow';
 const TABLE_HEAD = [
   { id: 'name', label: 'Company Name', align: 'left' },
   { id: 'id', label: 'Company ID', align: 'left' },
-  { id: 'series', label: 'Coil Series', align: 'left' },
-  { id: 'value', label: 'Coil Number', align: 'left' }
+  { id: 'series', label: 'Current Coil Series', align: 'left' },
+  { id: 'value', label: 'Next Coil Number', align: 'left' }
 ];
 
 // ----------------------------------------------------------------------
@@ -113,9 +113,7 @@ export default function CoilNo() {
       const response = await axios.put('coil/companies/coilno', data);
       if (response.status === 200) {
         enqueueSnackbar("Coil Number updated successfully!")
-
         handleClose();
-
       } else {
         enqueueSnackbar("Error while updating Coil Number details..", {
           variant: 'error',
