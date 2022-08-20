@@ -1,8 +1,9 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice } from "@reduxjs/toolkit";
+import { func } from "prop-types";
 // utils
-import axios from '../../utils/axios';
+import axios from "../../utils/axios";
 //
-import { dispatch } from '../store';
+import { dispatch } from "../store";
 
 const initialState = {
   isLoading: false,
@@ -12,11 +13,11 @@ const initialState = {
   makeList: [],
   gradeList: [],
   coilDetails: {},
-  coilNumberList: []
+  coilNumberList: [],
 };
 
 const slice = createSlice({
-  name: 'coil',
+  name: "coil",
   initialState,
   reducers: {
     // START LOADING
@@ -63,8 +64,6 @@ const slice = createSlice({
 // Reducer
 export default slice.reducer;
 
-
-
 // ----------------------------------------------------------------------
 
 export function getCoilDetails(id) {
@@ -83,7 +82,7 @@ export function getCoilGradeList() {
   return async () => {
     dispatch(slice.actions.startLoading());
     try {
-      const response = await axios.get('product/grade');
+      const response = await axios.get("product/grade");
       dispatch(slice.actions.getCoilGradeListSuccess(response.data));
     } catch (error) {
       dispatch(slice.actions.hasError(error));
@@ -91,12 +90,11 @@ export function getCoilGradeList() {
   };
 }
 
-
 export function getCoilNoList() {
   return async () => {
     dispatch(slice.actions.startLoading());
     try {
-      const response = await axios.get('coil/companies/coilno');
+      const response = await axios.get("coil/companies/coilno");
       dispatch(slice.actions.getCoilNoListSuccess(response.data));
     } catch (error) {
       dispatch(slice.actions.hasError(error));
@@ -106,46 +104,40 @@ export function getCoilNoList() {
 
 export async function downloadCoilPDF(coilID, coilNumber) {
   try {
-    axios.get(`product/${coilID}/downloadPDF`, { responseType: 'blob' }).then((response) => {
-      const url = window.URL.createObjectURL(new Blob([response.data]))
-      const link = document.createElement('a')
-      link.href = url
-      link.setAttribute('download', `${coilNumber}.pdf`)
-      document.body.appendChild(link)
-      link.click()
+    axios.get(`product/${coilID}/downloadPDF`, { responseType: "blob" }).then((response) => {
+      const url = window.URL.createObjectURL(new Blob([response.data]));
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", `${coilNumber}.pdf`);
+      document.body.appendChild(link);
+      link.click();
     });
-
   } catch (error) {
-    console.log(error)
+    console.log(error);
   }
 }
 
 export async function updateCoilGradeStatus(gradeID, status, isSubGrade) {
   try {
     const data = {
-      isActive: status
-    }
+      isActive: status,
+    };
     if (!isSubGrade) {
       const response = await axios.put(`product/grade/${gradeID}`, data);
       return response.data.isGradeUpdated;
     }
     const response = await axios.put(`product/grade/subgrade/${gradeID}`, data);
     return response.data.isSubGradeUpdated;
-
   } catch (error) {
     return false;
   }
 }
 
-
-
-
-
 export function getCoilItemList() {
   return async () => {
     dispatch(slice.actions.startLoading());
     try {
-      const response = await axios.get('product/type');
+      const response = await axios.get("product/type");
       dispatch(slice.actions.getCoilItemListSuccess(response.data));
     } catch (error) {
       dispatch(slice.actions.hasError(error));
@@ -153,11 +145,32 @@ export function getCoilItemList() {
   };
 }
 
+export async function updateCoilItemList(id, description, itemName) {
+  try {
+    const data = {
+      description: description,
+      name: itemName,
+    };
+    const response = await axios.put(`product/type/${id}`, data);
+    return response.data;
+  } catch (error) {
+    return false;
+  }
+}
+export async function deleteCoilItemList(id) {
+  try {
+    const response = await axios.delete(`product/type/${id}`);
+    console.log(response);
+  } catch (error) {
+    return false;
+  }
+}
+
 export async function updateCoilItemStatus(typeID, status) {
   try {
     const data = {
-      isActive: status
-    }
+      isActive: status,
+    };
     const response = await axios.put(`product/type/${typeID}`, data);
     return response.data.isTypeUpdated;
   } catch (error) {
@@ -165,12 +178,11 @@ export async function updateCoilItemStatus(typeID, status) {
   }
 }
 
-
 export function getCoilMakeList() {
   return async () => {
     dispatch(slice.actions.startLoading());
     try {
-      const response = await axios.get('product/make');
+      const response = await axios.get("product/make");
       dispatch(slice.actions.getCoilMakeListSuccess(response.data));
     } catch (error) {
       dispatch(slice.actions.hasError(error));
@@ -181,8 +193,8 @@ export function getCoilMakeList() {
 export async function updateCoilMakeStatus(makeID, status) {
   try {
     const data = {
-      isActive: status
-    }
+      isActive: status,
+    };
     const response = await axios.put(`product/make/${makeID}`, data);
     return response.data.isMakeUpdated;
   } catch (error) {
@@ -190,18 +202,14 @@ export async function updateCoilMakeStatus(makeID, status) {
   }
 }
 
-
-
 export function getCoilList() {
   return async () => {
     dispatch(slice.actions.startLoading());
     try {
-
-      const response = await axios.get('product');
+      const response = await axios.get("product");
       dispatch(slice.actions.getCoilListSuccess(response.data));
     } catch (error) {
       dispatch(slice.actions.hasError(error));
     }
   };
 }
-

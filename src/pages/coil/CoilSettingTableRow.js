@@ -20,6 +20,7 @@ import Label from "../../components/Label";
 import Iconify from "../../components/Iconify";
 import { TableMoreMenu } from "../../components/table";
 import MenuPopover from "../../components/MenuPopover";
+import { deleteCoilItemList } from "../../redux/slices/coil";
 
 // ----------------------------------------------------------------------
 
@@ -40,10 +41,17 @@ const MENU_OPTIONS = [
   },
 ];
 
-export default function CoilSettingTableRow({ row, handleStatusChange, setOpenEdit }) {
+export default function CoilSettingTableRow({
+  row,
+  handleStatusChange,
+  setOpenEdit,
+  setItemName,
+  setDescription,
+  setId,
+}) {
   const theme = useTheme();
-
-  const { isActive, name, id, addedEmpName, lastUpdatedTime, modifiedEmpName } = row;
+  //console.log(row);
+  const { isActive, name, id, addedEmpName, lastUpdatedTime, modifiedEmpName, description } = row;
   const [active, setActive] = useState(isActive);
   const [showLoading, setShowLoading] = useState(false);
   const [open, setOpen] = useState(null);
@@ -55,6 +63,13 @@ export default function CoilSettingTableRow({ row, handleStatusChange, setOpenEd
   const handleClose = (event) => {
     setOpen(null);
     setOpenEdit(true);
+    setItemName(name);
+    setDescription(description);
+    setId(id);
+  };
+
+  const handleDelete = () => {
+    deleteCoilItemList(id);
   };
 
   return (
@@ -126,12 +141,14 @@ export default function CoilSettingTableRow({ row, handleStatusChange, setOpenEd
           }}
         >
           <Stack sx={{ p: 1 }}>
-            {MENU_OPTIONS.map((option) => (
-              <MenuItem key={option.label} onClick={handleClose} style={{ color: option?.color }}>
-                <Iconify icon={option.icon} sx={{ mr: 3 }} />
-                {option.label}
-              </MenuItem>
-            ))}
+            <MenuItem onClick={handleClose}>
+              <Iconify icon='eva:edit-fill' sx={{ mr: 3 }} />
+              Edit
+            </MenuItem>
+            <MenuItem onClick={handleDelete}>
+              <Iconify icon='fluent:delete-24-regular' sx={{ mr: 3 }} style={{ color: "red" }} />
+              Delete
+            </MenuItem>
           </Stack>
         </MenuPopover>
       </TableCell>

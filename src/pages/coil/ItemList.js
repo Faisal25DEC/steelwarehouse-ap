@@ -35,6 +35,7 @@ import { LoadingButton } from "@mui/lab";
 import { useForm, Controller } from "react-hook-form";
 
 import axios from "../../utils/axios";
+import { updateCoilItemList } from "../../redux/slices/coil";
 
 import {
   FormProvider,
@@ -114,6 +115,10 @@ export default function ItemList() {
     name: Yup.string().required("Item Name is required"),
   });
 
+  const EditItemSchema = Yup.object().shape({
+    name: Yup.string().required("Item Name is required"),
+  });
+
   const methods = useForm({
     resolver: yupResolver(AddItemSchema),
   });
@@ -143,11 +148,19 @@ export default function ItemList() {
     reset();
   };
 
+  const onSubmit1 = async () => {
+    console.log(updateCoilItemList(id, description, itemName));
+  };
+
   const [open, setOpen] = useState(false);
   const [openEdit, setOpenEdit] = useState(false);
   //const [dialog, setDialog] = useState(DIALOG_DATA);
   const dispatch = useDispatch();
   const { itemList, isLoading } = useSelector((state) => state.coil);
+
+  const [itemName, setItemName] = useState("");
+  const [description, setDescription] = useState("");
+  const [id, setId] = useState("");
 
   useEffect(() => {
     dispatch(getCoilItemList());
@@ -160,6 +173,7 @@ export default function ItemList() {
 
   const handleClose = () => {
     setOpen(false);
+    setOpenEdit(false);
     reset();
   };
   const handleOpen = () => {
@@ -225,6 +239,9 @@ export default function ItemList() {
                             handleDialog={setOpen}
                             setOpenEdit={setOpenEdit}
                             handleStatusChange={handleStatusChange}
+                            setItemName={setItemName}
+                            setDescription={setDescription}
+                            setId={setId}
                           />
                         ))}
 
@@ -289,20 +306,28 @@ export default function ItemList() {
           </DialogContent>
         </>
       </Dialog>
-      {/* <Dialog open={openEdit} onClose={handleClose} fullWidth='100%'>
+      <Dialog open={openEdit} onClose={handleClose} fullWidth='100%'>
         <>
           <DialogTitle>Edit Item</DialogTitle>
 
           <DialogContent>
-            <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
+            <FormProvider methods={methods} onSubmit={onSubmit1}>
               <Stack spacing={3} sx={{ mt: 3 }}>
-                <RHFTextField name='name' required label='Enter Item Name' />
+                <RHFTextField
+                  name='name'
+                  required
+                  label='Enter Item Name'
+                  onChange={(e) => setItemName(e.target.value)}
+                  value={itemName}
+                />
 
                 <RHFTextField
                   name='description'
                   multiline
                   rows={4}
                   label='Enter Item Description'
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
                 />
               </Stack>
               <DialogActions>
@@ -316,7 +341,7 @@ export default function ItemList() {
             </FormProvider>
           </DialogContent>
         </>
-      </Dialog> */}
+      </Dialog>
     </>
   );
 }
