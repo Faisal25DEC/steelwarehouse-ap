@@ -1,12 +1,13 @@
-import { paramCase } from 'change-case';
-import * as Yup from 'yup';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { useState, useEffect } from 'react';
-import { Link as RouterLink, useNavigate } from 'react-router-dom';
-import { useSnackbar } from 'notistack';
+import { paramCase } from "change-case";
+import * as Yup from "yup";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useState, useEffect } from "react";
+import { Link as RouterLink, useNavigate } from "react-router-dom";
+import { useSnackbar } from "notistack";
 // @mui
 import {
-  Box, Tab,
+  Box,
+  Tab,
   Tabs,
   Card,
   Table,
@@ -26,48 +27,57 @@ import {
   DialogContent,
   Stack,
   DialogActions,
-  DialogContentText
-} from '@mui/material';
+  DialogContentText,
+} from "@mui/material";
 // @mui
-import { LoadingButton } from '@mui/lab';
+import { LoadingButton } from "@mui/lab";
 
-import { useForm, Controller } from 'react-hook-form';
+import { useForm, Controller } from "react-hook-form";
 
-import axios from '../../utils/axios';
+import axios from "../../utils/axios";
 
-import { FormProvider, RHFSelect, RHFSwitch, RHFTextField, RHFUploadAvatar } from '../../components/hook-form';
+import {
+  FormProvider,
+  RHFSelect,
+  RHFSwitch,
+  RHFTextField,
+  RHFUploadAvatar,
+} from "../../components/hook-form";
 
-import LoadingScreen from '../../components/LoadingScreen';
-import { useDispatch, useSelector } from '../../redux/store';
-import { getCoilMakeList, updateCoilMakeStatus } from '../../redux/slices/coil';
+import LoadingScreen from "../../components/LoadingScreen";
+import { useDispatch, useSelector } from "../../redux/store";
+import { getCoilMakeList, updateCoilMakeStatus } from "../../redux/slices/coil";
 // routes
-import { PATH_COIL } from '../../routes/paths';
+import { PATH_COIL } from "../../routes/paths";
 // hooks
-import useTabs from '../../hooks/useTabs';
-import useSettings from '../../hooks/useSettings';
-import useTable, { getComparator, emptyRows } from '../../hooks/useTable';
+import useTabs from "../../hooks/useTabs";
+import useSettings from "../../hooks/useSettings";
+import useTable, { getComparator, emptyRows } from "../../hooks/useTable";
 // _mock_
-import { _userList } from '../../_mock';
+import { _userList } from "../../_mock";
 // components
-import Page from '../../components/Page';
-import Iconify from '../../components/Iconify';
-import Scrollbar from '../../components/Scrollbar';
-import { TableEmptyRows, TableHeadCustom, TableNoData, TableSelectedActions } from '../../components/table';
+import Page from "../../components/Page";
+import Iconify from "../../components/Iconify";
+import Scrollbar from "../../components/Scrollbar";
+import {
+  TableEmptyRows,
+  TableHeadCustom,
+  TableNoData,
+  TableSelectedActions,
+} from "../../components/table";
 
-import CoilSettingTableRow from './CoilSettingTableRow';
+import CoilSettingTableRow from "./CoilSettingTableRow";
 
 // ----------------------------------------------------------------------
 
-
-
 const TABLE_HEAD = [
-  { id: 'name', label: 'Make Name', align: 'left' },
-  { id: 'status', label: 'Make Status', align: 'left' },
-  { id: 'id', label: 'Make ID', align: 'left' },
-  { id: 'addedBy', label: 'Added By', align: 'left' },
+  { id: "name", label: "Make Name", align: "left" },
+  { id: "status", label: "Make Status", align: "left" },
+  { id: "id", label: "Make ID", align: "left" },
+  { id: "addedBy", label: "Added By", align: "left" },
 
-  { id: 'modifiedDate', label: 'Last Modified Date', align: 'left' },
-  { id: 'modifiedBy', label: 'Last Modified By', align: 'center' }
+  { id: "modifiedDate", label: "Last Modified Date", align: "left" },
+  { id: "modifiedBy", label: "Last Modified By", align: "center" },
 ];
 
 // ----------------------------------------------------------------------
@@ -95,7 +105,7 @@ export default function MakeList() {
   const { enqueueSnackbar } = useSnackbar();
 
   const AddMakeSchema = Yup.object().shape({
-    name: Yup.string().required("Make Name is required")
+    name: Yup.string().required("Make Name is required"),
   });
 
   const methods = useForm({
@@ -111,26 +121,21 @@ export default function MakeList() {
 
   const onSubmit = async (data) => {
     try {
-      const response = await axios.post('product/make', data);
-      if(response.status === 201){
-        enqueueSnackbar("Make added successfully!")
+      const response = await axios.post("product/make", data);
+      if (response.status === 201) {
+        enqueueSnackbar("Make added successfully!");
         handleClose();
-        
-      }else{
+      } else {
         enqueueSnackbar("Error while adding Make details..", {
-          variant: 'error',
-        })
+          variant: "error",
+        });
       }
     } catch (error) {
-      setError('afterSubmit', { ...error, message: error.message });
+      setError("afterSubmit", { ...error, message: error.message });
     }
     reset();
   };
 
-
- 
-
- 
   const { themeStretch } = useSettings();
   const [open, setOpen] = useState(false);
   const dispatch = useDispatch();
@@ -142,18 +147,17 @@ export default function MakeList() {
 
   const handleStatusChange = async (makeID, status) => {
     return updateCoilMakeStatus(makeID, status);
-  }
-  
+  };
 
   const handleClose = () => {
     setOpen(false);
     reset();
   };
-  const [filterName, setFilterName] = useState('');
+  const [filterName, setFilterName] = useState("");
 
-  const [filterRole, setFilterRole] = useState('all');
+  const [filterRole, setFilterRole] = useState("all");
 
-  const { currentTab: filterStatus, onChangeTab: onChangeFilterStatus } = useTabs('all');
+  const { currentTab: filterStatus, onChangeTab: onChangeFilterStatus } = useTabs("all");
 
   const dataFiltered = applySortFilter({
     makeList,
@@ -172,24 +176,24 @@ export default function MakeList() {
 
   return (
     <>
-      <Page title="Make: List">
-        <Container maxWidth={themeStretch ? false : 'lg'}>
+      <Page title='Make: List'>
+        <Container maxWidth={themeStretch ? false : "lg"}>
           <Button
-            variant="contained"
+            variant='contained'
             onClick={setOpen}
             sx={{ mb: 5 }}
-
-            startIcon={<Iconify icon={'eva:plus-fill'} />}
+            startIcon={<Iconify icon={"eva:plus-fill"} />}
           >
             New Make
           </Button>
 
           <Card>
-
             <Scrollbar>
-              <TableContainer sx={{ minWidth: 800, position: 'relative' }}>
-                {isLoading ? <LoadingScreen /> :
-                  <Table size={dense ? 'small' : 'medium'}>
+              <TableContainer sx={{ minWidth: 800, position: "relative" }}>
+                {isLoading ? (
+                  <LoadingScreen />
+                ) : (
+                  <Table size={dense ? "small" : "medium"}>
                     <TableHeadCustom
                       order={order}
                       orderBy={orderBy}
@@ -200,27 +204,32 @@ export default function MakeList() {
                     />
 
                     <TableBody>
-                      {dataFiltered.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage).map((row) => (
-                        <CoilSettingTableRow
-                          key={row.id}
-                          row={row}
-                          handleStatusChange={handleStatusChange}
-                        />
-                      ))}
+                      {dataFiltered
+                        .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                        .map((row) => (
+                          <CoilSettingTableRow
+                            key={row.id}
+                            row={row}
+                            handleStatusChange={handleStatusChange}
+                          />
+                        ))}
 
-                      <TableEmptyRows height={denseHeight} emptyRows={emptyRows(page, rowsPerPage, makeList.length)} />
+                      <TableEmptyRows
+                        height={denseHeight}
+                        emptyRows={emptyRows(page, rowsPerPage, makeList.length)}
+                      />
 
                       <TableNoData isNotFound={isNotFound} />
                     </TableBody>
                   </Table>
-                }
+                )}
               </TableContainer>
             </Scrollbar>
 
-            <Box sx={{ position: 'relative' }}>
+            <Box sx={{ position: "relative" }}>
               <TablePagination
-                rowsPerPageOptions={[5, 10, 25]}
-                component="div"
+                rowsPerPageOptions={[25, 50, 100]}
+                component='div'
                 count={dataFiltered.length}
                 rowsPerPage={rowsPerPage}
                 page={page}
@@ -230,51 +239,47 @@ export default function MakeList() {
 
               <FormControlLabel
                 control={<Switch checked={dense} onChange={onChangeDense} />}
-                label="Dense"
-                sx={{ px: 3, py: 1.5, top: 0, position: { md: 'absolute' } }}
+                label='Dense'
+                sx={{ px: 3, py: 1.5, top: 0, position: { md: "absolute" } }}
               />
             </Box>
           </Card>
         </Container>
       </Page>
 
-      <Dialog open={open} onClose={handleClose} fullWidth="100%">
-      <>
+      <Dialog open={open} onClose={handleClose} fullWidth='100%'>
+        <>
           <DialogTitle>Add Make</DialogTitle>
-         
+
           <DialogContent>
-         <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
-      <Stack spacing={3} sx={{mt:3}}>
-       
-        <RHFTextField name="name" label="Enter Make Name *" />
+            <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
+              <Stack spacing={3} sx={{ mt: 3 }}>
+                <RHFTextField name='name' label='Enter Make Name *' />
 
-        <RHFTextField name="description"  multiline
-          rows={4} label="Enter Make Description" />
-
-       
-      </Stack>
-      <DialogActions>
-          <Button onClick={handleClose} color="inherit">
-            Cancel
-          </Button>
-          <LoadingButton type="submit" variant="contained" loading={isSubmitting}>
-            Save Make
-          </LoadingButton>
-        </DialogActions>
-
-    </FormProvider>
+                <RHFTextField
+                  name='description'
+                  multiline
+                  rows={4}
+                  label='Enter Make Description'
+                />
+              </Stack>
+              <DialogActions>
+                <Button onClick={handleClose} color='inherit'>
+                  Cancel
+                </Button>
+                <LoadingButton type='submit' variant='contained' loading={isSubmitting}>
+                  Save Make
+                </LoadingButton>
+              </DialogActions>
+            </FormProvider>
           </DialogContent>
-          </>
-         
-       
+        </>
       </Dialog>
     </>
   );
 }
 
 // ----------------------------------------------------------------------
-
-
 
 function applySortFilter({ makeList, comparator, filterName, filterStatus, filterRole }) {
   const stabilizedThis = makeList.map((el, index) => [el, index]);
@@ -288,14 +293,16 @@ function applySortFilter({ makeList, comparator, filterName, filterStatus, filte
   makeList = stabilizedThis.map((el) => el[0]);
 
   if (filterName) {
-    makeList = makeList.filter((make) => make.name.toLowerCase().indexOf(filterName.toLowerCase()) !== -1);
+    makeList = makeList.filter(
+      (make) => make.name.toLowerCase().indexOf(filterName.toLowerCase()) !== -1
+    );
   }
 
-  if (filterStatus !== 'all') {
+  if (filterStatus !== "all") {
     makeList = makeList.filter((make) => make.status === filterStatus);
   }
 
-  if (filterRole !== 'all') {
+  if (filterRole !== "all") {
     makeList = makeList.filter((make) => make.role === filterRole);
   }
 

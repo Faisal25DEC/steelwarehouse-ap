@@ -1,12 +1,13 @@
-import { paramCase } from 'change-case';
-import * as Yup from 'yup';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { useState, useEffect } from 'react';
-import { Link as RouterLink, useNavigate } from 'react-router-dom';
-import { useSnackbar } from 'notistack';
+import { paramCase } from "change-case";
+import * as Yup from "yup";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useState, useEffect } from "react";
+import { Link as RouterLink, useNavigate } from "react-router-dom";
+import { useSnackbar } from "notistack";
 // @mui
 import {
-  Box, Tab,
+  Box,
+  Tab,
   Tabs,
   Card,
   Table,
@@ -26,51 +27,60 @@ import {
   DialogContent,
   Stack,
   DialogActions,
-  DialogContentText
-} from '@mui/material';
+  DialogContentText,
+} from "@mui/material";
 // @mui
-import { LoadingButton } from '@mui/lab';
+import { LoadingButton } from "@mui/lab";
 
-import { useForm, Controller } from 'react-hook-form';
+import { useForm, Controller } from "react-hook-form";
 
-import CollapsibleTableRow from './CollapseTableRow';
+import CollapsibleTableRow from "./CollapseTableRow";
 
-import axios from '../../utils/axios';
+import axios from "../../utils/axios";
 
-import { FormProvider, RHFSelect, RHFSwitch, RHFTextField, RHFUploadAvatar } from '../../components/hook-form';
+import {
+  FormProvider,
+  RHFSelect,
+  RHFSwitch,
+  RHFTextField,
+  RHFUploadAvatar,
+} from "../../components/hook-form";
 
-import LoadingScreen from '../../components/LoadingScreen';
-import { useDispatch, useSelector } from '../../redux/store';
-import { getCoilGradeList, updateCoilGradeStatus } from '../../redux/slices/coil';
+import LoadingScreen from "../../components/LoadingScreen";
+import { useDispatch, useSelector } from "../../redux/store";
+import { getCoilGradeList, updateCoilGradeStatus } from "../../redux/slices/coil";
 // routes
-import { PATH_COIL } from '../../routes/paths';
+import { PATH_COIL } from "../../routes/paths";
 // hooks
-import useTabs from '../../hooks/useTabs';
-import useSettings from '../../hooks/useSettings';
-import useTable, { getComparator, emptyRows } from '../../hooks/useTable';
+import useTabs from "../../hooks/useTabs";
+import useSettings from "../../hooks/useSettings";
+import useTable, { getComparator, emptyRows } from "../../hooks/useTable";
 // _mock_
-import { _userList } from '../../_mock';
+import { _userList } from "../../_mock";
 // components
-import Page from '../../components/Page';
-import Iconify from '../../components/Iconify';
-import Scrollbar from '../../components/Scrollbar';
-import { TableEmptyRows, TableHeadCustom, TableNoData, TableSelectedActions } from '../../components/table';
+import Page from "../../components/Page";
+import Iconify from "../../components/Iconify";
+import Scrollbar from "../../components/Scrollbar";
+import {
+  TableEmptyRows,
+  TableHeadCustom,
+  TableNoData,
+  TableSelectedActions,
+} from "../../components/table";
 
-import CoilSettingTableRow from './CoilSettingTableRow';
+import CoilSettingTableRow from "./CoilSettingTableRow";
 
 // ----------------------------------------------------------------------
 
-
-
 const TABLE_HEAD = [
   {},
-  { id: 'name', label: 'Grade Name', align: 'left' },
-  { id: 'status', label: 'Grade Status', align: 'left' },
-  { id: 'id', label: 'Grade ID', align: 'left' },
-  { id: 'addedBy', label: 'Added By', align: 'left' },
+  { id: "name", label: "Grade Name", align: "left" },
+  { id: "status", label: "Grade Status", align: "left" },
+  { id: "id", label: "Grade ID", align: "left" },
+  { id: "addedBy", label: "Added By", align: "left" },
 
-  { id: 'modifiedDate', label: 'Last Modified Date', align: 'left' },
-  { id: 'modifiedBy', label: 'Last Modified By', align: 'center' }
+  { id: "modifiedDate", label: "Last Modified Date", align: "left" },
+  { id: "modifiedBy", label: "Last Modified By", align: "center" },
 ];
 
 // ----------------------------------------------------------------------
@@ -98,14 +108,12 @@ export default function GradeList() {
   const { enqueueSnackbar } = useSnackbar();
 
   const AddGradeSchema = Yup.object().shape({
-    name: Yup.string().required("Grade Name is required")
-   
+    name: Yup.string().required("Grade Name is required"),
   });
 
   const AddSubGradeSchema = Yup.object().shape({
     subName: Yup.string().required("Sub-Grade Name is required"),
-    gradeID : Yup.string().required("Select Grade")
-   
+    gradeID: Yup.string().required("Select Grade"),
   });
 
   const methods = useForm({
@@ -123,52 +131,49 @@ export default function GradeList() {
     formState: { errors, isSubmitting },
   } = methods;
 
-
   const {
     reset: reset2,
-    setError:setError2,
-    handleSubmit:handleSubmit2,
-    formState: { errors:error2, isSubmitting:isSubmitting2 },
+    setError: setError2,
+    handleSubmit: handleSubmit2,
+    formState: { errors: error2, isSubmitting: isSubmitting2 },
   } = subMethods;
 
-  const onSubmit2 = async(data) =>{
-    try{
+  const onSubmit2 = async (data) => {
+    try {
       data.name = data.subName;
       delete data.subName;
-      const response = await axios.post('product/grade/subgrade', data);
+      const response = await axios.post("product/grade/subgrade", data);
       if (response.status === 201) {
-        enqueueSnackbar("Sub-Grade added successfully!")
+        enqueueSnackbar("Sub-Grade added successfully!");
         handleClose();
-
       } else {
         enqueueSnackbar("Error while adding Sub-Grade details..", {
-          variant: 'error',
-        })
+          variant: "error",
+        });
       }
-    }catch(error){
+    } catch (error) {
       enqueueSnackbar("Error while adding details..", {
-        variant: 'error',
-      })
+        variant: "error",
+      });
     }
     reset2();
-  }
+  };
 
   const onSubmit = async (data) => {
     try {
-      const response = await axios.post('product/grade', data);
+      const response = await axios.post("product/grade", data);
       if (response.status === 201) {
-        enqueueSnackbar("Grade added successfully!")
+        enqueueSnackbar("Grade added successfully!");
         handleClose();
-
       } else {
         enqueueSnackbar("Error while adding Grade details..", {
-          variant: 'error',
-        })
-      } 
+          variant: "error",
+        });
+      }
     } catch (error) {
       enqueueSnackbar("Error while adding details..", {
-        variant: 'error',
-      })
+        variant: "error",
+      });
     }
     reset();
   };
@@ -184,9 +189,8 @@ export default function GradeList() {
 
   const handleStatusChange = async (gradeID, status, isSubGrade) => {
     return updateCoilGradeStatus(gradeID, status, isSubGrade);
-  }
+  };
   const { themeStretch } = useSettings();
-
 
   const handleClose = () => {
     setOpen(false);
@@ -195,11 +199,11 @@ export default function GradeList() {
     reset2();
   };
 
-  const [filterName, setFilterName] = useState('');
+  const [filterName, setFilterName] = useState("");
 
-  const [filterRole, setFilterRole] = useState('all');
+  const [filterRole, setFilterRole] = useState("all");
 
-  const { currentTab: filterStatus, onChangeTab: onChangeFilterStatus } = useTabs('all');
+  const { currentTab: filterStatus, onChangeTab: onChangeFilterStatus } = useTabs("all");
 
   const dataFiltered = applySortFilter({
     gradeList,
@@ -218,39 +222,37 @@ export default function GradeList() {
 
   return (
     <>
-      <Page title="Grade: List">
-        <Container maxWidth={themeStretch ? false : 'lg'}>
+      <Page title='Grade: List'>
+        <Container maxWidth={themeStretch ? false : "lg"}>
           <Button
-            variant="contained"
+            variant='contained'
             onClick={() => {
               setOpen(true);
             }}
             sx={{ mb: 5 }}
-
-            startIcon={<Iconify icon={'eva:plus-fill'} />}
+            startIcon={<Iconify icon={"eva:plus-fill"} />}
           >
-
             New Grade
           </Button>
 
           <Button
-            variant="contained"
+            variant='contained'
             onClick={() => {
               setOpenSub(true);
             }}
             sx={{ mb: 5, ml: 5 }}
-
-            startIcon={<Iconify icon={'eva:plus-fill'} />}
+            startIcon={<Iconify icon={"eva:plus-fill"} />}
           >
             New Sub-Grade
           </Button>
 
           <Card>
-
             <Scrollbar>
-              <TableContainer sx={{ minWidth: 800, position: 'relative' }}>
-                {isLoading ? <LoadingScreen /> :
-                  <Table size={dense ? 'small' : 'medium'}>
+              <TableContainer sx={{ minWidth: 800, position: "relative" }}>
+                {isLoading ? (
+                  <LoadingScreen />
+                ) : (
+                  <Table size={dense ? "small" : "medium"}>
                     <TableHeadCustom
                       order={order}
                       orderBy={orderBy}
@@ -261,27 +263,32 @@ export default function GradeList() {
                     />
 
                     <TableBody>
-                      {dataFiltered.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage).map((row) => (
-                        <CollapsibleTableRow
-                          key={row.id}
-                          row={row}
-                          handleStatusChange={handleStatusChange}
-                        />
-                      ))}
+                      {dataFiltered
+                        .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                        .map((row) => (
+                          <CollapsibleTableRow
+                            key={row.id}
+                            row={row}
+                            handleStatusChange={handleStatusChange}
+                          />
+                        ))}
 
-                      <TableEmptyRows height={denseHeight} emptyRows={emptyRows(page, rowsPerPage, gradeList.length)} />
+                      <TableEmptyRows
+                        height={denseHeight}
+                        emptyRows={emptyRows(page, rowsPerPage, gradeList.length)}
+                      />
 
                       <TableNoData isNotFound={isNotFound} />
                     </TableBody>
                   </Table>
-                }
+                )}
               </TableContainer>
             </Scrollbar>
 
-            <Box sx={{ position: 'relative' }}>
+            <Box sx={{ position: "relative" }}>
               <TablePagination
-                rowsPerPageOptions={[5, 10, 25]}
-                component="div"
+                rowsPerPageOptions={[25, 50, 100]}
+                component='div'
                 count={dataFiltered.length}
                 rowsPerPage={rowsPerPage}
                 page={page}
@@ -291,81 +298,69 @@ export default function GradeList() {
 
               <FormControlLabel
                 control={<Switch checked={dense} onChange={onChangeDense} />}
-                label="Dense"
-                sx={{ px: 3, py: 1.5, top: 0, position: { md: 'absolute' } }}
+                label='Dense'
+                sx={{ px: 3, py: 1.5, top: 0, position: { md: "absolute" } }}
               />
             </Box>
           </Card>
         </Container>
       </Page>
-     
+
       <Dialog open={open} onClose={handleClose} fullWidth={100}>
-        <DialogTitle>
-          Add Grade
-        </DialogTitle>
+        <DialogTitle>Add Grade</DialogTitle>
         <DialogContent>
-          <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)} >
+          <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
             <Stack spacing={3} sx={{ mt: 3 }}>
-              <RHFTextField name="name" label="Enter Grade Name *" />
-            
-              <RHFTextField name="description" multiline
-                rows={4} label="Enter Grade Description" />
+              <RHFTextField name='name' label='Enter Grade Name *' />
+
+              <RHFTextField name='description' multiline rows={4} label='Enter Grade Description' />
             </Stack>
             <DialogActions>
-              <Button onClick={handleClose} color="inherit">
+              <Button onClick={handleClose} color='inherit'>
                 Cancel
               </Button>
-              <LoadingButton type="submit" variant="contained" loading={isSubmitting}>
+              <LoadingButton type='submit' variant='contained' loading={isSubmitting}>
                 Save Grade
               </LoadingButton>
             </DialogActions>
           </FormProvider>
         </DialogContent>
-
       </Dialog>
 
       <Dialog open={openSub} onClose={handleClose} fullWidth={100}>
-        <DialogTitle>
-          Add Sub-Grade
-        </DialogTitle>
+        <DialogTitle>Add Sub-Grade</DialogTitle>
         <DialogContent>
           <FormProvider methods={subMethods} onSubmit={handleSubmit2(onSubmit2)}>
             <Stack spacing={3} sx={{ mt: 3 }}>
-            <RHFSelect  name="gradeID" label="Select Grade *">
-            <option />
-         
-              
-                      {gradeList.map((option) => (
-                        <option key={option.id} value={option.id}>
-                          {option.name}
-                        </option>
-                      ))}
-                    </RHFSelect>
+              <RHFSelect name='gradeID' label='Select Grade *'>
+                <option />
 
-                    <RHFTextField name="subName"  label="Enter Sub Grade Name *" />
-              <RHFTextField name="description" multiline
-                rows={4} label="Enter Grade Description" />
+                {gradeList.map((option) => (
+                  <option key={option.id} value={option.id}>
+                    {option.name}
+                  </option>
+                ))}
+              </RHFSelect>
+
+              <RHFTextField name='subName' label='Enter Sub Grade Name *' />
+              <RHFTextField name='description' multiline rows={4} label='Enter Grade Description' />
             </Stack>
             <DialogActions>
-              <Button onClick={handleClose} color="inherit">
+              <Button onClick={handleClose} color='inherit'>
                 Cancel
               </Button>
-              <LoadingButton type="submit" variant="contained" loading={isSubmitting2}>
+              <LoadingButton type='submit' variant='contained' loading={isSubmitting2}>
                 Save Sub - Grade
               </LoadingButton>
             </DialogActions>
           </FormProvider>
         </DialogContent>
-
       </Dialog>
-      </>
- 
+    </>
   );
 }
 
 // ----------------------------------------------------------------------
-
-
 
 function applySortFilter({ gradeList, comparator, filterName, filterStatus, filterRole }) {
   const stabilizedThis = gradeList.map((el, index) => [el, index]);
@@ -379,14 +374,16 @@ function applySortFilter({ gradeList, comparator, filterName, filterStatus, filt
   gradeList = stabilizedThis.map((el) => el[0]);
 
   if (filterName) {
-    gradeList = gradeList.filter((grade) => grade.name.toLowerCase().indexOf(filterName.toLowerCase()) !== -1);
+    gradeList = gradeList.filter(
+      (grade) => grade.name.toLowerCase().indexOf(filterName.toLowerCase()) !== -1
+    );
   }
 
-  if (filterStatus !== 'all') {
+  if (filterStatus !== "all") {
     gradeList = gradeList.filter((grade) => grade.status === filterStatus);
   }
 
-  if (filterRole !== 'all') {
+  if (filterRole !== "all") {
     gradeList = gradeList.filter((grade) => grade.role === filterRole);
   }
 
