@@ -58,6 +58,18 @@ const slice = createSlice({
       state.isLoading = false;
       state.coilNumberList = action.payload;
     },
+    getEmployeeListSuccess(state, action) {
+      state.isLoading = false;
+      state.itemList = action.payload;
+    },
+    getDesignationListSuccess(state, action) {
+      state.isLoading = false;
+      state.itemList = action.payload;
+    },
+    getDepartmentListSuccess(state, action) {
+      state.isLoading = false;
+      state.itemList = action.payload;
+    },
   },
 });
 
@@ -137,7 +149,7 @@ export function getCoilItemList() {
   return async () => {
     dispatch(slice.actions.startLoading());
     try {
-      const response = await axios.get("product/type");
+      const response = await axios.get("product/type"); 
       dispatch(slice.actions.getCoilItemListSuccess(response.data));
     } catch (error) {
       dispatch(slice.actions.hasError(error));
@@ -213,3 +225,115 @@ export function getCoilList() {
     }
   };
 }
+export async function updateEmployeeList(id, description, employeeName) {
+  try {
+    const data = {
+      description: description,
+      name: employeeName,
+    };
+    const response = await axios.put(`product/type/${id}`, data);
+    return response.data;
+  } catch (error) {
+    return false;
+  }
+}
+
+export async function updateDesignationList(id, description, designationName) {
+  try {
+    const data = {
+      description: description,
+      name: designationName,
+    };
+    const response = await axios.put(`product/type/${id}`, data);
+    return response.data;
+  } catch (error) {
+    return false;
+  }
+}
+
+export async function updateDepartmentList(id, description, departmentName) {
+  try {
+    const data = {
+      description: description,
+      name: departmentName,
+    };
+    const response = await axios.put(`product/type/${id}`, data);
+    return response.data;
+  } catch (error) {
+    return false;
+  }
+}
+
+export async function updateEmployeeStatus(typeID, status) {
+  try {
+    const data = {
+      isActive: status,
+    };
+    const response = await axios.put(`product/type/${typeID}`, data);
+    return response.data.isTypeUpdated;
+  } catch (error) {
+    return false;
+  }
+}
+
+export async function updateDesignationStatus(typeID, status) {
+  try {
+    const data = {
+      isActive: status,
+    };
+    const response = await axios.put(`product/type/${typeID}`, data);
+    return response.data.isTypeUpdated;
+  } catch (error) {
+    return false;
+  }
+}
+
+export async function updateDepartmentStatus(typeID, status) {
+  try {
+    const data = {
+      isActive: status,
+    };
+    const response = await axios.put(`product/type/${typeID}`, data);
+    return response.data.isTypeUpdated;
+  } catch (error) {
+    return false;
+  }
+}
+
+
+export function getDesignationList() {
+  return async () => {
+    dispatch(slice.actions.startLoading());
+    try {
+      const response = await axios.get("product/type"); 
+      dispatch(slice.actions.getDesignationListSuccess(response.data));
+    } catch (error) {
+      dispatch(slice.actions.hasError(error));
+    }
+  };
+}
+
+export function getEmployeeList() {
+  return async () => {
+    dispatch(slice.actions.startLoading());
+    try {
+      const response = await axios.get("product/type"); 
+      dispatch(slice.actions.getEmployeeListSuccess(response.data));
+    } catch (error) {
+      dispatch(slice.actions.hasError(error));
+    }
+  };
+}
+
+export function getDepartmentList() {
+  return async () => {
+    dispatch(slice.actions.startLoading());
+    try {
+      const response = await axios.get("product/type"); 
+      dispatch(slice.actions.getDepartmentListSuccess(response.data));
+    } catch (error) {
+      dispatch(slice.actions.hasError(error));
+    }
+  };
+}
+

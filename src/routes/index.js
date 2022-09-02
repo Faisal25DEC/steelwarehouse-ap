@@ -136,7 +136,7 @@ export default function Router() {
         { path: 'appUser/list', element:  <CoilSettings /> },
         { path: 'org/companies', element:  <Company/> },
         { path: 'org/departments', element:  <Department/> } ,
-        { path: 'org/designation', element:  <Designation/> } ,
+        { path: 'org/designations', element:  <Designation/> } ,
         { path: 'org/employees', element:  <Employee/> },  
       ]
     },
