@@ -68,7 +68,7 @@ import {
 } from "../../components/table";
 
   import CoilSettingTableRow from "../coil/CoilSettingTableRow";
-import UserCreate from "../dashboard/UserCreate";
+import EmployeeCreate from "../Employee/EmployeeCreate";
 
 // ----------------------------------------------------------------------
 
@@ -233,6 +233,8 @@ export default function Employee() {
     reset();
   };
   const handleOpen = () => {
+
+    
     setOpen(true);
   };
   const [filterName, setFilterName] = useState("");
@@ -336,8 +338,6 @@ export default function Employee() {
 
       <Dialog open={open} onClose={handleClose} fullWidth='100%'>
         <>
-          <DialogTitle>Add Employee</DialogTitle>
-
           <DialogContent>
             <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
             {/*   <Stack spacing={3} sx={{ mt: 3 }}>
@@ -350,7 +350,7 @@ export default function Employee() {
                   label='Enter Employee Description'
                 />
               </Stack> */}
-              <UserCreate />
+              <EmployeeCreate />
               <DialogActions>
                 <Button onClick={handleClose} color='inherit'>
                   Cancel
