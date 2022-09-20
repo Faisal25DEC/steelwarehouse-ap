@@ -47,16 +47,14 @@ export const PATH_COIL = {
 
 export const PATH_ADMIN_COIL = {
   root: ROOTS_ADMIN_COIL,
-  settings : path(ROOTS_ADMIN_COIL, '/settings')
+  settings : path(ROOTS_ADMIN_COIL, '/settings'),
+ 
     
 }
 
 export const PATH_ADMIN_ORG = {
   root: ROOTS_ADMIN_ORG,
-  companies : path(ROOTS_ADMIN_ORG, '/companies'),
-  employees : path(ROOTS_ADMIN_ORG, '/employees'),
-  departments : path(ROOTS_ADMIN_ORG, '/departments'),
-  designations : path(ROOTS_ADMIN_ORG, '/designations'),
+  orgSettings : path(ROOTS_ADMIN_ORG, '/settings')
 }
 
 
@@ -128,4 +126,4 @@ export const PATH_DASHBOARD = {
   },
 };
 
-export const PATH_DOCS = 'https://docs-minimals.vercel.app/introduction';
+export const PATH_DOCS = '#';

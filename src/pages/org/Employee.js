@@ -26,7 +26,7 @@ import { LoadingButton } from "@mui/lab";
 import { useForm, Controller } from "react-hook-form";
 
 import axios from "../../utils/axios";
-import { updateEmployeeList,  getEmployeeList, updateEmployeeStatus } from "../../redux/slices/coil";
+import { updateEmployeeList,  getEmployeeList, updateEmployeeStatus } from "../../redux/slices/admin";
 
 import {
   FormProvider,

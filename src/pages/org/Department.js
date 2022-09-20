@@ -12,7 +12,7 @@ import { LoadingButton } from "@mui/lab";
 
 import { useForm } from "react-hook-form";
 
-import { updateDepartmentList } from "../../redux/slices/coil";
+import { updateDepartmentList,getDepartmentList, updateDepartmentStatus } from "../../redux/slices/admin";
 import axios from "../../utils/axios";
 
 import {
@@ -20,7 +20,6 @@ import {
 } from "../../components/hook-form";
 
 import LoadingScreen from "../../components/LoadingScreen";
-import { getDepartmentList, updateDepartmentStatus } from "../../redux/slices/coil";
 import { useDispatch, useSelector } from "../../redux/store";
 // routes
 // hooks

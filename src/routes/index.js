@@ -134,7 +134,7 @@ export default function Router() {
       children: [
         { path: 'coil/settings', element:  <CoilSettings /> },
         { path: 'appUser/list', element:  <CoilSettings /> },
-        { path: 'org/companies', element:  <Company/> },
+        { path: 'org/settings', element:  <OrgSettings/> },
         { path: 'org/departments', element:  <Department/> } ,
         { path: 'org/designations', element:  <Designation/> } ,
         { path: 'org/employees', element:  <Employee/> },  
@@ -189,7 +189,7 @@ const CoilNo = Loadable(lazy(() => import('../pages/coil/CoilNo')));
 const NewSaleOrder = Loadable(lazy(() => import('../pages/sale/NewSaleOrder')));
 
 // Admin 
-const Company = Loadable(lazy(() => import('../pages/org/Company')));
+const OrgSettings = Loadable(lazy(() => import('../pages/org/OrgSettings')));
 const Department = Loadable(lazy(() => import('../pages/org/Department')));
 const Designation = Loadable(lazy(() => import('../pages/org/Designation')));
 const Employee = Loadable(lazy(() => import('../pages/org/Employee')));

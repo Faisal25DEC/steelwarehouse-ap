@@ -55,9 +55,9 @@ export default function CoilSettings() {
               { name: 'Coil', href: PATH_COIL.list },
               { name: 'Settings' },
             ]}
-          />
-  
-          <Tabs
+
+            action={
+              <Tabs
             allowScrollButtonsMobile
             variant="scrollable"
             scrollButtons="auto"
@@ -68,6 +68,11 @@ export default function CoilSettings() {
               <Tab disableRipple key={tab.value} label={capitalCase(tab.value)} icon={tab.icon} value={tab.value} />
             ))}
           </Tabs>
+            }
+
+          />
+  
+          
   
           <Box sx={{ mb: 5 }} />
   

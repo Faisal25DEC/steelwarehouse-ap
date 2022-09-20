@@ -76,10 +76,10 @@ import CoilSettingTableRow from "./CoilSettingTableRow";
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
-  { id: "name", label: "Company Name", align: "left" },
-  { id: "id", label: "Company ID", align: "left" },
-  { id: "series", label: "Coil Series", align: "left" },
-  { id: "value", label: "Coil Number", align: "left" },
+  { id: 'name', label: 'Company Name', align: 'left' },
+  { id: 'id', label: 'Company ID', align: 'left' },
+  { id: 'series', label: 'Current Coil Series', align: 'left' },
+  { id: 'value', label: 'Next Coil Number', align: 'left' }
 ];
 
 // ----------------------------------------------------------------------

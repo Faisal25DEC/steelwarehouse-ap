@@ -35,7 +35,7 @@ import { LoadingButton } from "@mui/lab";
 import { useForm, Controller } from "react-hook-form";
 
 import axios from "../../utils/axios";
-import { updateDesignationList } from "../../redux/slices/coil";
+import { updateDesignationList, getDesignationList, updateDesignationStatus  } from "../../redux/slices/admin";
 
 import {
   FormProvider,
@@ -47,7 +47,6 @@ import {
 
 import LoadingScreen from "../../components/LoadingScreen";
 import { useDispatch, useSelector } from "../../redux/store";
-import { getDesignationList, updateDesignationStatus } from "../../redux/slices/coil";
 // routes
 import { PATH_COIL } from "../../routes/paths";
 // hooks
