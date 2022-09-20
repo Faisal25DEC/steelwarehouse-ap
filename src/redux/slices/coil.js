@@ -244,7 +244,7 @@ export async function updateDesignationList(id, description, designationName) {
       description: description,
       name: designationName,
     };
-    const response = await axios.put(`product/type/${id}`, data);
+    const response = await axios.put(`designation/${id}`, data);
     return response.data;
   } catch (error) {
     return false;
@@ -257,7 +257,7 @@ export async function updateDepartmentList(id, description, departmentName) {
       description: description,
       name: departmentName,
     };
-    const response = await axios.put(`product/type/${id}`, data);
+    const response = await axios.put(`department/${id}`, data);
     return response.data;
   } catch (error) {
     return false;

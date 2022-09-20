@@ -1,70 +1,41 @@
-import { paramCase } from "change-case";
-import * as Yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { useState, useEffect } from "react";
-import { Link as RouterLink, useNavigate } from "react-router-dom";
 import { useSnackbar } from "notistack";
+import { useEffect, useState } from "react";
+import * as Yup from "yup";
 // @mui
 import {
-  Box,
-  Tab,
-  Tabs,
-  Card,
-  Table,
-  Switch,
-  Button,
-  Tooltip,
-  Divider,
-  TableBody,
-  Container,
-  IconButton,
-  TableContainer,
-  TablePagination,
-  FormControlLabel,
-  Dialog,
-  TextField,
-  DialogTitle,
-  DialogContent,
-  Stack,
-  DialogActions,
-  DialogContentText,
+  Box, Button, Card, Container, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, Stack, Switch, Table, TableBody, TableContainer,
+  TablePagination
 } from "@mui/material";
 // @mui
 import { LoadingButton } from "@mui/lab";
 
-import { useForm, Controller } from "react-hook-form";
+import { useForm } from "react-hook-form";
 
-import axios from "../../utils/axios";
 import { updateDesignationList } from "../../redux/slices/coil";
+import axios from "../../utils/axios";
 
 import {
-  FormProvider,
-  RHFSelect,
-  RHFSwitch,
-  RHFTextField,
-  RHFUploadAvatar,
+  FormProvider, RHFTextField
 } from "../../components/hook-form";
 
 import LoadingScreen from "../../components/LoadingScreen";
-import { useDispatch, useSelector } from "../../redux/store";
 import { getDesignationList, updateDesignationStatus } from "../../redux/slices/coil";
+import { useDispatch, useSelector } from "../../redux/store";
 // routes
-import { PATH_COIL } from "../../routes/paths";
 // hooks
-import useTabs from "../../hooks/useTabs";
 import useSettings from "../../hooks/useSettings";
-import useTable, { getComparator, emptyRows } from "../../hooks/useTable";
+import useTable, { emptyRows, getComparator } from "../../hooks/useTable";
+import useTabs from "../../hooks/useTabs";
 // _mock_
-import { _userList } from "../../_mock";
 // components
-import Page from "../../components/Page";
 import Iconify from "../../components/Iconify";
+import Page from "../../components/Page";
 import Scrollbar from "../../components/Scrollbar";
 import {
   TableEmptyRows,
   TableHeadCustom,
-  TableNoData,
-  TableSelectedActions,
+  TableNoData
 } from "../../components/table";
 
   import CoilSettingTableRow from "../coil/CoilSettingTableRow";
@@ -130,13 +101,16 @@ export default function Designation() {
     formState: { errors, isSubmitting },
   } = methods;
 
-  const onSubmit = async (data) => {
+  
+  const onSubmit = async () => {
+    const data= { designationName, description}
     try {
-      const response = await axios.post("product/type", data);
+      const response = await axios.post("designation", data);
       if (response.status === 201) {
         enqueueSnackbar("Designation added successfully!");
 
         handleClose();
+        reset();
       } else {
         enqueueSnackbar("Error while adding Designation details..", {
           variant: "error",
@@ -145,7 +119,7 @@ export default function Designation() {
     } catch (error) {
       setError("afterSubmit", { ...error, message: error.message });
     }
-    reset();
+  
   };
 
   const onSubmit1 = async () => {
@@ -340,20 +314,27 @@ export default function Designation() {
           <DialogContent>
             <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
               <Stack spacing={3} sx={{ mt: 3 }}>
-                <RHFTextField name='name' required label='Enter Designation Name' value={"hi"} />
+                <RHFTextField name='name' required label='Enter Designation Name' value={designationName}
+                  onChange={(e) => {
+                    setDesignationName(e.target.value);
+                  }} />
 
                 <RHFTextField
                   name='description'
                   multiline
                   rows={4}
                   label='Enter Designation Description'
+                  value={description}
+                  onChange={(e) => {
+                    setDescription(e.target.value);
+                  }}
                 />
               </Stack>
               <DialogActions>
                 <Button onClick={handleClose} color='inherit'>
                   Cancel
                 </Button>
-                <LoadingButton type='submit' variant='contained' loading={isSubmitting}>
+                <LoadingButton type='submit' variant='contained' loading={isSubmitting}> 
                   Save Designation
                 </LoadingButton>
               </DialogActions>
