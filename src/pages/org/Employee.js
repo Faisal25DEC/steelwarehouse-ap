@@ -5,16 +5,7 @@ import { useState, useEffect } from "react";
 import { Link as RouterLink, useNavigate } from "react-router-dom";
 import { useSnackbar } from "notistack";
 // @mui
-import {
-  Box,
-  Tab,
-  Tabs,
-  Card,
-  Table,
-  Switch,
-  Button,
-  Tooltip,
-  Divider,
+import { Box, Tab, Tabs, Card, Table, Switch, Button, Tooltip, Divider,
   TableBody,
   Container,
   IconButton,
@@ -35,7 +26,7 @@ import { LoadingButton } from "@mui/lab";
 import { useForm, Controller } from "react-hook-form";
 
 import axios from "../../utils/axios";
-import { updateEmployeeList } from "../../redux/slices/coil";
+import { updateEmployeeList,  getEmployeeList, updateEmployeeStatus } from "../../redux/slices/coil";
 
 import {
   FormProvider,
@@ -47,7 +38,7 @@ import {
 
 import LoadingScreen from "../../components/LoadingScreen";
 import { useDispatch, useSelector } from "../../redux/store";
-import { getEmployeeList, updateEmployeeStatus } from "../../redux/slices/coil";
+
 // routes
 import { PATH_COIL } from "../../routes/paths";
 // hooks
@@ -155,7 +146,7 @@ export default function Employee() {
 
   const [open, setOpen] = useState(false);
   const [openEdit, setOpenEdit] = useState(false);
-  //const [dialog, setDialog] = useState(DIALOG_DATA);
+  // const [dialog, setDialog] = useState(DIALOG_DATA);
   const dispatch = useDispatch();
   const { employeeList1, isLoading } = useSelector((state) => state.coil);
   const [employeeList] = useState([

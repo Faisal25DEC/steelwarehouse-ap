@@ -5,7 +5,7 @@ import { HOST_API } from "../config";
 // ----------------------------------------------------------------------
 
 const axiosInstance = axios.create({
-  baseURL: "http://159.65.152.185:8081/api",
+  baseURL: HOST_API,
 });
 
 axiosInstance.interceptors.response.use(

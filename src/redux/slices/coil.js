@@ -157,10 +157,10 @@ export function getCoilItemList() {
   };
 }
 
-export async function updateCoilItemList(id, description, itemName) {
+export async function updateCoilItemList(id, desc, itemName) {
   try {
     const data = {
-      description: description,
+      description: desc,
       name: itemName,
     };
     const response = await axios.put(`product/type/${id}`, data);

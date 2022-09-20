@@ -35,7 +35,6 @@ import { LoadingButton } from "@mui/lab";
 import { useForm, Controller } from "react-hook-form";
 
 import axios from "../../utils/axios";
-import { updateCoilItemList } from "../../redux/slices/coil";
 
 import {
   FormProvider,
@@ -47,7 +46,7 @@ import {
 
 import LoadingScreen from "../../components/LoadingScreen";
 import { useDispatch, useSelector } from "../../redux/store";
-import { getCoilItemList, updateCoilItemStatus } from "../../redux/slices/coil";
+import { getCoilItemList, updateCoilItemStatus , updateCoilItemList} from "../../redux/slices/coil";
 // routes
 import { PATH_COIL } from "../../routes/paths";
 // hooks
@@ -135,17 +134,18 @@ export default function ItemList() {
       const response = await axios.post("product/type", data);
       if (response.status === 201) {
         enqueueSnackbar("Item added successfully!");
-
         handleClose();
+        reset();
       } else {
         enqueueSnackbar("Error while adding Item details..", {
           variant: "error",
         });
       }
+     
     } catch (error) {
       setError("afterSubmit", { ...error, message: error.message });
     }
-    reset();
+   
   };
 
   const onSubmit1 = async () => {

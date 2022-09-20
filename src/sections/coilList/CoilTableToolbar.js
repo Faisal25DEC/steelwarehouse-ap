@@ -3,8 +3,9 @@ import { Stack, InputAdornment, TextField, MenuItem, Box } from "@mui/material";
 import { Icon } from "@iconify/react";
 import { useTheme } from "@mui/material/styles";
 // components
-import Iconify from "../../components/Iconify";
 import { CSVLink } from "react-csv";
+import Iconify from "../../components/Iconify";
+
 // ----------------------------------------------------------------------
 
 CoilTableToolbar.propTypes = {
