@@ -9,6 +9,7 @@ import calendarReducer from './slices/calendar';
 import kanbanReducer from './slices/kanban';
 import coilReducer from './slices/coil';
 import adminReducer from './slices/admin';
+import saleOrderReducer from './slices/saleOrder';
 
 // ----------------------------------------------------------------------
 
@@ -33,6 +34,7 @@ const rootReducer = combineReducers({
   kanban: kanbanReducer,
   coil:coilReducer,
   admin:adminReducer,
+  saleOrder:saleOrderReducer,
   product: persistReducer(productPersistConfig, productReducer),
 });
 

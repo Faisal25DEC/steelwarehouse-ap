@@ -101,14 +101,9 @@ const navConfig = [
     items: [
       {
         title: 'Sale Order',
-        path: PATH_SALE.root,
-        icon: <Icon icon="fa6-solid:file-invoice" />,
-        children: [
-                  { title: 'Orders', path: PATH_SALE.order.list },
-                  { title: 'Add New Order ', path: PATH_SALE.order.new }
-                ],
+        path: PATH_SALE.order.list,
+        icon: <Icon icon="fa6-solid:file-invoice" />
       },
-      
     ]
   },
    // Admin
@@ -119,8 +114,7 @@ const navConfig = [
       {
         title: 'Organisation Settings',
         path: PATH_ADMIN_ORG.orgSettings,
-        icon: <Icon icon="eos-icons:organization" />,
-        
+        icon: <Icon icon="eos-icons:organization" />
       },
       {
         title: 'Coil Settings',

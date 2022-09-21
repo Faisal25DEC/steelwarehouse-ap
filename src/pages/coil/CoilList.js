@@ -488,7 +488,7 @@ function applySortFilter({
   }
   if (filterMake !== "all" && filterItem !== "all" && filterGrade !== "all") {
     coilList = coilList.filter((coil) => {
-      //console.log(coil.item, filterItem);
+      // console.log(coil.item, filterItem);
       return coil.make === filterMake && coil.type === filterItem && coil.grade === filterGrade;
     });
   } else if (filterMake !== "all" && filterItem !== "all") {

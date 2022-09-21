@@ -154,7 +154,7 @@ export default function ItemList() {
 
   const [open, setOpen] = useState(false);
   const [openEdit, setOpenEdit] = useState(false);
-  //const [dialog, setDialog] = useState(DIALOG_DATA);
+  // const [dialog, setDialog] = useState(DIALOG_DATA);
   const dispatch = useDispatch();
   const { itemList, isLoading } = useSelector((state) => state.coil);
 

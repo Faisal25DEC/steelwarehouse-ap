@@ -213,10 +213,11 @@ export function getCoilList() {
     }
   };
 }
-export async function updateEmployeeList(id, description, employeeName) {
+
+export async function updateEmployeeList(id, desc, employeeName) {
   try {
     const data = {
-      description: description,
+      description: desc,
       name: employeeName,
     };
     const response = await axios.put(`product/type/${id}`, data);

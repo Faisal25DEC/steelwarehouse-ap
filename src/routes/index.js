@@ -119,8 +119,8 @@ export default function Router() {
         </AuthGuard>
       ),
       children: [
-        { path: 'order/list', element:  <ComingSoon /> },
-        { path: 'order/new', element:  <ComingSoon /> }
+        { path: 'order/list', element: <SaleOrder /> },
+        { path:'order/new', element: <NewSaleOrder/> }
       ]
     },
 
@@ -138,6 +138,7 @@ export default function Router() {
         { path: 'org/departments', element:  <Department/> } ,
         { path: 'org/designations', element:  <Designation/> } ,
         { path: 'org/employees', element:  <Employee/> },  
+        { path: 'org/customer', element:  <Customer/> },
       ]
     },
     // {
@@ -186,18 +187,20 @@ const CoilDetails = Loadable(lazy(() => import('../pages/coil/CoilDetails')));
 const CoilNo = Loadable(lazy(() => import('../pages/coil/CoilNo')));
 
 // Sale
-const NewSaleOrder = Loadable(lazy(() => import('../pages/sale/NewSaleOrder')));
+const SaleOrder = Loadable(lazy(() => import('../pages/Sale/SaleOrder')));
+const NewSaleOrder = Loadable(lazy(() => import('../pages/Sale/NewSaleOrder')));
 
 // Admin 
-const OrgSettings = Loadable(lazy(() => import('../pages/org/OrgSettings')));
-const Department = Loadable(lazy(() => import('../pages/org/Department')));
-const Designation = Loadable(lazy(() => import('../pages/org/Designation')));
-const Employee = Loadable(lazy(() => import('../pages/org/Employee')));
+const OrgSettings = Loadable(lazy(() => import('../pages/Organisation/OrgSettings')));
+const Department = Loadable(lazy(() => import('../pages/Organisation/Department')));
+const Designation = Loadable(lazy(() => import('../pages/Organisation/Designation')));
+const Employee = Loadable(lazy(() => import('../pages/Organisation/Employee')));
+const Customer = Loadable(lazy(() => import('../pages/Organisation/Customer')));
 
 // INVOICE
 const InvoiceList = Loadable(lazy(() => import('../pages/dashboard/InvoiceList')));
 const InvoiceDetails = Loadable(lazy(() => import('../pages/dashboard/InvoiceDetails')));
-const InvoiceCreate = Loadable(lazy(() => import('../pages/sale/NewSaleOrder')));
+const InvoiceCreate = Loadable(lazy(() => import('../pages/Sale/SaleOrder')));
 const InvoiceEdit = Loadable(lazy(() => import('../pages/dashboard/InvoiceEdit')));
 
 // BLOG

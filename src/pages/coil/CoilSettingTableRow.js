@@ -50,7 +50,6 @@ export default function CoilSettingTableRow({
   setId,
 }) {
   const theme = useTheme();
-  //console.log(row);
   const { isActive, name, id, addedEmpName, lastUpdatedTime, modifiedEmpName, description } = row;
   const [active, setActive] = useState(isActive);
   const [showLoading, setShowLoading] = useState(false);

@@ -10,7 +10,8 @@ const initialState = {
   companyList: [],
   departmentList: [],
   destinationList: [],
-  employeeList: []
+  employeeList: [],
+  CustomerList:[]
 };
 
 const slice = createSlice({
@@ -53,10 +54,10 @@ const slice = createSlice({
 // Reducer
 export default slice.reducer;
 
-export async function updateEmployeeList(id, description, designationName) {
+export async function updateEmployeeList(id, desc, designationName) {
   try {
     const data = {
-      description: description,
+      description: desc,
       name: designationName,
     };
     const response = await axios.put(`product/type/${id}`, data);
@@ -68,10 +69,10 @@ export async function updateEmployeeList(id, description, designationName) {
 
 
 
-export async function updateDesignationList(id, description, designationName) {
+export async function updateDesignationList(id, desc, designationName) {
   try {
     const data = {
-      description: description,
+      description: desc,
       name: designationName,
     };
     const response = await axios.put(`product/type/${id}`, data);
@@ -81,10 +82,10 @@ export async function updateDesignationList(id, description, designationName) {
   }
 }
 
-export async function updateCompanyList(id, description, companyName) {
+export async function updateCompanyList(id, desc, companyName) {
   try {
     const data = {
-      description: description,
+      description: desc,
       name: companyName,
     };
     const response = await axios.put(`product/type/${id}`, data);
@@ -94,10 +95,10 @@ export async function updateCompanyList(id, description, companyName) {
   }
 }
 
-export async function updateDepartmentList(id, description, departmentName) {
+export async function updateDepartmentList(id, desc, departmentName) {
   try {
     const data = {
-      description: description,
+      description: desc,
       name: departmentName,
     };
     const response = await axios.put(`product/type/${id}`, data);
@@ -204,4 +205,37 @@ export function getDepartmentList() {
   };
 }
 
+export function updateCustomerList() {
+  return async () => {
+    dispatch(slice.actions.startLoading());
+    try {
+      const response = await axios.get("product/type"); 
+      dispatch(slice.actions.getDepartmentListSuccess(response.data));
+    } catch (error) {
+      dispatch(slice.actions.hasError(error));
+    }
+  };
+}
+export function getCustomerList() {
+  return async () => {
+    dispatch(slice.actions.startLoading());
+    try {
+      const response = await axios.get("product/type"); 
+      dispatch(slice.actions.getDepartmentListSuccess(response.data));
+    } catch (error) {
+      dispatch(slice.actions.hasError(error));
+    }
+  };
+}
+export function updateCustomerStatus() {
+  return async () => {
+    dispatch(slice.actions.startLoading());
+    try {
+      const response = await axios.get("product/type"); 
+      dispatch(slice.actions.getDepartmentListSuccess(response.data));
+    } catch (error) {
+      dispatch(slice.actions.hasError(error));
+    }
+  };
+}
 

@@ -5,7 +5,7 @@ import { Box, Fab, Zoom, Fade, Button, Tooltip, Container, IconButton } from '@m
 // routes
 import { PATH_PAGE } from '../../../routes/paths';
 // layouts
-import Layout from '../../../layouts';
+import Layout from '../../../layouts copy';
 // components
 import Page from '../../../components/Page';
 import Iconify from '../../../components/Iconify';
