@@ -80,13 +80,15 @@ export default function Designation() {
   } = useTable();
 
   const { enqueueSnackbar } = useSnackbar();
-
+  const [departmentName, setDepartmentName] = useState("");
+  const [description, setDescription] = useState("");
+  const [id, setId] = useState("");
   const AddDepartmentSchema = Yup.object().shape({
-    name: Yup.string().required("Department Name is required"),
+    departmentName: Yup.string().required("Department Name is required"),
   });
 
   const EditDepartmentSchema = Yup.object().shape({
-    name: Yup.string().required("Department Name is required"),
+    departmentName: Yup.string().required("Department Name is required"),
   });
 
   const methods = useForm({
@@ -100,13 +102,17 @@ export default function Designation() {
     formState: { errors, isSubmitting },
   } = methods;
 
-  const onSubmit = async (data) => {
+  const onSubmit = async () => {
+
+    const data = {departmentName, description}
+console.log(data)
     try {
-      const response = await axios.post("product/type", data);
+      const response = await axios.post("api/department", data);
       if (response.status === 201) {
         enqueueSnackbar("Department added successfully!");
 
         handleClose();
+        reset();
       } else {
         enqueueSnackbar("Error while adding Department details..", {
           variant: "error",
@@ -115,7 +121,6 @@ export default function Designation() {
     } catch (error) {
       setError("afterSubmit", { ...error, message: error.message });
     }
-    reset();
   };
 
   const onSubmit1 = async () => {
@@ -183,9 +188,7 @@ export default function Designation() {
     modifiedEmpName:"Syed Nawaz"
     }
     ])
-  const [departmentName, setDepartmentName] = useState("");
-  const [description, setDescription] = useState("");
-  const [id, setId] = useState("");
+ 
 
   useEffect(() => {
     dispatch(getDepartmentList());
@@ -308,15 +311,27 @@ export default function Designation() {
           <DialogTitle>Add Department</DialogTitle>
 
           <DialogContent>
-            <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
+            <FormProvider methods={methods} onSubmit={()=>{ 
+            console.log(onSubmit);
+           ///// handleSubmit(onSubmit)
+            
+          }
+          } >
               <Stack spacing={3} sx={{ mt: 3 }}>
-                <RHFTextField name='name' required label='Enter Department Name' value={"hi"} />
+                <RHFTextField name='name' required label='Enter Department Name' value={departmentName} 
+                   onChange={(e) => {
+                    setDepartmentName(e.target.value);
+                   }}/>
 
                 <RHFTextField
                   name='description'
                   multiline
                   rows={4}
                   label='Enter Department Description'
+                  value={description}
+                  onChange={(e) => {
+                    setDescription(e.target.value);
+                  }}
                 />
               </Stack>
               <DialogActions>

@@ -11,7 +11,8 @@ const initialState = {
   departmentList: [],
   destinationList: [],
   employeeList: [],
-  CustomerList:[]
+  CustomerList:[],
+  organisationList:[]
 };
 
 const slice = createSlice({
@@ -42,6 +43,11 @@ const slice = createSlice({
     getDepartmentListSuccess(state, action) {
       state.isLoading = false;
       state.departmentList = action.payload;
+    },
+
+    getOrganisationListSuccess(state, action) {
+      state.isLoading = false;
+      state.organisationList = action.payload;
     },
 
     getCompanyListSuccess(state, action) {
@@ -161,7 +167,7 @@ export function getDesignationList() {
   return async () => {
     dispatch(slice.actions.startLoading());
     try {
-      const response = await axios.get("product/type"); 
+      const response = await axios.get("designation"); 
       dispatch(slice.actions.getDesignationListSuccess(response.data));
     } catch (error) {
       dispatch(slice.actions.hasError(error));
@@ -185,7 +191,7 @@ export function getEmployeeList() {
   return async () => {
     dispatch(slice.actions.startLoading());
     try {
-      const response = await axios.get("product/type"); 
+      const response = await axios.get("/employee"); 
       dispatch(slice.actions.getEmployeeListSuccess(response.data));
     } catch (error) {
       dispatch(slice.actions.hasError(error));
@@ -197,8 +203,19 @@ export function getDepartmentList() {
   return async () => {
     dispatch(slice.actions.startLoading());
     try {
-      const response = await axios.get("product/type"); 
+      const response = await axios.get("/department"); 
       dispatch(slice.actions.getDepartmentListSuccess(response.data));
+    } catch (error) {
+      dispatch(slice.actions.hasError(error));
+    }
+  };
+}
+export function getOrganisationList() {
+  return async () => {
+    dispatch(slice.actions.startLoading());
+    try {
+      const response = await axios.get("/organisatin"); 
+      dispatch(slice.actions.getOrganisationListSuccess(response.data));
     } catch (error) {
       dispatch(slice.actions.hasError(error));
     }
@@ -238,4 +255,3 @@ export function updateCustomerStatus() {
     }
   };
 }
-

@@ -34,7 +34,7 @@ export default function EmployeeCreate() {
           heading={!isEdit ? 'Create a new Employee' : 'Edit Employee'}
           links={[
             { name: 'Dashboard', href: PATH_DASHBOARD.root },
-            { name: 'Employee', href: PATH_DASHBOARD.employee.list },
+            { name: 'Employee', href: PATH_DASHBOARD.employees },
             { name: !isEdit ? 'New employee' : capitalCase(name) },
           ]}
         />

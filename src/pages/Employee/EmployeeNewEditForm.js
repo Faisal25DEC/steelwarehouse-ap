@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import * as Yup from 'yup';
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSnackbar } from 'notistack';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -20,6 +20,9 @@ import { countries } from '../../_mock';
 // components
 import Label from '../../components/Label';
 import { FormProvider, RHFSelect, RHFSwitch, RHFTextField, RHFUploadAvatar } from '../../components/hook-form';
+import { dispatch } from 'src/redux/store';
+import { getDepartmentList, getDesignationList, getOrganisationList } from 'src/redux/slices/admin';
+import { useSelector } from 'react-redux';
 
 
 // ----------------------------------------------------------------------
@@ -38,9 +41,9 @@ export default function EmployeeNewEditForm({ isEdit, currentEmployee }) {
     name: Yup.string().required('Name is required'),
     email: Yup.string().required('Email is required').email(),
     phoneNumber: Yup.string().required('Phone number is required'),
-    address: Yup.string().required('Address is required'),
-    designation: Yup.string().required('designation Number is required'),
-    department: Yup.string().required('department Number is required'),
+    organisation: Yup.string().required('Organisation is required'),
+    designation: Yup.string().required('Designation Number is required'),
+    department: Yup.string().required('Department Number is required'),
 
     avatarUrl: Yup.mixed().test('required', 'Avatar is required', (value) => value !== ''),
   });
@@ -50,7 +53,7 @@ export default function EmployeeNewEditForm({ isEdit, currentEmployee }) {
       name: currentEmployee?.name || '',
       email: currentEmployee?.email || '',
       phoneNumber: currentEmployee?.phoneNumber || '',
-      address: currentEmployee?.address || '',
+      organisation: currentEmployee?.organisation || '',
       designation :currentEmployee?.designation || '',
       department: currentEmployee?.department || '',
       avatarUrl: currentEmployee?.avatarUrl || '',
@@ -87,6 +90,22 @@ export default function EmployeeNewEditForm({ isEdit, currentEmployee }) {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isEdit, currentEmployee]);
+
+  const { depatmentList,  isLoading, designationList, organisationList} = useSelector((state) => state.admin);
+
+
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    dispatch(getDesignationList());
+  }, []);
+  useEffect(() => {
+    dispatch(getDepartmentList());
+  }, []);
+  useEffect(() => {
+    dispatch(getOrganisationList());
+  }, []);
+
+
 
   const onSubmit = async () => {
     try {
@@ -127,6 +146,9 @@ export default function EmployeeNewEditForm({ isEdit, currentEmployee }) {
 
   return (
     <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
+       {isLoading ? (
+                  <LoadingScreen />
+                ) : (
       <Grid container spacing={3}>
         <Grid item xs={12} md={4}>
           <Card sx={{ py: 10, px: 3 }}>
@@ -223,17 +245,31 @@ export default function EmployeeNewEditForm({ isEdit, currentEmployee }) {
               <RHFTextField name="name" label="Full Name" />
               <RHFTextField name="email" label="Email Address" />
               <RHFTextField name="phoneNumber" label="Phone Number" />
-
-              <RHFSelect name="department" label="Department" placeholder="Department">
+              <RHFSelect name="organisation" label="Organisation" placeholder="Organisation">
                 <option value="" />
-                {countries.map((option) => (
+                {organisationList.map((option) => (
                   <option key={option.code} value={option.label}>
                     {option.label}
                   </option>
                 ))}
               </RHFSelect>
-              <RHFTextField name="address" label="Address" />
-              <RHFTextField name="designation" label="Designation" />
+              <RHFSelect name="department" label="Department" placeholder="Department">
+                <option value="" />
+                {depatmentList.map((option) => (
+                  <option key={option.code} value={option.label}>
+                    {option.label}
+                  </option>
+                ))}
+              </RHFSelect>
+              <RHFSelect name="designation" label="Designation" placeholder="Designation">
+                <option value="" />
+                {designationList.map((option) => (
+                  <option key={option.code} value={option.label}>
+                    {option.label}
+                  </option>
+                ))}
+              </RHFSelect>
+
             </Box>
 
             <Stack alignItems="flex-end" sx={{ mt: 3 }}>
@@ -243,7 +279,7 @@ export default function EmployeeNewEditForm({ isEdit, currentEmployee }) {
             </Stack>
           </Card>
         </Grid>
-      </Grid>
+      </Grid>)}
     </FormProvider>
   );
 }
