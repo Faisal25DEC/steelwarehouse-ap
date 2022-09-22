@@ -213,17 +213,3 @@ export function getCoilList() {
     }
   };
 }
-
-export async function updateEmployeeList(id, desc, employeeName) {
-  try {
-    const data = {
-      description: desc,
-      name: employeeName,
-    };
-    const response = await axios.put(`product/type/${id}`, data);
-    return response.data;
-  } catch (error) {
-    return false;
-  }
-}
-

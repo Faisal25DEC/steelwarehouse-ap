@@ -32,8 +32,8 @@ export default function UserCreate() {
         <HeaderBreadcrumbs
           heading={!isEdit ? 'Create a new user' : 'Edit user'}
           links={[
-            // { name: 'Dashboard', href: PATH_ADMIN_USER.root },
-            // { name: 'User', href: PATH_ADMIN_USER.appUser.list },
+            { name: 'Dashboard', href: PATH_ADMIN_USER.root },
+            { name: 'User', href: PATH_ADMIN_USER.appUser.list },
             { name: !isEdit ? 'New user' : capitalCase(name) },
           ]}
         />

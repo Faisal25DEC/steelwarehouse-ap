@@ -5,7 +5,16 @@ import { useState, useEffect } from "react";
 import { Link as RouterLink, useNavigate } from "react-router-dom";
 import { useSnackbar } from "notistack";
 // @mui
-import { Box, Tab, Tabs, Card, Table, Switch, Button, Tooltip, Divider,
+import {
+  Box,
+  Tab,
+  Tabs,
+  Card,
+  Table,
+  Switch,
+  Button,
+  Tooltip,
+  Divider,
   TableBody,
   Container,
   IconButton,
@@ -38,9 +47,8 @@ import {
 
 import LoadingScreen from "../../components/LoadingScreen";
 import { useDispatch, useSelector } from "../../redux/store";
-
 // routes
-import { PATH_COIL } from "../../routes/paths";
+import { PATH_ADMIN_ORG, PATH_COIL } from "../../routes/paths";
 // hooks
 import useTabs from "../../hooks/useTabs";
 import useSettings from "../../hooks/useSettings";
@@ -59,7 +67,9 @@ import {
 } from "../../components/table";
 
   import CoilSettingTableRow from "../coil/CoilSettingTableRow";
+import UserCreate from "../dashboard/UserCreate";
 import EmployeeCreate from "../Employee/EmployeeCreate";
+import HeaderBreadcrumbs from "src/components/HeaderBreadcrumbs";
 
 // ----------------------------------------------------------------------
 
@@ -127,8 +137,8 @@ export default function Employee() {
       const response = await axios.post("product/type", data);
       if (response.status === 201) {
         enqueueSnackbar("Employee added successfully!");
-
         handleClose();
+        reset();
       } else {
         enqueueSnackbar("Error while adding Employee details..", {
           variant: "error",
@@ -137,7 +147,6 @@ export default function Employee() {
     } catch (error) {
       setError("afterSubmit", { ...error, message: error.message });
     }
-    reset();
   };
 
   const onSubmit1 = async () => {
@@ -146,7 +155,7 @@ export default function Employee() {
 
   const [open, setOpen] = useState(false);
   const [openEdit, setOpenEdit] = useState(false);
-  // const [dialog, setDialog] = useState(DIALOG_DATA);
+  //const [dialog, setDialog] = useState(DIALOG_DATA);
   const dispatch = useDispatch();
   const { employeeList1, isLoading } = useSelector((state) => state.admin);
   const [employeeList] = useState([
@@ -253,15 +262,27 @@ export default function Employee() {
     <>
       <Page title='Employee'>
         <Container maxWidth={themeStretch ? false : "lg"}>
-          <Button
+          
+          <HeaderBreadcrumbs
+          heading="Employee"
+          links={[
+            { name: 'Dashboard', href: PATH_ADMIN_ORG.root },
+            { name: 'Employee', href: PATH_ADMIN_ORG.employee.employees },
+            { name: 'Create' },
+          ]}
+          action={
+            <Button
             variant='contained'
-            onClick={handleOpen}
+            // onClick={handleOpen}
+            component={RouterLink}
+            to={PATH_ADMIN_ORG.employee.create}
             sx={{ mb: 5 }}
-            startIcon={<Iconify icon={"eva:plus-fill"} />}
+            startIcon={<Iconify icon={'eva:plus-fill'} />}
           >
             New Employee
           </Button>
-
+          }
+        />
           <Card>
             <Scrollbar>
               <TableContainer sx={{ minWidth: 800, position: "relative" }}>
