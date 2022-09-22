@@ -3,10 +3,12 @@ import { useSnackbar } from "notistack";
 import { useEffect, useState } from "react";
 import * as Yup from "yup";
 import NextLink from 'next/link';
+
+import { Link as RouterLink } from 'react-router-dom';
 // @mui
 import {
   Box, Button, Card, Container, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, Stack, Switch, Table, TableBody, TableContainer,
-  TablePagination
+  TablePagination, Link
 } from "@mui/material";
 // @mui
 import { LoadingButton } from "@mui/lab";
@@ -178,11 +180,26 @@ export default function SaleOrder() {
             ]}
 
             action={
-              <NextLink href={PATH_SALE.order.new} passHref>
-              <Button variant="contained" startIcon={<Iconify icon={'eva:plus-fill'} />}>
-                New Order
+
+              <Link
+      key='Nama'
+      variant="body2"
+      component={RouterLink}
+      to={PATH_SALE.order.new}
+      // sx={{
+      //   lineHeight: 2,
+      //   display: 'flex',
+      //   alignItems: 'center',
+      //   color: 'text.primary',
+      //   '& > div': { display: 'inherit' },
+      // }}
+    >
+      <Button variant="contained" startIcon={<Iconify icon={'eva:plus-fill'} />}>
+                New Orders
               </Button>
-            </NextLink>
+    </Link>
+
+             
             }
           />
     
