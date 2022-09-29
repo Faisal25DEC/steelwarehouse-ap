@@ -12,6 +12,10 @@ import { LoadingButton } from '@mui/lab';
 import { Box, Card, Grid, Stack, Switch, Typography, FormControlLabel } from '@mui/material';
 
 // utils
+import { useSelector } from 'react-redux';
+import { getDepartmentList, getDesignationList, getOrganisationList } from '../../redux/slices/admin';
+
+import { dispatch } from '../../redux/store';
 import { fData } from '../../utils/formatNumber';
 // routes
 import { PATH_DASHBOARD } from '../../routes/paths';
@@ -20,9 +24,8 @@ import { countries } from '../../_mock';
 // components
 import Label from '../../components/Label';
 import { FormProvider, RHFSelect, RHFSwitch, RHFTextField, RHFUploadAvatar } from '../../components/hook-form';
-import { dispatch } from 'src/redux/store';
-import { getDepartmentList, getDesignationList, getOrganisationList } from 'src/redux/slices/admin';
-import { useSelector } from 'react-redux';
+import LoadingScreen from "../../components/LoadingScreen";
+
 
 
 // ----------------------------------------------------------------------

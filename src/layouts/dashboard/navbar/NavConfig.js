@@ -115,9 +115,6 @@ const navConfig = [
         title: 'Organisation Settings',
         path: PATH_ADMIN_ORG.orgSettings,
         icon: <Icon icon="eos-icons:organization" />,
-        title: 'Organisation',
-        path: PATH_ADMIN_ORG.root,
-        icon: <Icon icon="eos-icons:organization" />,
         children: [
           {
             title: 'Company',
@@ -136,6 +133,12 @@ const navConfig = [
             path: PATH_ADMIN_ORG.employee.employees
           }
         ] ,
+      },
+      {
+        title: 'Party / Customer',
+        path: PATH_ADMIN_ORG.customer.list,
+        icon: <Icon icon="raphael:customer" />
+       
       },
       {
         title: 'Coil Settings',

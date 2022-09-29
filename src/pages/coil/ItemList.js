@@ -144,8 +144,7 @@ export default function ItemList() {
      
     } catch (error) {
       setError("afterSubmit", { ...error, message: error.message });
-    }
-   
+    } 
   };
 
   const onSubmit1 = async () => {

@@ -2,7 +2,6 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { useSnackbar } from "notistack";
 import { useEffect, useState } from "react";
 import * as Yup from "yup";
-import NextLink from 'next/link';
 
 import { Link as RouterLink } from 'react-router-dom';
 // @mui
@@ -128,7 +127,7 @@ export default function SaleOrder() {
   // const [dialog, setDialog] = useState(DIALOG_DATA);
   const dispatch = useDispatch();
   const { SaleOrderList, isLoading } = useSelector((state) => state.saleOrder);
-  
+
 
 
   useEffect(() => {
@@ -168,41 +167,26 @@ export default function SaleOrder() {
     (!dataFiltered.length && !!filterName) ||
     (!dataFiltered.length && !!filterRole) ||
     (!dataFiltered.length && !!filterStatus);
-    
+
   return (
     <>
       <Page title='Order: List'>
         <Container maxWidth={themeStretch ? false : "lg"}>
-        <HeaderBreadcrumbs
+          <HeaderBreadcrumbs
             heading="Order"
             links={[
-              { name: 'List'}
+              { name: 'List' }
             ]}
 
             action={
-
-              <Link
-      key='Nama'
-      variant="body2"
-      component={RouterLink}
-      to={PATH_SALE.order.new}
-      // sx={{
-      //   lineHeight: 2,
-      //   display: 'flex',
-      //   alignItems: 'center',
-      //   color: 'text.primary',
-      //   '& > div': { display: 'inherit' },
-      // }}
-    >
-      <Button variant="contained" startIcon={<Iconify icon={'eva:plus-fill'} />}>
-                New Orders
-              </Button>
-    </Link>
-
-             
+              <Link key='SaleOrder' component={RouterLink} to={PATH_SALE.order.new}>
+                <Button variant="contained" startIcon={<Iconify icon={'eva:plus-fill'} />}>
+                  New Order
+                </Button>
+              </Link>
             }
           />
-    
+
           <Card>
             <Scrollbar>
               <TableContainer sx={{ minWidth: 800, position: "relative" }}>

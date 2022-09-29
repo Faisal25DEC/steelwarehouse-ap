@@ -139,6 +139,7 @@ export default function Router() {
         { path: 'org/designations', element:  <Designation/> } ,
         { path: 'org/employee', element:  <Employee/> },  
         { path: 'org/customer', element:  <Customer/> },
+        { path: 'org/customer/new', element:  <CustomerCreate/> },
         { path: 'org/employee/create', element:  <EmployeeCreate/> },
 
       ]
@@ -197,7 +198,8 @@ const OrgSettings = Loadable(lazy(() => import('../pages/Organisation/OrgSetting
 const Department = Loadable(lazy(() => import('../pages/Organisation/Department')));
 const Designation = Loadable(lazy(() => import('../pages/Organisation/Designation')));
 const Employee = Loadable(lazy(() => import('../pages/Organisation/Employee')));
-const Customer = Loadable(lazy(() => import('../pages/Organisation/Customer')));
+const Customer = Loadable(lazy(() => import('../pages/Organisation/Customer/Customer')));
+const CustomerCreate = Loadable(lazy(() => import('../pages/Organisation/Customer/CustomerCreate')));
 const Company = Loadable(lazy(() => import('../pages/Organisation/Company')));
 const EmployeeCreate = Loadable(lazy(() => import('../pages/Employee/EmployeeCreate')));
 
