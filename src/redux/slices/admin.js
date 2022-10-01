@@ -12,7 +12,7 @@ const initialState = {
   destinationList: [],
   employeeList: [],
   CustomerList:[],
-  organisationList:[]
+  warehouseList:[]
 };
 
 const slice = createSlice({
@@ -45,9 +45,9 @@ const slice = createSlice({
       state.departmentList = action.payload;
     },
 
-    getOrganisationListSuccess(state, action) {
+    getWarehouseListSuccess(state, action) {
       state.isLoading = false;
-      state.organisationList = action.payload;
+      state.warehouseList = action.payload;
     },
 
     getCompanyListSuccess(state, action) {
@@ -210,12 +210,12 @@ export function getDepartmentList() {
     }
   };
 }
-export function getOrganisationList() {
+export function getWarehouseList() {
   return async () => {
     dispatch(slice.actions.startLoading());
     try {
       const response = await axios.get("/organisatin"); 
-      dispatch(slice.actions.getOrganisationListSuccess(response.data));
+      dispatch(slice.actions.getWarehouseListSuccess(response.data));
     } catch (error) {
       dispatch(slice.actions.hasError(error));
     }

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSnackbar } from 'notistack';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+
 // form
 import { useForm, Controller } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -13,9 +14,9 @@ import { Box, Card, Grid, Stack, Switch, Typography, FormControlLabel } from '@m
 
 // utils
 import { useSelector } from 'react-redux';
-import { getDepartmentList, getDesignationList, getOrganisationList } from '../../redux/slices/admin';
-
 import { dispatch } from '../../redux/store';
+import { getDepartmentList, getDesignationList, getWarehouseList } from '../../redux/slices/admin';
+
 import { fData } from '../../utils/formatNumber';
 // routes
 import { PATH_DASHBOARD } from '../../routes/paths';
@@ -24,8 +25,8 @@ import { countries } from '../../_mock';
 // components
 import Label from '../../components/Label';
 import { FormProvider, RHFSelect, RHFSwitch, RHFTextField, RHFUploadAvatar } from '../../components/hook-form';
-import LoadingScreen from "../../components/LoadingScreen";
 
+import LoadingScreen from '../../components/LoadingScreen';
 
 
 // ----------------------------------------------------------------------
@@ -44,9 +45,9 @@ export default function EmployeeNewEditForm({ isEdit, currentEmployee }) {
     name: Yup.string().required('Name is required'),
     email: Yup.string().required('Email is required').email(),
     phoneNumber: Yup.string().required('Phone number is required'),
-    organisation: Yup.string().required('Organisation is required'),
-    designation: Yup.string().required('Designation Number is required'),
-    department: Yup.string().required('Department Number is required'),
+    warehouse: Yup.string().required('Warehouse is required'),
+    designation: Yup.string().required('Designation  is required'),
+    department: Yup.string().required('Department  is required'),
 
     avatarUrl: Yup.mixed().test('required', 'Avatar is required', (value) => value !== ''),
   });
@@ -56,7 +57,7 @@ export default function EmployeeNewEditForm({ isEdit, currentEmployee }) {
       name: currentEmployee?.name || '',
       email: currentEmployee?.email || '',
       phoneNumber: currentEmployee?.phoneNumber || '',
-      organisation: currentEmployee?.organisation || '',
+      warehouse: currentEmployee?.warehouse || '',
       designation :currentEmployee?.designation || '',
       department: currentEmployee?.department || '',
       avatarUrl: currentEmployee?.avatarUrl || '',
@@ -69,7 +70,7 @@ export default function EmployeeNewEditForm({ isEdit, currentEmployee }) {
   );
 
   const methods = useForm({
-    resolver: yupResolver(NewEmployeeSchema),
+    // resolver: yupResolver(NewEmployeeSchema),
     defaultValues,
   });
 
@@ -94,7 +95,7 @@ export default function EmployeeNewEditForm({ isEdit, currentEmployee }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isEdit, currentEmployee]);
 
-  const { depatmentList,  isLoading, designationList, organisationList} = useSelector((state) => state.admin);
+  const { depatmentList,  isLoading, designationList, warehouseList} = useSelector((state) => state.admin);
 
 
   const [open, setOpen] = useState(false);
@@ -105,14 +106,18 @@ export default function EmployeeNewEditForm({ isEdit, currentEmployee }) {
     dispatch(getDepartmentList());
   }, []);
   useEffect(() => {
-    dispatch(getOrganisationList());
+    dispatch(getWarehouseList());
   }, []);
 
 
 
-  const onSubmit = async () => {
+  const onSubmit = async (data) => {
+    // const data = {name, designation, department, email, warehouse, }
+console.log(defaultValues)
+console.log(data)
+
     try {
-        const response = await axios.put("", defaultValues);
+        const response = await axios.post("/employee", data );
         if (response.status === 200) {
           enqueueSnackbar(!isEdit ? 'Create success!' : 'Update success!');
   
@@ -150,11 +155,11 @@ export default function EmployeeNewEditForm({ isEdit, currentEmployee }) {
   return (
     <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
        {isLoading ? (
-                  <LoadingScreen />
+                  <LoadingScreen  />
                 ) : (
       <Grid container spacing={3}>
         <Grid item xs={12} md={4}>
-          <Card sx={{ py: 10, px: 3 }}>
+          <Card sx={{ py: 8, px: 3 }}>
             {isEdit && (
               <Label
                 color={values.status !== 'active' ? 'error' : 'success'}
@@ -164,7 +169,7 @@ export default function EmployeeNewEditForm({ isEdit, currentEmployee }) {
               </Label>
             )}
 
-            <Box sx={{ mb: 5 }}>
+            <Box >
               <RHFUploadAvatar
                 name="avatarUrl"
                 maxSize={3145728}
@@ -217,21 +222,6 @@ export default function EmployeeNewEditForm({ isEdit, currentEmployee }) {
               />
             )}
 
-            <RHFSwitch
-              name="isVerified"
-              labelPlacement="start"
-              label={
-                <>
-                  <Typography variant="subtitle2" sx={{ mb: 0.5 }}>
-                    Email Verified
-                  </Typography>
-                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                    Disabling this will automatically send the employee a verification email
-                  </Typography>
-                </>
-              }
-              sx={{ mx: 0, width: 1, justifyContent: 'space-between' }}
-            />
           </Card>
         </Grid>
 
@@ -248,9 +238,9 @@ export default function EmployeeNewEditForm({ isEdit, currentEmployee }) {
               <RHFTextField name="name" label="Full Name" />
               <RHFTextField name="email" label="Email Address" />
               <RHFTextField name="phoneNumber" label="Phone Number" />
-              <RHFSelect name="organisation" label="Organisation" placeholder="Organisation">
+              <RHFSelect name="warehouse" label="Warehouse" placeholder="Warehouse">
                 <option value="" />
-                {organisationList.map((option) => (
+                {warehouseList?.map((option) => (
                   <option key={option.code} value={option.label}>
                     {option.label}
                   </option>
@@ -258,7 +248,7 @@ export default function EmployeeNewEditForm({ isEdit, currentEmployee }) {
               </RHFSelect>
               <RHFSelect name="department" label="Department" placeholder="Department">
                 <option value="" />
-                {depatmentList.map((option) => (
+                {depatmentList?.map((option) => (
                   <option key={option.code} value={option.label}>
                     {option.label}
                   </option>
@@ -266,7 +256,7 @@ export default function EmployeeNewEditForm({ isEdit, currentEmployee }) {
               </RHFSelect>
               <RHFSelect name="designation" label="Designation" placeholder="Designation">
                 <option value="" />
-                {designationList.map((option) => (
+                {designationList?.map((option) => (
                   <option key={option.code} value={option.label}>
                     {option.label}
                   </option>

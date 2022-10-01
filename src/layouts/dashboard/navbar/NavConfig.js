@@ -114,25 +114,7 @@ const navConfig = [
       {
         title: 'Organisation Settings',
         path: PATH_ADMIN_ORG.orgSettings,
-        icon: <Icon icon="eos-icons:organization" />,
-        children: [
-          {
-            title: 'Company',
-            path: PATH_ADMIN_ORG.companies
-          },
-          {
-            title: 'Department',
-            path: PATH_ADMIN_ORG.departments
-          },
-          {
-            title: 'Designation',
-            path: PATH_ADMIN_ORG.designations
-          },
-          {
-            title: 'Employee',
-            path: PATH_ADMIN_ORG.employee.employees
-          }
-        ] ,
+        icon: <Icon icon="eos-icons:organization" />
       },
       {
         title: 'Party / Customer',
