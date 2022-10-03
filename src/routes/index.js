@@ -141,6 +141,8 @@ export default function Router() {
         { path: 'org/customer', element:  <Customer/> },
         { path: 'org/customer/new', element:  <CustomerCreate/> },
         { path: 'org/employee/create', element:  <EmployeeCreate/> },
+        { path: 'org/warehouses', element:  <Warehouse/> } ,
+
 
       ]
     },
@@ -202,6 +204,7 @@ const Customer = Loadable(lazy(() => import('../pages/Organisation/Customer/Cust
 const CustomerCreate = Loadable(lazy(() => import('../pages/Organisation/Customer/CustomerCreate')));
 const Company = Loadable(lazy(() => import('../pages/Organisation/Company')));
 const EmployeeCreate = Loadable(lazy(() => import('../pages/Employee/EmployeeCreate')));
+const Warehouse = Loadable(lazy(() => import('../pages/Organisation/Warehouse')));
 
 // INVOICE
 const InvoiceList = Loadable(lazy(() => import('../pages/dashboard/InvoiceList')));

@@ -9,7 +9,7 @@ const initialState = {
   error: null,
   companyList: [],
   departmentList: [],
-  destinationList: [],
+  designationList : [],
   employeeList: [],
   CustomerList:[],
   warehouseList:[]
@@ -162,7 +162,17 @@ export async function updateDepartmentStatus(typeID, status) {
   }
 }
 
-
+export async function updateWarehouseList(typeID, status) {
+  try {
+    const data = {
+      isActive: status,
+    };
+    const response = await axios.put(`product/type/${typeID}`, data);
+    return response.data.isTypeUpdated;
+  } catch (error) {
+    return false;
+  }
+}
 export function getDesignationList() {
   return async () => {
     dispatch(slice.actions.startLoading());
@@ -174,6 +184,7 @@ export function getDesignationList() {
     }
   };
 }
+
 
 export function getCompanyList() {
   return async () => {
@@ -214,7 +225,7 @@ export function getWarehouseList() {
   return async () => {
     dispatch(slice.actions.startLoading());
     try {
-      const response = await axios.get("/organisatin"); 
+      const response = await axios.get("/warehouse"); 
       dispatch(slice.actions.getWarehouseListSuccess(response.data));
     } catch (error) {
       dispatch(slice.actions.hasError(error));
@@ -250,6 +261,18 @@ export function updateCustomerStatus() {
     try {
       const response = await axios.get("product/type"); 
       dispatch(slice.actions.getDepartmentListSuccess(response.data));
+    } catch (error) {
+      dispatch(slice.actions.hasError(error));
+    }
+  };
+}
+
+export function updateWarehouseStatus() {
+  return async () => {
+    dispatch(slice.actions.startLoading());
+    try {
+      const response = await axios.get("product/type"); 
+      dispatch(slice.actions.getWarehouseListSuccess(response.data));
     } catch (error) {
       dispatch(slice.actions.hasError(error));
     }

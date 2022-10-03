@@ -15,6 +15,7 @@ import Company from './Company';
 import Department from './Department';
 import Designation from './Designation';
 import Employee from './Employee';
+import Warehouse from './Warehouse';
 
 
 export default function OrgSettings() {
@@ -42,6 +43,11 @@ export default function OrgSettings() {
         value: 'Designation',
         icon: <Iconify icon={'carbon:user-role'} width={20} height={20} />,
         component: <Designation />,
+      },
+      {
+        value: 'Warehouse',
+        icon: <Iconify icon={'mingcute:warehpuse-fill'} width={20} height={20} />,
+        component: <Warehouse />,
       }
     ];
   

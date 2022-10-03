@@ -58,6 +58,7 @@ export const PATH_ADMIN_ORG = {
   companies : path(ROOTS_ADMIN_ORG, '/companies'),
   departments : path(ROOTS_ADMIN_ORG, '/departments'),
   designations : path(ROOTS_ADMIN_ORG, '/designations'),
+  warehouses : path(ROOTS_ADMIN_ORG, '/warehouses'),
   customer : {
     list : path(ROOTS_ADMIN_ORG, '/customer'),
     new : path(ROOTS_ADMIN_ORG, '/customer/new')

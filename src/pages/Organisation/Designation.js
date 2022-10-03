@@ -129,7 +129,7 @@ export default function Designation() {
 
   const onSubmit = async (data) => {
     try {
-      const response = await axios.post("product/type", data);
+      const response = await axios.post("designation", data);
       if (response.status === 201) {
         enqueueSnackbar("Designation added successfully!");
 
@@ -154,63 +154,8 @@ export default function Designation() {
   const [openEdit, setOpenEdit] = useState(false);
   // const [dialog, setDialog] = useState(DIALOG_DATA);
   const dispatch = useDispatch();
-  const { designationList1, isLoading } = useSelector((state) => state.coil);
-  const [designationList] = useState([
-    {
-    id:1,
-    name:"HR COIL",
-    description:null,
-    isActive:true,
-    addedEmpName:"Nitin",
-    lastUpdatedTime:1660737871814,
-    modifiedEmpName:"Nitin"
-    },
-    {
-    id:2,
-    name:"HRPO COIL",
-    description:null,
-    isActive:true,
-    addedEmpName:"Nitin",
-    lastUpdatedTime:1660737880667,
-    modifiedEmpName:"Nitin"
-    },
-    {
-    id:3,
-    name:"CRCA COIL",
-    description:null,
-    isActive:true,
-    addedEmpName:"Nitin",
-    lastUpdatedTime:1660737887985,
-    modifiedEmpName:"Nitin"
-    },
-    {
-    id:4,
-    name:"GP COIL",
-    description:null,
-    isActive:true,
-    addedEmpName:"Nitin",
-    lastUpdatedTime:1660737894595,
-    modifiedEmpName:"Nitin"
-    },
-    {
-    id:5,
-    name:"CHECKERED COIL",
-    description:null,
-    isActive:false,
-    addedEmpName:"Nitin",
-    lastUpdatedTime:1661182549054,
-    modifiedEmpName:"Syed Nawaz"
-    },
-    {
-    id:6,
-    name:"his",
-    description:null,
-    isActive:true,
-    addedEmpName:"Syed Nawaz",
-    lastUpdatedTime:1660978999097,
-    modifiedEmpName:"Syed Nawaz"
-    }
-    ])
+  const { designationList, isLoading } = useSelector((state) => state.admin);
+
   const [designationName, setDesignationName] = useState("");
   const [description, setDescription] = useState("");
   const [id, setId] = useState("");
@@ -249,9 +194,9 @@ export default function Designation() {
   const denseHeight = dense ? 52 : 72;
 
   const isNotFound =
-    (!dataFiltered.length && !!filterName) ||
-    (!dataFiltered.length && !!filterRole) ||
-    (!dataFiltered.length && !!filterStatus);
+    (!dataFiltered?.length && !!filterName) ||
+    (!dataFiltered?.length && !!filterRole) ||
+    (!dataFiltered?.length && !!filterStatus);
 
   return (
     <>
@@ -409,15 +354,15 @@ export default function Designation() {
 // ----------------------------------------------------------------------
 
 function applySortFilter({ designationList, comparator, filterName, filterStatus, filterRole }) {
-  const stabilizedThis = designationList.map((el, index) => [el, index]);
+  const stabilizedThis = designationList?.map((el, index) => [el, index]);
 
-  stabilizedThis.sort((a, b) => {
+  stabilizedThis?.sort((a, b) => {
     const order = comparator(a[0], b[0]);
     if (order !== 0) return order;
     return a[1] - b[1];
   });
 
-  designationList = stabilizedThis.map((el) => el[0]);
+  designationList = stabilizedThis?.map((el) => el[0]);
 
   if (filterName) {
     designationList = designationList.filter(

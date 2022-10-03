@@ -27,6 +27,7 @@ import Label from '../../components/Label';
 import { FormProvider, RHFSelect, RHFSwitch, RHFTextField, RHFUploadAvatar } from '../../components/hook-form';
 
 import LoadingScreen from '../../components/LoadingScreen';
+import { HOST_API } from 'src/config';
 
 
 // ----------------------------------------------------------------------
@@ -61,7 +62,7 @@ export default function EmployeeNewEditForm({ isEdit, currentEmployee }) {
       designation :currentEmployee?.designation || '',
       department: currentEmployee?.department || '',
       avatarUrl: currentEmployee?.avatarUrl || '',
-      isVerified: currentEmployee?.isVerified || true,
+      isActive: currentEmployee?.isActive || false,
       status: currentEmployee?.status,
       
     }),
@@ -112,12 +113,15 @@ export default function EmployeeNewEditForm({ isEdit, currentEmployee }) {
 
 
   const onSubmit = async (data) => {
-    // const data = {name, designation, department, email, warehouse, }
+    const {name, designation :destinationID, department: departmentID , email, warehouse :wareHouseID } = data
+    const requestData = {name,destinationID,departmentID, email,wareHouseID}
 console.log(defaultValues)
 console.log(data)
 
+console.log(requestData)
+
     try {
-        const response = await axios.post("/employee", data );
+        const response = await axios.post(HOST_API+"employee", requestData );
         if (response.status === 200) {
           enqueueSnackbar(!isEdit ? 'Create success!' : 'Update success!');
   
@@ -192,18 +196,18 @@ console.log(data)
               />
             </Box>
 
-            {isEdit && (
+            
               <FormControlLabel
                 labelPlacement="start"
                 control={
                   <Controller
-                    name="status"
+                    name="isActive"
                     control={control}
                     render={({ field }) => (
                       <Switch
                         {...field}
                         checked={field.value !== 'active'}
-                        onChange={(event) => field.onChange(event.target.checked ? 'banned' : 'active')}
+                        onChange={(event) => field.onChange(event.target.checked ? 'deactivated' : 'active')}
                       />
                     )}
                   />
@@ -211,17 +215,15 @@ console.log(data)
                 label={
                   <>
                     <Typography variant="subtitle2" sx={{ mb: 0.5 }}>
-                      Banned
+                      Active
                     </Typography>
                     <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                      Apply disable account
+                     To Deactivate Account
                     </Typography>
                   </>
                 }
                 sx={{ mx: 0, mb: 3, width: 1, justifyContent: 'space-between' }}
               />
-            )}
-
           </Card>
         </Grid>
 
