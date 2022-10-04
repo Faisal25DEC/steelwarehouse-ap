@@ -3,7 +3,7 @@ import { useParams, useLocation } from 'react-router-dom';
 // @mui
 import { Container } from '@mui/material';
 // routes
-import { PATH_DASHBOARD } from '../../routes/paths';
+import { PATH_ADMIN_ORG, PATH_DASHBOARD } from '../../routes/paths';
 // hooks
 import useSettings from '../../hooks/useSettings';
 // _mock_
@@ -34,7 +34,7 @@ export default function EmployeeCreate() {
           heading={!isEdit ? 'Create a new Employee' : 'Edit Employee'}
           links={[
             { name: 'Dashboard', href: PATH_DASHBOARD.root },
-            { name: 'Employee', href: PATH_DASHBOARD.employees },
+            { name: 'Employee', href: PATH_ADMIN_ORG.orgSettings},
             { name: !isEdit ? 'New employee' : capitalCase(name) },
           ]}
         />

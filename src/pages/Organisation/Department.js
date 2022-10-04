@@ -131,63 +131,8 @@ console.log(data)
   const [openEdit, setOpenEdit] = useState(false);
   // const [dialog, setDialog] = useState(DIALOG_DATA);
   const dispatch = useDispatch();
-  const { DepartmentList1, isLoading } = useSelector((state) => state.coil);
-  const [DepartmentList] = useState([
-    {
-    id:1,
-    name:"HR COIL",
-    description:null,
-    isActive:true,
-    addedEmpName:"Nitin",
-    lastUpdatedTime:1660737871814,
-    modifiedEmpName:"Nitin"
-    },
-    {
-    id:2,
-    name:"HRPO COIL",
-    description:null,
-    isActive:true,
-    addedEmpName:"Nitin",
-    lastUpdatedTime:1660737880667,
-    modifiedEmpName:"Nitin"
-    },
-    {
-    id:3,
-    name:"CRCA COIL",
-    description:null,
-    isActive:true,
-    addedEmpName:"Nitin",
-    lastUpdatedTime:1660737887985,
-    modifiedEmpName:"Nitin"
-    },
-    {
-    id:4,
-    name:"GP COIL",
-    description:null,
-    isActive:true,
-    addedEmpName:"Nitin",
-    lastUpdatedTime:1660737894595,
-    modifiedEmpName:"Nitin"
-    },
-    {
-    id:5,
-    name:"CHECKERED COIL",
-    description:null,
-    isActive:false,
-    addedEmpName:"Nitin",
-    lastUpdatedTime:1661182549054,
-    modifiedEmpName:"Syed Nawaz"
-    },
-    {
-    id:6,
-    name:"his",
-    description:null,
-    isActive:true,
-    addedEmpName:"Syed Nawaz",
-    lastUpdatedTime:1660978999097,
-    modifiedEmpName:"Syed Nawaz"
-    }
-    ])
+  const { DepartmentList, isLoading } = useSelector((state) => state.coil);
+  
  
 
   useEffect(() => {

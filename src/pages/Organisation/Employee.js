@@ -134,7 +134,7 @@ export default function Employee() {
 
   const onSubmit = async (data) => {
     try {
-      const response = await axios.post("product/type", data);
+      const response = await axios.post("/employee", data);
       if (response.status === 201) {
         enqueueSnackbar("Employee added successfully!");
         handleClose();
@@ -157,63 +157,7 @@ export default function Employee() {
   const [openEdit, setOpenEdit] = useState(false);
   // const [dialog, setDialog] = useState(DIALOG_DATA);
   const dispatch = useDispatch();
-  const { employeeList1, isLoading } = useSelector((state) => state.admin);
-  const [employeeList] = useState([
-    {
-    id:1,
-    name:"HR COIL",
-    description:null,
-    isActive:true,
-    addedEmpName:"Nitin",
-    lastUpdatedTime:1660737871814,
-    modifiedEmpName:"Nitin"
-    },
-    {
-    id:2,
-    name:"HRPO COIL",
-    description:null,
-    isActive:true,
-    addedEmpName:"Nitin",
-    lastUpdatedTime:1660737880667,
-    modifiedEmpName:"Nitin"
-    },
-    {
-    id:3,
-    name:"CRCA COIL",
-    description:null,
-    isActive:true,
-    addedEmpName:"Nitin",
-    lastUpdatedTime:1660737887985,
-    modifiedEmpName:"Nitin"
-    },
-    {
-    id:4,
-    name:"GP COIL",
-    description:null,
-    isActive:true,
-    addedEmpName:"Nitin",
-    lastUpdatedTime:1660737894595,
-    modifiedEmpName:"Nitin"
-    },
-    {
-    id:5,
-    name:"CHECKERED COIL",
-    description:null,
-    isActive:false,
-    addedEmpName:"Nitin",
-    lastUpdatedTime:1661182549054,
-    modifiedEmpName:"Syed Nawaz"
-    },
-    {
-    id:6,
-    name:"his",
-    description:null,
-    isActive:true,
-    addedEmpName:"Syed Nawaz",
-    lastUpdatedTime:1660978999097,
-    modifiedEmpName:"Syed Nawaz"
-    }
-    ])
+  const { employeeList, isLoading } = useSelector((state) => state.admin);
   const [employeeName, setEmployeeName] = useState("");
   const [description, setDescription] = useState("");
   const [id, setId] = useState("");
