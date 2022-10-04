@@ -214,7 +214,7 @@ export function getWarehouseList() {
   return async () => {
     dispatch(slice.actions.startLoading());
     try {
-      const response = await axios.get("/organisatin"); 
+      const response = await axios.get("/warehouse"); 
       dispatch(slice.actions.getWarehouseListSuccess(response.data));
     } catch (error) {
       dispatch(slice.actions.hasError(error));

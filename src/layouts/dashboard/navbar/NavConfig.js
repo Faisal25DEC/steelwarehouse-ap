@@ -112,15 +112,15 @@ const navConfig = [
     subheader: 'Admin',
     items: [
       {
-        title: 'Organisation Settings',
-        path: PATH_ADMIN_ORG.orgSettings,
-        icon: <Icon icon="eos-icons:organization" />
-      },
-      {
         title: 'Party / Customer',
         path: PATH_ADMIN_ORG.customer.list,
         icon: <Icon icon="raphael:customer" />
        
+      },
+      {
+        title: 'Organisation Settings',
+        path: PATH_ADMIN_ORG.orgSettings,
+        icon: <Icon icon="eos-icons:organization" />
       },
       {
         title: 'Coil Settings',
