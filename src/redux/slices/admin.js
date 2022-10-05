@@ -12,7 +12,10 @@ const initialState = {
   designationList : [],
   employeeList: [],
   CustomerList:[],
-  warehouseList:[]
+  warehouseList:[],
+  makeList:[],
+  gradeList:[],
+  subGradeList:[],
 };
 
 const slice = createSlice({
@@ -53,6 +56,21 @@ const slice = createSlice({
     getCompanyListSuccess(state, action) {
       state.isLoading = false;
       state.companyList = action.payload;
+    },
+    
+    getMakeListSuccess(state, action) {
+      state.isLoading = false;
+      state.makeList = action.payload;
+    },
+    
+    getGradeListSuccess(state, action) {
+      state.isLoading = false;
+      state.gradeList = action.payload;
+    },
+    
+    getSubGradeListSuccess(state, action) {
+      state.isLoading = false;
+      state.subGradeList = action.payload;
     },
   },
 });
@@ -278,3 +296,39 @@ export function updateWarehouseStatus() {
     }
   };
 }
+
+export function getMakeList() {
+  return async () => {
+    dispatch(slice.actions.startLoading());
+    try {
+      const response = await axios.get("product/make"); 
+      dispatch(slice.actions.getMakeListSuccess(response.data));
+    } catch (error) {
+      dispatch(slice.actions.hasError(error));
+    }
+  };
+}
+export function getGradeList() {
+  return async () => {
+    dispatch(slice.actions.startLoading());
+    try {
+      const response = await axios.get("/product/grade"); 
+      dispatch(slice.actions.getGradeListSuccess(response.data));
+    } catch (error) {
+      dispatch(slice.actions.hasError(error));
+    }
+  }
+};
+
+
+export function getSubGradeList() {
+  return async () => {
+    dispatch(slice.actions.startLoading());
+    try {
+      const response = await axios.get("product/grade/subgrade"); 
+      dispatch(slice.actions.getSubGradeListSuccess(response.data));
+    } catch (error) {
+      dispatch(slice.actions.hasError(error));
+    }
+  }
+};
