@@ -41,7 +41,7 @@ export default function InvoiceNewEditForm({ isEdit, currentInvoice }) {
 
   const defaultValues = useMemo(
     () => ({
-      invoiceNumber: currentInvoice?.invoiceNumber || '17099',
+      invoiceNumber: currentInvoice?.invoiceNumber || '1',
       createDate: currentInvoice?.createDate || new Date(),
       dueDate: currentInvoice?.dueDate || null,
       taxes: currentInvoice?.taxes || 0,
@@ -49,7 +49,7 @@ export default function InvoiceNewEditForm({ isEdit, currentInvoice }) {
       discount: currentInvoice?.discount || 0,
       invoiceFrom: currentInvoice?.invoiceFrom || _invoiceAddressFrom[0],
       invoiceTo: currentInvoice?.invoiceTo || null,
-      items: currentInvoice?.items || [{ title: '', description: '', service: '', quantity: 1, price: 0, total: 0 }],
+      items: currentInvoice?.items || [{ item: '', make: '', grade: '',subgrade:'', quantity: 1, price: 0, total: 0 }],
       totalPrice: currentInvoice?.totalPrice || 0,
     }),
     [currentInvoice]

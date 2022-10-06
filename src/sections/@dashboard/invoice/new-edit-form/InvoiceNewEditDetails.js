@@ -9,6 +9,8 @@ import { fNumber, fCurrency } from '../../../../utils/formatNumber';
 // components
 import Iconify from '../../../../components/Iconify';
 import { RHFSelect, RHFTextField } from '../../../../components/hook-form';
+import { useDispatch, useSelector } from 'react-redux';
+import { getGradeList, getMakeList, getSubGradeList } from 'src/redux/slices/admin';
 
 // ----------------------------------------------------------------------
 
@@ -29,28 +31,48 @@ export default function InvoiceNewEditDetails() {
     control,
     name: 'items',
   });
-
+  const dispatch = useDispatch();
   const values = watch();
 
   const totalOnRow = values.items.map((item) => item.quantity * item.price);
 
   const totalPrice = sum(totalOnRow) - values.discount + values.taxes;
 
+  const { makeList, gradeList, subGradeList, isLoading } = useSelector((state) => state.admin);
+
+  useEffect(() => {
+    dispatch(getMakeList());
+  }, [dispatch]);
+
+  useEffect(() => {
+    dispatch(getGradeList());
+  }, [dispatch]);
+
+
+  useEffect(() => {
+    dispatch(getSubGradeList());
+  }, [dispatch]);
+
+  
   useEffect(() => {
     setValue('totalPrice', totalPrice);
   }, [setValue, totalPrice]);
 
   const handleAdd = () => {
     append({
-      title: '',
-      description: '',
-      service: '',
+      item: '', 
+      make: '', 
+      grade: '',
+      subgrade:'', 
       quantity: 1,
       price: 0,
       total: 0,
+      length:0,
+      width:0,
+      thickness:0
     });
   };
-
+console.log('0000items', items)
   const handleRemove = (index) => {
     remove(index);
   };
@@ -91,31 +113,18 @@ export default function InvoiceNewEditDetails() {
   return (
     <Box sx={{ p: 3 }}>
       <Typography variant="h6" sx={{ color: 'text.disabled', mb: 3 }}>
-        Details:
+        Item Details:
       </Typography>
 
       <Stack divider={<Divider flexItem sx={{ borderStyle: 'dashed' }} />} spacing={3}>
         {fields.map((item, index) => (
           <Stack key={item.id} alignItems="flex-end" spacing={1.5}>
             <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ width: 1 }}>
-              <RHFTextField
-                size="small"
-                name={`items[${index}].title`}
-                label="Title"
-                InputLabelProps={{ shrink: true }}
-              />
-
-              <RHFTextField
-                size="small"
-                name={`items[${index}].description`}
-                label="Description"
-                InputLabelProps={{ shrink: true }}
-              />
-
+           
               <RHFSelect
-                name={`items[${index}].service`}
+                name={`items[${index}].make`}
                 size="small"
-                label="Service"
+                label="Make"
                 InputLabelProps={{ shrink: true }}
                 SelectProps={{ native: false, sx: { textTransform: 'capitalize' } }}
                 sx={{ maxWidth: { md: 160 } }}
@@ -136,11 +145,11 @@ export default function InvoiceNewEditDetails() {
 
                 <Divider />
 
-                {SERVICE_OPTIONS.map((option) => (
+                {makeList.map((option) => (
                   <MenuItem
                     key={option.id}
                     value={option.name}
-                    onClick={() => handleSelectService(index, option.name)}
+                    onClick={() => handleSelectMake(index, option.name)}
                     sx={{
                       mx: 1,
                       my: 0.5,
@@ -154,6 +163,113 @@ export default function InvoiceNewEditDetails() {
                 ))}
               </RHFSelect>
 
+              <RHFSelect
+                name={`items[${index}].grade`}
+                size="small"
+                label="Grade"
+                InputLabelProps={{ shrink: true }}
+                SelectProps={{ native: false, sx: { textTransform: 'capitalize' } }}
+                sx={{ maxWidth: { md: 160 } }}
+              >
+                <MenuItem
+                  value=""
+                  onClick={() => handleClearService(index)}
+                  sx={{
+                    mx: 1,
+                    borderRadius: 0.75,
+                    typography: 'body2',
+                    fontStyle: 'italic',
+                    color: 'text.secondary',
+                  }}
+                >
+                  None
+                </MenuItem>
+
+                <Divider />
+
+                {gradeList.map((option) => (
+                  <MenuItem
+                    key={option.id}
+                    value={option.name}
+                    onClick={() => handleSelectGrade(index, option.name)}
+                    sx={{
+                      mx: 1,
+                      my: 0.5,
+                      borderRadius: 0.75,
+                      typography: 'body2',
+                      textTransform: 'capitalize',
+                    }}
+                  >
+                    {option.name}
+                  </MenuItem>
+                ))}
+              </RHFSelect>
+              <RHFSelect
+                name={`items[${index}].subGrade`}
+                size="small"
+                label="SubGrade"
+                InputLabelProps={{ shrink: true }}
+                SelectProps={{ native: false, sx: { textTransform: 'capitalize' } }}
+                sx={{ maxWidth: { md: 160 } }}
+              >
+                <MenuItem
+                  value=""
+                  onClick={() => handleClearService(index)}
+                  sx={{
+                    mx: 1,
+                    borderRadius: 0.75,
+                    typography: 'body2',
+                    fontStyle: 'italic',
+                    color: 'text.secondary',
+                  }}
+                >
+                  None
+                </MenuItem>
+
+                <Divider />
+
+                {subGradeList.map((option) => (
+                  <MenuItem
+                    key={option.id}
+                    value={option.name}
+                    onClick={() => handleSelectSubGrade(index, option.name)}
+                    sx={{
+                      mx: 1,
+                      my: 0.5,
+                      borderRadius: 0.75,
+                      typography: 'body2',
+                      textTransform: 'capitalize',
+                    }}
+                  >
+                    {option.name}
+                  </MenuItem>
+                ))}
+              </RHFSelect>
+              <RHFTextField
+                size="small"
+                type="number"
+                name={`items[${index}].length`}
+                label="Length"
+                onChange={(e) => setLength(e.target.value)}
+
+                InputLabelProps={{ shrink: true }}
+              />
+               <RHFTextField
+                size="small"
+                type="number"
+                name={`items[${index}].width`}
+                label="Width"
+                onChange={(e) => setWidth(e.target.value)}
+                InputLabelProps={{ shrink: true }}
+              />
+              <RHFTextField
+                size="small"
+                type="number"
+                name={`items[${index}].thickness`}
+                label="Thickness"
+                onChange={(e) => setThichness(e.target.value)}
+                InputLabelProps={{ shrink: true }}
+              />
               <RHFTextField
                 size="small"
                 type="number"
