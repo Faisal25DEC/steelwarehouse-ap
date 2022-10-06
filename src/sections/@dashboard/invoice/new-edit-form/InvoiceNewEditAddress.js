@@ -13,7 +13,6 @@ import Iconify from '../../../../components/Iconify';
 //
 import InvoiceAddressListDialog from './InvoiceAddressListDialog';
 
-// ----------------------------------------------------------------------
 
 export default function InvoiceNewEditAddress() {
   const {
@@ -42,9 +41,8 @@ export default function InvoiceNewEditAddress() {
       <Stack sx={{ width: 1 }}>
         <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1 }}>
           <Typography variant="h6" sx={{ color: 'text.disabled' }}>
-            Choose Party / Customer:
+            Choose Party:
           </Typography>
-
           <Button size="small" startIcon={<Iconify icon="eva:edit-fill" />} onClick={onOpenFrom}>
             Change
           </Button>

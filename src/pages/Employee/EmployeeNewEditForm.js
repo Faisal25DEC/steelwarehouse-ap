@@ -3,7 +3,7 @@ import * as Yup from 'yup';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSnackbar } from 'notistack';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+
 
 // form
 import { useForm, Controller } from 'react-hook-form';
@@ -16,6 +16,7 @@ import { Box, Card, Grid, Stack, Switch, Typography, FormControlLabel } from '@m
 import { useSelector } from 'react-redux';
 import { dispatch } from '../../redux/store';
 import { getDepartmentList, getDesignationList, getWarehouseList } from '../../redux/slices/admin';
+import axios from '../../utils/axios';
 
 import { fData } from '../../utils/formatNumber';
 // routes
@@ -27,7 +28,7 @@ import Label from '../../components/Label';
 import { FormProvider, RHFSelect, RHFSwitch, RHFTextField, RHFUploadAvatar } from '../../components/hook-form';
 
 import LoadingScreen from '../../components/LoadingScreen';
-import { HOST_API } from 'src/config';
+
 
 
 // ----------------------------------------------------------------------
@@ -121,7 +122,7 @@ console.log(data)
 console.log(requestData)
 
     try {
-        const response = await axios.post(HOST_API+"employee", requestData );
+        const response = await axios.post("employee", requestData );
         if (response.status === 200) {
           enqueueSnackbar(!isEdit ? 'Create success!' : 'Update success!');
   
