@@ -92,7 +92,7 @@ export default function Warehouse() {
   });
 
   const methods = useForm({
-    resolver: yupResolver(AddWarehouseSchema),
+    // resolver: yupResolver(AddWarehouseSchema),
   });
 
   const {
@@ -107,7 +107,7 @@ export default function Warehouse() {
     const data = {warehouseName, description}
 console.log(data)
     try {
-      const response = await axios.post("api/warehouse", data);
+      const response = await axios.post("warehouse", data);
       if (response.status === 201) {
         enqueueSnackbar("Warehouse added successfully!");
 
@@ -254,12 +254,7 @@ console.log(data)
           <DialogTitle>Add Warehouse</DialogTitle>
 
           <DialogContent>
-            <FormProvider methods={methods} onSubmit={()=>{ 
-            console.log(onSubmit);
-           // handleSubmit(onSubmit)
-            
-          }
-          } >
+          <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
               <Stack spacing={3} sx={{ mt: 3 }}>
                 <RHFTextField name='name' required label='Enter Warehouse Name' value={warehouseName} 
                    onChange={(e) => {

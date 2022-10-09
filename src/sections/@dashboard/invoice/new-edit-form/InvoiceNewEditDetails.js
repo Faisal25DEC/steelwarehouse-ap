@@ -1,5 +1,5 @@
 import sum from 'lodash/sum';
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 // form
 import { useFormContext, useFieldArray } from 'react-hook-form';
 // @mui
@@ -38,8 +38,11 @@ export default function InvoiceNewEditDetails() {
 
   const totalPrice = sum(totalOnRow) - values.discount + values.taxes;
 
-  const { makeList, gradeList, subGradeList, isLoading } = useSelector((state) => state.admin);
+  const { makeList , subGradeList , gradeList, isLoading } = useSelector((state) => state.admin);
 
+  // const [grade, setGrade] = useState({index:0, grade:""})
+
+  // const [subGradeList, setSubGradeList] = useState([])
   useEffect(() => {
     dispatch(getMakeList());
   }, [dispatch]);
@@ -48,12 +51,19 @@ export default function InvoiceNewEditDetails() {
     dispatch(getGradeList());
   }, [dispatch]);
 
-
   useEffect(() => {
     dispatch(getSubGradeList());
   }, [dispatch]);
+/* 
+  useEffect(() => {
+    const gradeSelected = gradeList.filter(obj => {
+      return obj.id === grade.index
+    })
+    setSubGradeList(oldArray => [...oldArray, gradeSelected.subGradeResponseList]);
 
-  
+  }, [grade]);
+  */
+  // console.log(grade)
   useEffect(() => {
     setValue('totalPrice', totalPrice);
   }, [setValue, totalPrice]);
@@ -72,7 +82,7 @@ export default function InvoiceNewEditDetails() {
       thickness:0
     });
   };
-console.log('0000items', items)
+// console.log('0000items', items)
   const handleRemove = (index) => {
     remove(index);
   };
@@ -149,7 +159,7 @@ console.log('0000items', items)
                   <MenuItem
                     key={option.id}
                     value={option.name}
-                    onClick={() => handleSelectMake(index, option.name)}
+                    onClick={() => handleSelectService(index, option.name)}
                     sx={{
                       mx: 1,
                       my: 0.5,
@@ -191,7 +201,8 @@ console.log('0000items', items)
                   <MenuItem
                     key={option.id}
                     value={option.name}
-                    onClick={() => handleSelectGrade(index, option.name)}
+                    onClick={() => handleSelectService(index, option.name)}
+                    // onClick={() => setGrade(index, option.name)}
                     sx={{
                       mx: 1,
                       my: 0.5,
@@ -228,11 +239,11 @@ console.log('0000items', items)
 
                 <Divider />
 
-                {subGradeList.map((option) => (
+                {subGradeList?.map((option) => (
                   <MenuItem
                     key={option.id}
                     value={option.name}
-                    onClick={() => handleSelectSubGrade(index, option.name)}
+                    onClick={() => handleSelectService(index, option.name)}
                     sx={{
                       mx: 1,
                       my: 0.5,
@@ -250,7 +261,7 @@ console.log('0000items', items)
                 type="number"
                 name={`items[${index}].length`}
                 label="Length"
-                onChange={(e) => setLength(e.target.value)}
+                // onChange={(e) => setLength(e.target.value)}
 
                 InputLabelProps={{ shrink: true }}
               />
@@ -259,7 +270,7 @@ console.log('0000items', items)
                 type="number"
                 name={`items[${index}].width`}
                 label="Width"
-                onChange={(e) => setWidth(e.target.value)}
+                // onChange={(e) => setWidth(e.target.value)}
                 InputLabelProps={{ shrink: true }}
               />
               <RHFTextField
@@ -267,7 +278,7 @@ console.log('0000items', items)
                 type="number"
                 name={`items[${index}].thickness`}
                 label="Thickness"
-                onChange={(e) => setThichness(e.target.value)}
+                // onChange={(e) => setThichness(e.target.value)}
                 InputLabelProps={{ shrink: true }}
               />
               <RHFTextField

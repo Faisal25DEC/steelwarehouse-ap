@@ -35,12 +35,12 @@ const slice = createSlice({
 
     getEmployeeListSuccess(state, action) {
       state.isLoading = false;
-      state.employeeList = action.payload;
+      state.employeeList = action.payload.employeeList;
     },
 
     getDesignationListSuccess(state, action) {
       state.isLoading = false;
-      state.destinationList = action.payload;
+      state.designationList = action.payload;
     },
 
     getDepartmentListSuccess(state, action) {

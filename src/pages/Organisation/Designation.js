@@ -109,26 +109,29 @@ export default function Designation() {
   const { enqueueSnackbar } = useSnackbar();
 
   const AddDesignationSchema = Yup.object().shape({
-    name: Yup.string().required("Designation Name is required"),
+    designationName: Yup.string().required("Designation Name is required"),
   });
 
   const EditDesignationSchema = Yup.object().shape({
-    name: Yup.string().required("Designation Name is required"),
+    designationName: Yup.string().required("Designation Name is required"),
   });
 
   const methods = useForm({
-    resolver: yupResolver(AddDesignationSchema),
+    // resolver: yupResolver(AddDesignationSchema),
   });
 
   const {
     reset,
     setError,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { isSubmitting },
   } = methods;
 
   const onSubmit = async (data) => {
     try {
+      console.log("data")
+
+      console.log(data)
       const response = await axios.post("designation", data);
       if (response.status === 201) {
         enqueueSnackbar("Designation added successfully!");
@@ -141,6 +144,7 @@ export default function Designation() {
         });
       }
     } catch (error) {
+      console.log(data)
       setError("afterSubmit", { ...error, message: error.message });
     }
 
@@ -283,20 +287,13 @@ export default function Designation() {
           <DialogContent>
             <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
               <Stack spacing={3} sx={{ mt: 3 }}>
-                <RHFTextField name='name' required label='Enter Designation Name' value={designationName}
-                  onChange={(e) => {
-                    setDesignationName(e.target.value);
-                  }} />
+                <RHFTextField name='designationName' required label='Enter Designation Name' />
 
                 <RHFTextField
                   name='description'
                   multiline
                   rows={4}
                   label='Enter Designation Description'
-                  value={description}
-                  onChange={(e) => {
-                    setDescription(e.target.value);
-                  }}
                 />
               </Stack>
               <DialogActions>
@@ -319,7 +316,7 @@ export default function Designation() {
             <FormProvider methods={methods} onSubmit={onSubmit1}>
               <Stack spacing={3} sx={{ mt: 3 }}>
                 <RHFTextField
-                  name='name'
+                  name='designationName'
                   required
                   label='Enter Designation Name'
                   onChange={(e) => setDesignationName(e.target.value)}

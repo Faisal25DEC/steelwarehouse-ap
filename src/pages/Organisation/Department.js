@@ -59,7 +59,7 @@ const DIALOG_DATA = {
 
 // ----------------------------------------------------------------------
 
-export default function Designation() {
+export default function Department() {
   const {
     dense,
     page,
@@ -92,7 +92,7 @@ export default function Designation() {
   });
 
   const methods = useForm({
-    resolver: yupResolver(AddDepartmentSchema),
+    // resolver: yupResolver(AddDepartmentSchema),
   });
 
   const {
@@ -102,12 +102,12 @@ export default function Designation() {
     formState: { errors, isSubmitting },
   } = methods;
 
-  const onSubmit = async () => {
+  const onSubmit = async (data) => {
 
-    const data = {departmentName, description}
 console.log(data)
+  const {name, description} = data;
     try {
-      const response = await axios.post("api/department", data);
+      const response = await axios.post("department", data);
       if (response.status === 201) {
         enqueueSnackbar("Department added successfully!");
 
@@ -131,7 +131,7 @@ console.log(data)
   const [openEdit, setOpenEdit] = useState(false);
   // const [dialog, setDialog] = useState(DIALOG_DATA);
   const dispatch = useDispatch();
-  const { DepartmentList, isLoading } = useSelector((state) => state.coil);
+  const { departmentList, isLoading } = useSelector((state) => state.admin);
   
  
 
@@ -159,7 +159,7 @@ console.log(data)
   const { currentTab: filterStatus, onChangeTab: onChangeFilterStatus } = useTabs("all");
 
   const dataFiltered = applySortFilter({
-    DepartmentList,
+    departmentList,
     comparator: getComparator(order, orderBy),
     filterName,
     filterRole,
@@ -197,7 +197,7 @@ console.log(data)
                       order={order}
                       orderBy={orderBy}
                       headLabel={TABLE_HEAD}
-                      rowCount={DepartmentList.length}
+                      rowCount={departmentList.length}
                       numSelected={selected.length}
                       onSort={onSort}
                     />
@@ -220,7 +220,7 @@ console.log(data)
 
                       <TableEmptyRows
                         height={denseHeight}
-                        emptyRows={emptyRows(page, rowsPerPage, DepartmentList.length)}
+                        emptyRows={emptyRows(page, rowsPerPage, departmentList.length)}
                       />
 
                       <TableNoData isNotFound={isNotFound} />
@@ -256,27 +256,15 @@ console.log(data)
           <DialogTitle>Add Department</DialogTitle>
 
           <DialogContent>
-            <FormProvider methods={methods} onSubmit={()=>{ 
-            console.log(onSubmit);
-           // handleSubmit(onSubmit)
-            
-          }
-          } >
+          <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
               <Stack spacing={3} sx={{ mt: 3 }}>
-                <RHFTextField name='name' required label='Enter Department Name' value={departmentName} 
-                   onChange={(e) => {
-                    setDepartmentName(e.target.value);
-                   }}/>
+                <RHFTextField name='name' required label='Enter Department Name' />
 
                 <RHFTextField
                   name='description'
                   multiline
                   rows={4}
                   label='Enter Department Description'
-                  value={description}
-                  onChange={(e) => {
-                    setDescription(e.target.value);
-                  }}
                 />
               </Stack>
               <DialogActions>
@@ -333,8 +321,8 @@ console.log(data)
 
 // ----------------------------------------------------------------------
 
-function applySortFilter({ DepartmentList, comparator, filterName, filterStatus, filterRole }) {
-  const stabilizedThis = DepartmentList.map((el, index) => [el, index]);
+function applySortFilter({ departmentList, comparator, filterName, filterStatus, filterRole }) {
+  const stabilizedThis = departmentList.map((el, index) => [el, index]);
 
   stabilizedThis.sort((a, b) => {
     const order = comparator(a[0], b[0]);
@@ -342,21 +330,21 @@ function applySortFilter({ DepartmentList, comparator, filterName, filterStatus,
     return a[1] - b[1];
   });
 
-  DepartmentList = stabilizedThis.map((el) => el[0]);
+  departmentList = stabilizedThis.map((el) => el[0]);
 
   if (filterName) {
-    DepartmentList = DepartmentList.filter(
+    departmentList = departmentList.filter(
       (department) => department.name.toLowerCase().indexOf(filterName.toLowerCase()) !== -1
     );
   }
 
   if (filterStatus !== "all") {
-    DepartmentList = DepartmentList.filter((department) => department.status === filterStatus);
+    departmentList = departmentList.filter((department) => department.status === filterStatus);
   }
 
   if (filterRole !== "all") {
-    DepartmentList = DepartmentList.filter((department) => department.role === filterRole);
+    departmentList = departmentList.filter((department) => department.role === filterRole);
   }
 
-  return DepartmentList;
+  return departmentList;
 }

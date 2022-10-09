@@ -38,7 +38,7 @@ export function getSaleOrderList() {
     return async () => {
       dispatch(slice.actions.startLoading());
       try {
-        const response = await axios.get("product");
+        const response = await axios.get("order");
         dispatch(slice.actions.getSaleOrderListSuccess(response.data));
       } catch (error) {
         dispatch(slice.actions.hasError(error));

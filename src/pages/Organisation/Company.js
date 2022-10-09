@@ -113,7 +113,7 @@ export default function Company() {
   });
 
   const methods = useForm({
-    resolver: yupResolver(AddCompanySchema),
+    // resolver: yupResolver(AddCompanySchema),
   });
 
   const {
@@ -125,7 +125,7 @@ export default function Company() {
 
   const onSubmit = async (data) => {
     try {
-      const response = await axios.post("product/type", data);
+      const response = await axios.post("company", data);
       if (response.status === 201) {
         enqueueSnackbar("Company added successfully!");
 
@@ -277,7 +277,7 @@ export default function Company() {
           <DialogContent>
             <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
               <Stack spacing={3} sx={{ mt: 3 }}>
-                <RHFTextField name='name' required label='Enter Company Name' value={"hi"} />
+                <RHFTextField name='name' required label='Enter Company Name'/>
 
                 <RHFTextField
                   name='description'

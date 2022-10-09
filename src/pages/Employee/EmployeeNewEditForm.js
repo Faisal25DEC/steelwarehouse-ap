@@ -97,7 +97,7 @@ export default function EmployeeNewEditForm({ isEdit, currentEmployee }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isEdit, currentEmployee]);
 
-  const { depatmentList,  isLoading, designationList, warehouseList} = useSelector((state) => state.admin);
+  const { departmentList,  isLoading, designationList, warehouseList} = useSelector((state) => state.admin);
 
 
   const [open, setOpen] = useState(false);
@@ -243,25 +243,25 @@ console.log(requestData)
               <RHFTextField name="phoneNumber" label="Phone Number" />
               <RHFSelect name="warehouse" label="Warehouse" placeholder="Warehouse">
                 <option value="" />
-                {warehouseList?.map((option) => (
-                  <option key={option.code} value={option.label}>
-                    {option.label}
+                {warehouseList.map((option) => (
+                  <option key={option.id} value={option.id}>
+                    {option.name}
                   </option>
                 ))}
               </RHFSelect>
               <RHFSelect name="department" label="Department" placeholder="Department">
                 <option value="" />
-                {depatmentList?.map((option) => (
-                  <option key={option.code} value={option.label}>
-                    {option.label}
+                {departmentList.map((option) => (
+                  <option key={option.id} value={option.id}>
+                    {option.name}
                   </option>
                 ))}
               </RHFSelect>
               <RHFSelect name="designation" label="Designation" placeholder="Designation">
                 <option value="" />
-                {designationList?.map((option) => (
-                  <option key={option.code} value={option.label}>
-                    {option.label}
+                {designationList.map((option) => (
+                  <option key={option.id} value={option.id}>
+                    {option.name}
                   </option>
                 ))}
               </RHFSelect>
