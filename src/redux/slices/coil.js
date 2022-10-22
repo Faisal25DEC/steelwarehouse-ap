@@ -14,6 +14,7 @@ const initialState = {
   gradeList: [],
   coilDetails: {},
   coilNumberList: [],
+  machineList: []
 };
 
 const slice = createSlice({
@@ -50,6 +51,10 @@ const slice = createSlice({
       state.isLoading = false;
       state.gradeList = action.payload;
     },
+    getMachineListSuccess(state, action) {
+      state.isLoading = false;
+      state.machineList = action.payload;
+    },
     getCoilDetailsSuccess(state, action) {
       state.isLoading = false;
       state.coilDetails = action.payload;
@@ -84,6 +89,18 @@ export function getCoilGradeList() {
     try {
       const response = await axios.get("product/grade");
       dispatch(slice.actions.getCoilGradeListSuccess(response.data));
+    } catch (error) {
+      dispatch(slice.actions.hasError(error));
+    }
+  };
+}
+
+export function getMachineList() {
+  return async () => {
+    dispatch(slice.actions.startLoading());
+    try {
+      const response = await axios.get("machine");
+      dispatch(slice.actions.getMachineListSuccess(response.data));
     } catch (error) {
       dispatch(slice.actions.hasError(error));
     }
@@ -172,6 +189,18 @@ export async function updateCoilItemStatus(typeID, status) {
       isActive: status,
     };
     const response = await axios.put(`product/type/${typeID}`, data);
+    return response.data.isTypeUpdated;
+  } catch (error) {
+    return false;
+  }
+}
+
+export async function updateMachineStatus(machineID, status) {
+  try {
+    const data = {
+      isActive: status,
+    };
+    const response = await axios.put(`product/machine/${machineID}`, data);
     return response.data.isTypeUpdated;
   } catch (error) {
     return false;

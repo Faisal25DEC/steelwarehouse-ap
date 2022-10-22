@@ -1,19 +1,15 @@
 import PropTypes from "prop-types";
 import { useState } from "react";
+import { Link as RouterLink } from 'react-router-dom';
 // @mui
+
 import { useTheme } from "@mui/material/styles";
 import { Icon } from "@iconify/react";
 
 import Switch from "@mui/material/Switch";
 import {
-  Avatar,
-  Checkbox,
-  TableRow,
-  TableCell,
-  Typography,
-  MenuItem,
-  Button,
-  Stack,
+  Avatar, Checkbox, TableRow, TableCell, Typography,
+  MenuItem, Button, Stack, Link
 } from "@mui/material";
 // components
 import Label from "../../components/Label";
@@ -21,6 +17,7 @@ import Iconify from "../../components/Iconify";
 import { TableMoreMenu } from "../../components/table";
 import MenuPopover from "../../components/MenuPopover";
 import { deleteCoilItemList } from "../../redux/slices/coil";
+import { PATH_ADMIN_ORG } from "../../routes/paths";
 
 // ----------------------------------------------------------------------
 
@@ -48,9 +45,13 @@ export default function CoilSettingTableRow({
   setItemName,
   setDescription,
   setId,
+  linkTo
 }) {
+
+
+
   const theme = useTheme();
-  const { isActive, name, id, addedEmpName, lastUpdatedTime, modifiedEmpName, description } = row;
+  const { isActive, name, id, addedEmpName, lastUpdatedTime, modifiedEmpName, description, thicknessRange, widthRange } = row;
   const [active, setActive] = useState(isActive);
   const [showLoading, setShowLoading] = useState(false);
   const [open, setOpen] = useState(null);
@@ -70,13 +71,24 @@ export default function CoilSettingTableRow({
   const handleDelete = () => {
     deleteCoilItemList(id);
   };
+  const linkToCustomer = PATH_ADMIN_ORG.customer.view(id*1);
+
 
   return (
     <TableRow hover>
       <TableCell sx={{ display: "flex", alignItems: "left" }}>
-        <Typography variant='subtitle2' noWrap>
-          {name}
-        </Typography>
+        {linkTo ? 
+           <Link to={linkToCustomer}  component={RouterLink}>
+           <Typography variant="subtitle2" noWrap>
+             {name}
+           </Typography>
+         </Link>
+        
+        :
+          <Typography variant='subtitle2' noWrap>
+            {name}
+          </Typography>
+        }
       </TableCell>
 
       <TableCell align='left'>
@@ -112,14 +124,30 @@ export default function CoilSettingTableRow({
         {id}
       </TableCell>
 
-      <TableCell align='left'>{addedEmpName}</TableCell>
+      {thicknessRange &&
+        <TableCell align='left' sx={{ textTransform: "capitalize" }}>
+          {thicknessRange}
+        </TableCell>
+      }
 
-      <TableCell align='left'>
-        {new Date(lastUpdatedTime).toDateString()} -{" "}
-        {new Date(lastUpdatedTime).toLocaleTimeString()}
-      </TableCell>
+      {widthRange &&
+        <TableCell align='left' sx={{ textTransform: "capitalize" }}>
+          {widthRange}
+        </TableCell>
+      }
+      {(!thicknessRange && !widthRange) &&
 
-      <TableCell align='left'>{modifiedEmpName}</TableCell>
+        <TableCell align='left'>{addedEmpName === null ? "--" : addedEmpName}</TableCell>
+      }
+      {(!thicknessRange && !widthRange) &&
+        <TableCell align='left'>
+          {new Date(lastUpdatedTime).toDateString()} -{" "}
+          {new Date(lastUpdatedTime).toLocaleTimeString()}
+        </TableCell>
+      }
+      {(!thicknessRange && !widthRange) &&
+        <TableCell align='left'>{modifiedEmpName === null ? "--" : modifiedEmpName}</TableCell>
+      }
       <TableCell align='center'>
         <Button onClick={handleOpen}>
           <Iconify icon={"bi:three-dots-vertical"} />

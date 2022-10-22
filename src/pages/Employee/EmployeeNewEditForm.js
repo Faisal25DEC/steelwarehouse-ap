@@ -46,7 +46,7 @@ export default function EmployeeNewEditForm({ isEdit, currentEmployee }) {
   const NewEmployeeSchema = Yup.object().shape({
     name: Yup.string().required('Name is required'),
     email: Yup.string().required('Email is required').email(),
-    phoneNumber: Yup.string().required('Phone number is required'),
+    mobileNo: Yup.string().required('Phone number is required'),
     warehouse: Yup.string().required('Warehouse is required'),
     designation: Yup.string().required('Designation  is required'),
     department: Yup.string().required('Department  is required'),
@@ -58,7 +58,7 @@ export default function EmployeeNewEditForm({ isEdit, currentEmployee }) {
     () => ({
       name: currentEmployee?.name || '',
       email: currentEmployee?.email || '',
-      phoneNumber: currentEmployee?.phoneNumber || '',
+      mobileNo: currentEmployee?.mobileNo || '',
       warehouse: currentEmployee?.warehouse || '',
       designation :currentEmployee?.designation || '',
       department: currentEmployee?.department || '',
@@ -114,8 +114,8 @@ export default function EmployeeNewEditForm({ isEdit, currentEmployee }) {
 
 
   const onSubmit = async (data) => {
-    const {name, designation :destinationID, department: departmentID , email, warehouse :wareHouseID } = data
-    const requestData = {name,destinationID,departmentID, email,wareHouseID}
+    const {name, designation :destinationID, department: departmentID , email, warehouse :wareHouseID , mobileNo} = data
+    const requestData = {name,destinationID,departmentID, email,wareHouseID, mobileNo}
 console.log(defaultValues)
 console.log(data)
 
@@ -164,7 +164,7 @@ console.log(requestData)
                 ) : (
       <Grid container spacing={3}>
         <Grid item xs={12} md={4}>
-          <Card sx={{ py: 8, px: 3 }}>
+          <Card sx={{ py: 4, px: 3 }}>
             {isEdit && (
               <Label
                 color={values.status !== 'active' ? 'error' : 'success'}
@@ -215,15 +215,13 @@ console.log(requestData)
                 }
                 label={
                   <>
-                    <Typography variant="subtitle2" sx={{ mb: 0.5 }}>
-                      Active
+                    <Typography variant="subtitle2" >
+                      Allow to access application
                     </Typography>
-                    <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                     To Deactivate Account
-                    </Typography>
+                    
                   </>
                 }
-                sx={{ mx: 0, mb: 3, width: 1, justifyContent: 'space-between' }}
+                sx={{ mx: 0, width: 1, justifyContent: 'space-between' }}
               />
           </Card>
         </Grid>
@@ -240,7 +238,7 @@ console.log(requestData)
             >
               <RHFTextField name="name" label="Full Name" />
               <RHFTextField name="email" label="Email Address" />
-              <RHFTextField name="phoneNumber" label="Phone Number" />
+              <RHFTextField name="mobileNo" label="Phone Number" />
               <RHFSelect name="warehouse" label="Warehouse" placeholder="Warehouse">
                 <option value="" />
                 {warehouseList.map((option) => (

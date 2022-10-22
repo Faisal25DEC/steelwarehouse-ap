@@ -53,8 +53,7 @@ import { PATH_COIL } from "../../routes/paths";
 import useTabs from "../../hooks/useTabs";
 import useSettings from "../../hooks/useSettings";
 import useTable, { getComparator, emptyRows } from "../../hooks/useTable";
-// _mock_
-import { _userList } from "../../_mock";
+
 // components
 import Page from "../../components/Page";
 import Iconify from "../../components/Iconify";
@@ -128,7 +127,6 @@ export default function Company() {
       const response = await axios.post("company", data);
       if (response.status === 201) {
         enqueueSnackbar("Company added successfully!");
-
         handleClose();
       } else {
         enqueueSnackbar("Error while adding Company details..", {

@@ -1,35 +1,36 @@
+import { useEffect } from 'react';
 import PropTypes from 'prop-types';
 // form
 import { useFormContext } from 'react-hook-form';
 // @mui
-import { Stack, Divider, Typography, Button } from '@mui/material';
+import { Stack, Divider, Typography, Button, Card } from '@mui/material';
 // hooks
 import useResponsive from '../../../../hooks/useResponsive';
 import useToggle from '../../../../hooks/useToggle';
-// _mock
-import { _invoiceAddressFrom, _invoiceAddressTo } from '../../../../_mock';
 // components
 import Iconify from '../../../../components/Iconify';
 //
 import InvoiceAddressListDialog from './InvoiceAddressListDialog';
 
-
-export default function InvoiceNewEditAddress() {
+export default function InvoiceNewEditAddress({ address, resetAddress, isSubmitted }) {
   const {
     watch,
     setValue,
     formState: { errors },
   } = useFormContext();
-
   const upMd = useResponsive('up', 'md');
-
   const values = watch();
-
   const { toggle: openFrom, onOpen: onOpenFrom, onClose: onCloseFrom } = useToggle();
-
   const { toggle: openTo, onOpen: onOpenTo, onClose: onCloseTo } = useToggle();
-
   const { invoiceFrom, invoiceTo } = values;
+
+  useEffect(() => {
+
+    setValue('invoiceFrom', undefined);
+    setValue('invoiceTo', undefined);
+
+  }, [resetAddress])
+
 
   return (
     <Stack
@@ -40,37 +41,71 @@ export default function InvoiceNewEditAddress() {
     >
       <Stack sx={{ width: 1 }}>
         <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1 }}>
-          <Typography variant="h6" sx={{ color: 'text.disabled' }}>
-            Choose Party:
+          <Typography variant="h6" sx={{ color:'text.disabled'}}>
+            Billing Address *
           </Typography>
           <Button size="small" startIcon={<Iconify icon="eva:edit-fill" />} onClick={onOpenFrom}>
-            Change
+            Select Billing Address
           </Button>
-
           <InvoiceAddressListDialog
             open={openFrom}
             onClose={onCloseFrom}
             selected={(selectedId) => invoiceFrom?.id === selectedId}
             onSelect={(address) => setValue('invoiceFrom', address)}
-            addressOptions={_invoiceAddressFrom}
+            addressOptions={address}
           />
         </Stack>
+        {isSubmitted && !invoiceFrom &&
+          <Typography variant="h7" sx={{ color: 'red' }}>
+            Billing Address is Required!
+          </Typography>
+        }
+        {invoiceFrom ? (
+          <Card sx={{ borderRadius: 1, mt: 2, p: 2, backgroundColor: "#f4f6f8" }}>
 
-        <AddressInfo name={invoiceFrom.name} address={invoiceFrom.address} phone={invoiceFrom.phone} />
+
+
+            <Typography mt={1} fontSize={14} > {invoiceFrom.street1}</Typography>
+            <Typography mt={1} fontSize={14} > {invoiceFrom.street2}</Typography>
+
+
+            <Stack direction="row" spacing={3}>
+
+              <Stack direction="row" >
+                <Typography mt={1} fontSize={16} fontWeight={600} > State -&nbsp; </Typography>
+                <Typography mt={1} fontSize={16} > {invoiceFrom.state}</Typography>
+              </Stack>
+              <Stack direction="row">
+                <Typography mt={1} fontSize={16} fontWeight={600} > City -&nbsp; </Typography>
+                <Typography mt={1} fontSize={16} > {invoiceFrom.city}</Typography>
+              </Stack>
+              <Stack direction="row">
+                <Typography mt={1} fontSize={16} fontWeight={600} >Pincode -&nbsp; </Typography>
+                <Typography mt={1} fontSize={16} > {invoiceFrom.pinCode}</Typography>
+              </Stack>
+
+
+
+            </Stack>
+          </Card>
+        ) : (
+          <Typography typography="caption" sx={{ color: 'error.main' }}>
+            {errors.invoiceFrom ? errors.invoiceFrom.message : null}
+          </Typography>
+        )}
       </Stack>
 
       <Stack sx={{ width: 1 }}>
         <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1 }}>
           <Typography variant="h6" sx={{ color: 'text.disabled' }}>
-            Delivery Address:
+            Delivery Address *
           </Typography>
-
           <Button
             size="small"
-            startIcon={<Iconify icon={invoiceTo ? 'eva:edit-fill' : 'eva:plus-fill'} />}
+            startIcon={<Iconify icon='eva:edit-fill' />}
             onClick={onOpenTo}
           >
-            {invoiceTo ? 'Change' : 'Add'}
+            Select Delivery Address
           </Button>
 
           <InvoiceAddressListDialog
@@ -78,12 +113,43 @@ export default function InvoiceNewEditAddress() {
             onClose={onCloseTo}
             selected={(selectedId) => invoiceTo?.id === selectedId}
             onSelect={(address) => setValue('invoiceTo', address)}
-            addressOptions={_invoiceAddressTo}
+            addressOptions={address}
           />
         </Stack>
+        {isSubmitted && !invoiceTo &&
+        <Typography variant="h7" sx={{ color:  'red' }}>
+          Delivery Address is Required!
+        </Typography>
+}
 
         {invoiceTo ? (
-          <AddressInfo name={invoiceTo.name} address={invoiceTo.address} phone={invoiceTo.phone} />
+          <Card sx={{ borderRadius: 1, mt: 2, p: 2, backgroundColor: "#f4f6f8" }}>
+
+
+
+            <Typography mt={1} fontSize={14} > {invoiceTo.street1}</Typography>
+            <Typography mt={1} fontSize={14} > {invoiceTo.street2}</Typography>
+
+
+            <Stack direction="row" spacing={3}>
+
+              <Stack direction="row" >
+                <Typography mt={1} fontSize={16} fontWeight={600} > State -&nbsp; </Typography>
+                <Typography mt={1} fontSize={16} > {invoiceTo.state}</Typography>
+              </Stack>
+              <Stack direction="row">
+                <Typography mt={1} fontSize={16} fontWeight={600} > City -&nbsp; </Typography>
+                <Typography mt={1} fontSize={16} > {invoiceTo.city}</Typography>
+              </Stack>
+              <Stack direction="row">
+                <Typography mt={1} fontSize={16} fontWeight={600} >Pincode -&nbsp; </Typography>
+                <Typography mt={1} fontSize={16} > {invoiceTo.pinCode}</Typography>
+              </Stack>
+
+
+
+            </Stack>
+          </Card>
         ) : (
           <Typography typography="caption" sx={{ color: 'error.main' }}>
             {errors.invoiceTo ? errors.invoiceTo.message : null}
@@ -109,7 +175,9 @@ function AddressInfo({ name, address, phone }) {
       <Typography variant="body2" sx={{ mt: 1, mb: 0.5 }}>
         {address}
       </Typography>
-      <Typography variant="body2">Phone: {phone}</Typography>
+      {phone &&
+        <Typography variant="body2">Phone: {phone}</Typography>
+      }
     </>
   );
 }

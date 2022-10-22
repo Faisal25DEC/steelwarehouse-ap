@@ -78,6 +78,7 @@ const TABLE_HEAD = [
 
   { id: "modifiedDate", label: "Last Modified Date", align: "left" },
   { id: "modifiedBy", label: "Last Modified By", align: "center" },
+  { id: "Edit/Delete", label: "Edit/Delete", align: "right" },
 ];
 
 // ----------------------------------------------------------------------

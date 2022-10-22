@@ -11,11 +11,13 @@ const initialState = {
   departmentList: [],
   designationList : [],
   employeeList: [],
-  CustomerList:[],
+  customerDetailList:[],
   warehouseList:[],
   makeList:[],
   gradeList:[],
+  customerList:[],
   subGradeList:[],
+  saleCustomerAddressList:[]
 };
 
 const slice = createSlice({
@@ -72,6 +74,17 @@ const slice = createSlice({
       state.isLoading = false;
       state.subGradeList = action.payload;
     },
+    getCustomerDetailListSuccess(state, action) {
+      state.isLoading = false;
+      state.customerDetailList = action.payload;
+    },
+    getCustomerListSuccess(state, action) {
+      state.isLoading = false;
+      state.customerList = action.payload;
+    },
+    getSaleCustomerAddressListSuccess(state, action) {
+      state.saleCustomerAddressList = action.payload;
+    }
   },
 });
 
@@ -203,6 +216,17 @@ export function getDesignationList() {
   };
 }
 
+export function getSaleCustomerAddressList(ID) {
+  return async () => {
+    try {
+      const response = await axios.get(`customer/${ID}/address`); 
+      dispatch(slice.actions.getSaleCustomerAddressListSuccess(response.data));
+    } catch (error) {
+      dispatch(slice.actions.hasError(error));
+    }
+  };
+}
+
 
 export function getCompanyList() {
   return async () => {
@@ -262,12 +286,23 @@ export function updateCustomerList() {
     }
   };
 }
+export function getCustomerDetailList() {
+  return async () => {
+    dispatch(slice.actions.startLoading());
+    try {
+      const response = await axios.get("customer/detailList"); 
+      dispatch(slice.actions.getCustomerDetailListSuccess(response.data));
+    } catch (error) {
+      dispatch(slice.actions.hasError(error));
+    }
+  };
+}
 export function getCustomerList() {
   return async () => {
     dispatch(slice.actions.startLoading());
     try {
-      const response = await axios.get("product/type"); 
-      dispatch(slice.actions.getDepartmentListSuccess(response.data));
+      const response = await axios.get("customer"); 
+      dispatch(slice.actions.getCustomerListSuccess(response.data));
     } catch (error) {
       dispatch(slice.actions.hasError(error));
     }

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 // @mui
 import { Container } from '@mui/material';
 // routes
@@ -6,12 +7,18 @@ import { PATH_SALE } from '../../routes/paths';
 import useSettings from '../../hooks/useSettings';
 // layouts
 import Layout from '../../layouts';
+
 // components
+import LoadingScreen from "../../components/LoadingScreen";
+import { useDispatch, useSelector } from "../../redux/store";
+
 import Page from '../../components/Page';
 import HeaderBreadcrumbs from '../../components/HeaderBreadcrumbs';
 // sections
 import InvoiceNewEditForm from '../../sections/@dashboard/invoice/new-edit-form'
 // ----------------------------------------------------------------------
+
+import { getCustomerList } from "../../redux/slices/admin";
 
 NewSaleOrder.getLayout = function getLayout(page) {
   return <Layout>{page}</Layout>;
@@ -20,7 +27,13 @@ NewSaleOrder.getLayout = function getLayout(page) {
 // ----------------------------------------------------------------------
 
 export default function NewSaleOrder() {
+  const dispatch = useDispatch();
+  const {customerList, isLoading} = useSelector((state) => state.admin);
   const { themeStretch } = useSettings();
+  
+  useEffect(() => {
+    dispatch(getCustomerList());
+  }, [dispatch]);
 
   return (
     <Page title="Sale Order: Create a new order">
@@ -32,7 +45,11 @@ export default function NewSaleOrder() {
             { name: 'New Order' },
           ]}
         />
-        <InvoiceNewEditForm />
+        {isLoading ? 
+        <LoadingScreen />
+        :
+        <InvoiceNewEditForm customerList={customerList} isEdit={false} />
+        }
       </Container>
     </Page>
   );

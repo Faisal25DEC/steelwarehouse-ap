@@ -13,10 +13,10 @@ import { FormProvider, RHFSelect, RHFSwitch, RHFTextField, RHFUploadAvatar } fro
 
 export default function AddEditAddress({handleClose, addAddress}){
     const NewAddressSchema = Yup.object().shape({
-        addressType: Yup.string().required('Select Address Type'),
-        address1: Yup.string().required('Address # 1 is required.'),
+        type: Yup.string().required('Select Address Type'),
+        street1: Yup.string().required('Address # 1 is required.'),
         state:  Yup.string().required('State is required.'),
-        pincode:  Yup.string().required('Pincode is required.'),
+        pinCode:  Yup.string().required('Pincode is required.'),
         city:  Yup.string().required('City is required.'),
     });
    
@@ -57,7 +57,7 @@ export default function AddEditAddress({handleClose, addAddress}){
     return(
         <FormProvider methods={addAddressMethods} onSubmit={handleSubmit(onSubmit)} >
         <Stack spacing={3} sx={{ mt: 3 }}>
-            <RHFSelect  name="addressType" label="Type Of Address *" placeholder="Type Of Address">
+            <RHFSelect  name="type" label="Type Of Address *" placeholder="Type Of Address">
                 <option value="" />
                 {addressTypeList.map((option) => (
                     <option key={option.value} value={option.value*1}>
@@ -66,10 +66,10 @@ export default function AddEditAddress({handleClose, addAddress}){
                 ))}
             </RHFSelect>
 
-            <RHFTextField name='address1'  label='Street 1 *'  placeholder="Street 1" multiline
+            <RHFTextField name='street1'  label='Street 1 *'  placeholder="Street 1" multiline
                 rows={2}
                 />
-            <RHFTextField name='address2'  label='Street 2 *'  placeholder="Street 2" multiline
+            <RHFTextField name='street2'  label='Street 2 *'  placeholder="Street 2" multiline
                 rows={2}
                  />
 
@@ -86,7 +86,7 @@ export default function AddEditAddress({handleClose, addAddress}){
                     />
                 <RHFTextField name='city'  label='City *'  placeholder="City"
                    />
-                <RHFTextField InputProps={{  type: 'number' }} name='pincode'  label='Pincode *'  placeholder="Pincode"
+                <RHFTextField InputProps={{  type: 'number' }} name='pinCode'  label='Pincode *'  placeholder="Pincode"
                    />
             </Box>
         </Stack>

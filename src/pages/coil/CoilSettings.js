@@ -14,6 +14,7 @@ import HeaderBreadcrumbs from '../../components/HeaderBreadcrumbs';
 import CoilList from './CoilList';
 import ItemList from './ItemList';
 import MakeList from './MakeList';
+import MachineList from './MachineList';
 import GradeList from './GradeList';
 import CoilNo from './CoilNo';
 
@@ -38,6 +39,11 @@ export default function CoilSettings() {
         value: 'Grade',
         icon: <Iconify icon={'material-symbols:grade-outline-rounded'} width={20} height={20} />,
         component: <GradeList />,
+      },
+      {
+        value: 'Machine',
+        icon: <Iconify icon={'mdi:robot-industrial-outline'} width={20} height={20} />,
+        component: <MachineList />,
       },
       {
         value: 'Coil Number',

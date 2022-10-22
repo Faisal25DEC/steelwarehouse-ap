@@ -53,8 +53,7 @@ import { PATH_ADMIN_ORG, PATH_COIL } from "../../routes/paths";
 import useTabs from "../../hooks/useTabs";
 import useSettings from "../../hooks/useSettings";
 import useTable, { getComparator, emptyRows } from "../../hooks/useTable";
-// _mock_
-import { _userList } from "../../_mock";
+
 // components
 import Page from "../../components/Page";
 import Iconify from "../../components/Iconify";
@@ -206,15 +205,6 @@ export default function Employee() {
     <>
       <Page title='Employee'>
         <Container maxWidth={themeStretch ? false : "lg"}>
-          
-          <HeaderBreadcrumbs
-          heading="Employee"
-          links={[
-            { name: 'Dashboard', href: PATH_ADMIN_ORG.root },
-            { name: 'Employee', href: PATH_ADMIN_ORG.employee.employees },
-            { name: 'Create' },
-          ]}
-          action={
             <Button
             variant='contained'
             // onClick={handleOpen}
@@ -225,8 +215,7 @@ export default function Employee() {
           >
             New Employee
           </Button>
-          }
-        />
+          
           <Card>
             <Scrollbar>
               <TableContainer sx={{ minWidth: 800, position: "relative" }}>

@@ -53,8 +53,7 @@ import { PATH_COIL } from "../../routes/paths";
 import useTabs from "../../hooks/useTabs";
 import useSettings from "../../hooks/useSettings";
 import useTable, { getComparator, emptyRows } from "../../hooks/useTable";
-// _mock_
-import { _userList } from "../../_mock";
+
 // components
 import Page from "../../components/Page";
 import Iconify from "../../components/Iconify";
@@ -284,7 +283,7 @@ export default function ItemList() {
           <DialogContent>
             <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
               <Stack spacing={3} sx={{ mt: 3 }}>
-                <RHFTextField name='name' required label='Enter Item Name' value={"hi"} />
+                <RHFTextField name='name' required label='Enter Item Name'  />
 
                 <RHFTextField
                   name='description'

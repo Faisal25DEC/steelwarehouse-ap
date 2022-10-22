@@ -61,7 +61,8 @@ export const PATH_ADMIN_ORG = {
   warehouses : path(ROOTS_ADMIN_ORG, '/warehouses'),
   customer : {
     list : path(ROOTS_ADMIN_ORG, '/customer'),
-    new : path(ROOTS_ADMIN_ORG, '/customer/new')
+    new : path(ROOTS_ADMIN_ORG, '/customer/new'),
+    view: (id) => path(ROOTS_ADMIN_ORG, `/customer/${id}`)
   },
   employee:{
     employees : path(ROOTS_ADMIN_ORG, '/employee'),

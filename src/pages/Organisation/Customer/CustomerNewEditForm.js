@@ -160,6 +160,7 @@ export default function CustomerNewEditForm({ isEdit, currentUser }) {
                         <RHFTextField name="mobileNo" label="Phone Number" />
                         <RHFTextField name="cin" label="CIN" />
                         <RHFTextField name="gst" label="GST" />
+                        
                         <Button
                             variant='contained'
                             onClick={handleOpen}
@@ -176,24 +177,21 @@ export default function CustomerNewEditForm({ isEdit, currentUser }) {
                                 <Label
                                     variant={theme.palette.mode === "light" ? "ghost" : "filled"}
                                     color="success"
-                                    sx={{ textTransform: "capitalize", mr: 1, fontSize: 14 }}
-                                >
-
-                                    {add.addressType === "1" && "Office Address"}
-                                    {add.addressType === "2" && "Billing Address"}
-                                    {add.addressType === "3" && "Delivery / Shipping Address"}
+                                    sx={{ textTransform: "capitalize", mr: 1, fontSize: 14 }}>
+                                    {add.type === "1" && "Office Address"}
+                                    {add.type === "2" && "Billing Address"}
+                                    {add.type === "3" && "Delivery / Shipping Address"}
                                 </Label>
                                 <Stack direction="row">
                                     <Typography mt={1} fontSize={16} fontWeight={600} > Street 1 -&nbsp; </Typography>
-                                    <Typography mt={1} fontSize={14} > {add.address1}</Typography>
+                                    <Typography mt={1} fontSize={14} > {add.street1}</Typography>
                                 </Stack>
                                 <Stack direction="row">
                                     <Typography mt={1} fontSize={16} fontWeight={600} > Street 2 -&nbsp; </Typography>
-                                    <Typography mt={1} fontSize={14} > {add.address2}</Typography>
+                                    <Typography mt={1} fontSize={14} > {add.street2}</Typography>
                                 </Stack>
 
                                 <Stack direction="row" spacing={3}>
-
                                     <Stack direction="row" >
                                         <Typography mt={1} fontSize={16} fontWeight={600} > State -&nbsp; </Typography>
                                         <Typography mt={1} fontSize={16} > {add.state}</Typography>
@@ -204,11 +202,8 @@ export default function CustomerNewEditForm({ isEdit, currentUser }) {
                                     </Stack>
                                     <Stack direction="row">
                                         <Typography mt={1} fontSize={16} fontWeight={600} >Pincode -&nbsp; </Typography>
-                                        <Typography mt={1} fontSize={16} > {add.pincode}</Typography>
+                                        <Typography mt={1} fontSize={16} > {add.pinCode}</Typography>
                                     </Stack>
-
-
-
                                 </Stack>
                             </Card>
                         )
@@ -216,8 +211,9 @@ export default function CustomerNewEditForm({ isEdit, currentUser }) {
                     }
 
                     <Stack alignItems="flex-start" sx={{ mt: 3 }}>
+                        
                         <LoadingButton type="submit" variant="contained" loading={isSubmitting}>
-                            {!isEdit ? 'Create Party / Customer' : 'Save Changes'}
+                            {!isEdit ? 'Create Customer' : 'Save Changes'}
                         </LoadingButton>
                     </Stack>
                 </Card>

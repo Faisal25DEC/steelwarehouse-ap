@@ -14,7 +14,7 @@ import { useForm } from "react-hook-form";
 import { PATH_ADMIN_ORG } from "../../../routes/paths";
 import HeaderBreadcrumbs from '../../../components/HeaderBreadcrumbs';
 
-import { updateCustomerList, getCustomerList, updateCustomerStatus } from "../../../redux/slices/admin";
+import { updateCustomerList, getCustomerDetailList, updateCustomerStatus } from "../../../redux/slices/admin";
 
 import axios from "../../../utils/axios";
 
@@ -29,7 +29,7 @@ import { useDispatch, useSelector } from "../../../redux/store";
 import useSettings from "../../../hooks/useSettings";
 import useTable, { emptyRows, getComparator } from "../../../hooks/useTable";
 import useTabs from "../../../hooks/useTabs";
-// _mock_
+
 // components
 import Iconify from "../../../components/Iconify";
 import Page from "../../../components/Page";
@@ -46,8 +46,8 @@ import CoilSettingTableRow from "../../coil/CoilSettingTableRow";
 
 const TABLE_HEAD = [
     { id: "customerName", label: "Customer Name", align: "left" },
-    { id: "id", label: "Customer ID", align: "left" },
     { id: "status", label: "Customer Status", align: "left" },
+    { id: "id", label: "Customer ID", align: "left" },
   { id: "addedBy", label: "Added By", align: "left" },
   { id: "modifiedDate", label: "Last Modified Date", align: "left" },
   { id: "modifiedBy", label: "Last Modified By", align: "left" },
@@ -117,12 +117,13 @@ export default function Customer() {
   const [openEdit, setOpenEdit] = useState(false);
   // const [dialog, setDialog] = useState(DIALOG_DATA);
   const dispatch = useDispatch();
-  const { CustomerList, isLoading } = useSelector((state) => state.admin);
+  const { customerDetailList, isLoading } = useSelector((state) => state.admin);
   
 
 
   useEffect(() => {
-    dispatch(getCustomerList());
+    dispatch(getCustomerDetailList());
+    console.log(customerDetailList)
   }, [dispatch, open]);
 
   const handleStatusChange = async (customerID, status) => {
@@ -145,7 +146,7 @@ export default function Customer() {
   const { currentTab: filterStatus, onChangeTab: onChangeFilterStatus } = useTabs("all");
 
   const dataFiltered = applySortFilter({
-    CustomerList,
+    customerDetailList,
     comparator: getComparator(order, orderBy),
     filterName,
     filterRole,
@@ -164,7 +165,7 @@ export default function Customer() {
       <Page title='Order: List'>
         <Container maxWidth={themeStretch ? false : "lg"}>
         <HeaderBreadcrumbs
-            heading="Party / Customer"
+            heading="Customer"
             links={[
               { name: 'List'}
             ]}
@@ -172,7 +173,7 @@ export default function Customer() {
             action={
                 <Link key='SaleOrder' component={RouterLink} to={PATH_ADMIN_ORG.customer.new}>
                   <Button variant="contained" startIcon={<Iconify icon={'eva:plus-fill'} />}>
-                    New Party / Customer
+                    New Customer
                   </Button>
                 </Link>
               }
@@ -189,7 +190,7 @@ export default function Customer() {
                       order={order}
                       orderBy={orderBy}
                       headLabel={TABLE_HEAD}
-                      rowCount={CustomerList.length}
+                      rowCount={customerDetailList.length}
                       numSelected={selected.length}
                       onSort={onSort}
                     />
@@ -201,6 +202,7 @@ export default function Customer() {
                           <CoilSettingTableRow
                             key={row.id}
                             row={row}
+                            linkTo
                             handleDialog={setOpen}
                             setOpenEdit={setOpenEdit}
                             handleStatusChange={handleStatusChange}
@@ -209,7 +211,7 @@ export default function Customer() {
 
                       <TableEmptyRows
                         height={denseHeight}
-                        emptyRows={emptyRows(page, rowsPerPage, CustomerList.length)}
+                        emptyRows={emptyRows(page, rowsPerPage, customerDetailList.length)}
                       />
 
                       <TableNoData isNotFound={isNotFound} />
@@ -245,8 +247,8 @@ export default function Customer() {
 
 // ----------------------------------------------------------------------
 
-function applySortFilter({ CustomerList, comparator, filterName, filterStatus, filterRole }) {
-  const stabilizedThis = CustomerList.map((el, index) => [el, index]);
+function applySortFilter({ customerDetailList, comparator, filterName, filterStatus, filterRole }) {
+  const stabilizedThis = customerDetailList.map((el, index) => [el, index]);
 
   stabilizedThis.sort((a, b) => {
     const order = comparator(a[0], b[0]);
@@ -254,21 +256,21 @@ function applySortFilter({ CustomerList, comparator, filterName, filterStatus, f
     return a[1] - b[1];
   });
 
-  CustomerList = stabilizedThis.map((el) => el[0]);
+  customerDetailList = stabilizedThis.map((el) => el[0]);
 
   if (filterName) {
-    CustomerList = CustomerList.filter(
+    customerDetailList = customerDetailList.filter(
       (customer) => customer.name.toLowerCase().indexOf(filterName.toLowerCase()) !== -1
     );
   }
 
   if (filterStatus !== "all") {
-    CustomerList = CustomerList.filter((customer) => customer.status === filterStatus);
+    customerDetailList = customerDetailList.filter((customer) => customer.status === filterStatus);
   }
 
   if (filterRole !== "all") {
-    CustomerList = CustomerList.filter((customer) => customer.role === filterRole);
+    customerDetailList = customerDetailList.filter((customer) => customer.role === filterRole);
   }
 
-  return CustomerList;
+  return customerDetailList;
 }

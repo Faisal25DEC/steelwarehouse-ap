@@ -46,7 +46,7 @@ export default function OrgSettings() {
       },
       {
         value: 'Warehouse',
-        icon: <Iconify icon={'mingcute:warehpuse-fill'} width={20} height={20} />,
+        icon: <Iconify icon={'maki:warehouse'} width={20} height={20} />,
         component: <Warehouse />,
       }
     ];

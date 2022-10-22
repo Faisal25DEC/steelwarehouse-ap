@@ -24,13 +24,13 @@ export default function CustomerCreate() {
   const { themeStretch } = useSettings();
 
   return (
-    <Page title="Party / Customer: Create a new party / customer">
+    <Page title="Customer: Create a new customer">
       <Container maxWidth={themeStretch ? false : 'lg'}>
         <HeaderBreadcrumbs
-          heading="Create a new party / customer"
+          heading="Create a new customer"
           links={[
             { name: 'Customer List', href: PATH_ADMIN_ORG.customer.list },
-            { name: 'New party / customer' },
+            { name: 'New customer' },
           ]}
         />
         <Card sx={{ marginBottom: 3 }}/>

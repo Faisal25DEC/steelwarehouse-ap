@@ -7,17 +7,23 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 // @mui
 import { LoadingButton } from '@mui/lab';
-import { Card, Stack } from '@mui/material';
+import { Card, Stack, Divider } from '@mui/material';
 // routes
-import { PATH_DASHBOARD } from '../../../../routes/paths';
-// mock
-import { _invoiceAddressFrom } from '../../../../_mock';
+import { PATH_DASHBOARD, PATH_SALE } from '../../../../routes/paths';
+
 // components
 import { FormProvider } from '../../../../components/hook-form';
+
+import { dispatch, useDispatch, useSelector } from "../../../../redux/store";
+
+import { getSaleCustomerAddressList } from "../../../../redux/slices/admin";
+import { getCoilMakeList, getCoilItemList, getCoilGradeList } from "../../../../redux/slices/coil";
+
 //
 import InvoiceNewEditDetails from './InvoiceNewEditDetails';
 import InvoiceNewEditAddress from './InvoiceNewEditAddress';
 import InvoiceNewEditStatusDate from './InvoiceNewEditStatusDate';
+
 
 // ----------------------------------------------------------------------
 
@@ -26,11 +32,17 @@ InvoiceNewEditForm.propTypes = {
   currentInvoice: PropTypes.object,
 };
 
-export default function InvoiceNewEditForm({ isEdit, currentInvoice }) {
+export default function InvoiceNewEditForm({ isEdit, customerList, currentInvoice }) {
+  const {saleCustomerAddressList, isLoading} = useSelector((state) => state.admin);
+  const {makeList, gradeList, itemList} = useSelector((state) => state.coil);
   const navigate = useNavigate();
-
+  const [showAddress, setShowAddress] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [resetAddress, setResetAddress] = useState(1);
+  const [itemDataFlag, setItemDataFlag] = useState(1);
+  const [customerID, setCustomerID] = useState(-1);
+  const [purpose, setPurpose] = useState(-1);
   const [loadingSave, setLoadingSave] = useState(false);
-
   const [loadingSend, setLoadingSend] = useState(false);
 
   const NewUserSchema = Yup.object().shape({
@@ -47,9 +59,9 @@ export default function InvoiceNewEditForm({ isEdit, currentInvoice }) {
       taxes: currentInvoice?.taxes || 0,
       status: currentInvoice?.status || 'draft',
       discount: currentInvoice?.discount || 0,
-      invoiceFrom: currentInvoice?.invoiceFrom || _invoiceAddressFrom[0],
+      invoiceFrom: currentInvoice?.invoiceFrom || {},
       invoiceTo: currentInvoice?.invoiceTo || null,
-      items: currentInvoice?.items || [{ item: '', make: '', grade: '',subgrade:'', quantity: 1, price: 0, total: 0 }],
+      items: currentInvoice?.items || [{ item: '', make: '', grade: '', subgrade: '', quantity: 1, price: 0, total: 0 }],
       totalPrice: currentInvoice?.totalPrice || 0,
     }),
     [currentInvoice]
@@ -60,26 +72,23 @@ export default function InvoiceNewEditForm({ isEdit, currentInvoice }) {
     defaultValues,
   });
 
-  const {
-    reset,
-    watch,
-    handleSubmit,
-    formState: { isSubmitting },
-  } = methods;
+  const { reset, watch, handleSubmit, formState: { isSubmitting }, } = methods;
 
   const values = watch();
 
-  console.log('values', values);
+  useEffect(() => {
+    dispatch(getCoilGradeList());
+    dispatch(getCoilItemList());
+    dispatch(getCoilMakeList());
+  }, [dispatch]);
 
   useEffect(() => {
-    if (isEdit && currentInvoice) {
-      reset(defaultValues);
-    }
-    if (!isEdit) {
-      reset(defaultValues);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isEdit, currentInvoice]);
+    if(customerID !== -1){
+    dispatch(getSaleCustomerAddressList(customerID));
+    setShowAddress(true)
+    setResetAddress(resetAddress+1)
+  }
+  }, [dispatch,customerID]);
 
   const handleSaveAsDraft = async (data) => {
     setLoadingSave(true);
@@ -109,12 +118,24 @@ export default function InvoiceNewEditForm({ isEdit, currentInvoice }) {
     }
   };
 
+ const setItemDetails = (itemData)=>{
+    console.log("itemData")
+    console.log(itemData)
+    console.log("itemData")
+ }
+
   return (
     <FormProvider methods={methods}>
       <Card>
-        <InvoiceNewEditAddress />
-        <InvoiceNewEditStatusDate />
-        <InvoiceNewEditDetails />
+        <InvoiceNewEditStatusDate customerList={customerList} setCustomerID={setCustomerID} isSubmitted={isSubmitted} setPurpose={setPurpose} />
+        {showAddress &&
+         <>
+        <Divider sx={{ my: 2, borderStyle: 'dashed' }} />
+        <InvoiceNewEditAddress address={saleCustomerAddressList} resetAddress={resetAddress} isSubmitted={isSubmitted} />
+        </>
+}
+        <Divider sx={{ my: 1, borderStyle: 'dashed' }} />
+        <InvoiceNewEditDetails makeList={makeList} itemList={itemList} gradeList={gradeList} setItemDetails={setItemDetails} itemDataFlag={itemDataFlag} isSubmitted={isSubmitted} />
       </Card>
 
       <Stack justifyContent="flex-end" direction="row" spacing={2} sx={{ mt: 3 }}>
@@ -122,17 +143,21 @@ export default function InvoiceNewEditForm({ isEdit, currentInvoice }) {
           color="inherit"
           size="large"
           variant="contained"
-          loading={loadingSave && isSubmitting}
-          onClick={handleSubmit(handleSaveAsDraft)}
+          onClick={()=>{navigate(PATH_SALE.order.list)}}
         >
-          Save as Draft
+         Cancel
         </LoadingButton>
 
         <LoadingButton
           size="large"
           variant="contained"
           loading={loadingSend && isSubmitting}
-          onClick={handleSubmit(handleCreateAndSend)}
+          // onClick={handleSubmit(handleCreateAndSend)}
+          onClick={()=>{
+            console.log(itemDataFlag)
+            setIsSubmitted(true)
+            setItemDataFlag(itemDataFlag+1)
+          }}
         >
           {isEdit ? 'Update' : 'Create'} & Send
         </LoadingButton>
