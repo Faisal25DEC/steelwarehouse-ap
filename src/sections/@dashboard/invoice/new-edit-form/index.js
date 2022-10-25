@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 // form
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useSnackbar } from "notistack";
 // @mui
 import { LoadingButton } from '@mui/lab';
 import { Card, Stack, Divider } from '@mui/material';
@@ -24,7 +25,7 @@ import InvoiceNewEditDetails from './InvoiceNewEditDetails';
 import InvoiceNewEditAddress from './InvoiceNewEditAddress';
 import InvoiceNewEditStatusDate from './InvoiceNewEditStatusDate';
 
-
+import axios from "../../../../utils/axios";
 // ----------------------------------------------------------------------
 
 InvoiceNewEditForm.propTypes = {
@@ -39,40 +40,73 @@ export default function InvoiceNewEditForm({ isEdit, customerList, currentInvoic
   const [showAddress, setShowAddress] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [resetAddress, setResetAddress] = useState(1);
-  const [itemDataFlag, setItemDataFlag] = useState(1);
   const [customerID, setCustomerID] = useState(-1);
   const [purpose, setPurpose] = useState(-1);
+  const [priority, setPriority] = useState(-1);
   const [loadingSave, setLoadingSave] = useState(false);
   const [loadingSend, setLoadingSend] = useState(false);
+  const [itemData, setItemData] = useState([]);
 
-  const NewUserSchema = Yup.object().shape({
+  const { enqueueSnackbar } = useSnackbar();
+
+  const NewOrderSchema = Yup.object().shape({
     createDate: Yup.string().nullable().required('Create date is required'),
-    dueDate: Yup.string().nullable().required('Due date is required'),
+    customer: Yup.string().required('Select Customer'),
     invoiceTo: Yup.mixed().nullable().required('Invoice to is required'),
+    deliveryDate : Yup.date().required("Delivery Date is Required")
   });
 
   const defaultValues = useMemo(
     () => ({
-      invoiceNumber: currentInvoice?.invoiceNumber || '1',
-      createDate: currentInvoice?.createDate || new Date(),
-      dueDate: currentInvoice?.dueDate || null,
-      taxes: currentInvoice?.taxes || 0,
-      status: currentInvoice?.status || 'draft',
-      discount: currentInvoice?.discount || 0,
-      invoiceFrom: currentInvoice?.invoiceFrom || {},
-      invoiceTo: currentInvoice?.invoiceTo || null,
-      items: currentInvoice?.items || [{ item: '', make: '', grade: '', subgrade: '', quantity: 1, price: 0, total: 0 }],
-      totalPrice: currentInvoice?.totalPrice || 0,
+      createDate: new Date(),
+      deliveryDate: new Date(),
+      billingAddress: currentInvoice?.invoiceFrom || {},
+      deliveryAddress: currentInvoice?.invoiceTo || null,
+      items: currentInvoice?.items || [{ typeID: '', makeID: '', gradeID: '', subGradeID: '', quantity: 1, wt: ''}]
     }),
     [currentInvoice]
   );
 
+  const addOrders = async ()=>{
+    const data = {};
+    data.customerID = customerID;
+    data.purpose = purpose;
+    data.priority = priority;
+    data.date = new Date(values.createDate).getTime();
+    data.deliveryDate = new Date(values.deliveryDate).getTime();
+    data.billingAddressID = values.billingAddress.id;
+    data.deliveryAddress = values.deliveryAddress.id;
+    data.orderItemRequest = values.items;
+    console.log("values")
+    console.log(values)
+    console.log(data)
+    try{
+      const response = await axios.post("order", data);
+      if (response.status === 201) {
+        enqueueSnackbar("Order added successfully!");
+        
+      } else {
+        enqueueSnackbar("Error while adding Order details..", {
+          variant: "error",
+        });
+      }
+    }catch(error){
+      console.log(error)
+    }
+  
+  }
+
   const methods = useForm({
-    resolver: yupResolver(NewUserSchema),
+    resolver: yupResolver(NewOrderSchema),
     defaultValues,
   });
-
-  const { reset, watch, handleSubmit, formState: { isSubmitting }, } = methods;
+  const {
+    reset,
+    setError,
+    watch,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = methods;
 
   const values = watch();
 
@@ -104,30 +138,10 @@ export default function InvoiceNewEditForm({ isEdit, customerList, currentInvoic
     }
   };
 
-  const handleCreateAndSend = async (data) => {
-    setLoadingSend(true);
-
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 500));
-      reset();
-      setLoadingSend(false);
-      navigate(PATH_DASHBOARD.invoice.list);
-      console.log(JSON.stringify(data, null, 2));
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
- const setItemDetails = (itemData)=>{
-    console.log("itemData")
-    console.log(itemData)
-    console.log("itemData")
- }
-
   return (
     <FormProvider methods={methods}>
       <Card>
-        <InvoiceNewEditStatusDate customerList={customerList} setCustomerID={setCustomerID} isSubmitted={isSubmitted} setPurpose={setPurpose} />
+        <InvoiceNewEditStatusDate customerList={customerList} setPriority={setPriority} setCustomerID={setCustomerID} isSubmitted={isSubmitted} setPurpose={setPurpose} />
         {showAddress &&
          <>
         <Divider sx={{ my: 2, borderStyle: 'dashed' }} />
@@ -135,7 +149,7 @@ export default function InvoiceNewEditForm({ isEdit, customerList, currentInvoic
         </>
 }
         <Divider sx={{ my: 1, borderStyle: 'dashed' }} />
-        <InvoiceNewEditDetails makeList={makeList} itemList={itemList} gradeList={gradeList} setItemDetails={setItemDetails} itemDataFlag={itemDataFlag} isSubmitted={isSubmitted} />
+        <InvoiceNewEditDetails makeList={makeList} itemList={itemList} gradeList={gradeList} isSubmitted={isSubmitted} />
       </Card>
 
       <Stack justifyContent="flex-end" direction="row" spacing={2} sx={{ mt: 3 }}>
@@ -152,14 +166,12 @@ export default function InvoiceNewEditForm({ isEdit, customerList, currentInvoic
           size="large"
           variant="contained"
           loading={loadingSend && isSubmitting}
-          // onClick={handleSubmit(handleCreateAndSend)}
           onClick={()=>{
-            console.log(itemDataFlag)
             setIsSubmitted(true)
-            setItemDataFlag(itemDataFlag+1)
+            addOrders();
           }}
         >
-          {isEdit ? 'Update' : 'Create'} & Send
+          {isEdit ? 'Update' : 'Add Order'}
         </LoadingButton>
       </Stack>
     </FormProvider>

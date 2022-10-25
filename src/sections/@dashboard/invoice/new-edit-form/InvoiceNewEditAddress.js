@@ -22,12 +22,12 @@ export default function InvoiceNewEditAddress({ address, resetAddress, isSubmitt
   const values = watch();
   const { toggle: openFrom, onOpen: onOpenFrom, onClose: onCloseFrom } = useToggle();
   const { toggle: openTo, onOpen: onOpenTo, onClose: onCloseTo } = useToggle();
-  const { invoiceFrom, invoiceTo } = values;
+  const { billingAddress, deliveryAddress } = values;
 
   useEffect(() => {
 
-    setValue('invoiceFrom', undefined);
-    setValue('invoiceTo', undefined);
+    setValue('billingAddress', undefined);
+    setValue('deliveryAddress', undefined);
 
   }, [resetAddress])
 
@@ -50,38 +50,38 @@ export default function InvoiceNewEditAddress({ address, resetAddress, isSubmitt
           <InvoiceAddressListDialog
             open={openFrom}
             onClose={onCloseFrom}
-            selected={(selectedId) => invoiceFrom?.id === selectedId}
-            onSelect={(address) => setValue('invoiceFrom', address)}
+            selected={(selectedId) => billingAddress?.id === selectedId}
+            onSelect={(address) => setValue('billingAddress', address)}
             addressOptions={address}
           />
         </Stack>
-        {isSubmitted && !invoiceFrom &&
+        {isSubmitted && !billingAddress &&
           <Typography variant="h7" sx={{ color: 'red' }}>
             Billing Address is Required!
           </Typography>
         }
-        {invoiceFrom ? (
+        {billingAddress ? (
           <Card sx={{ borderRadius: 1, mt: 2, p: 2, backgroundColor: "#f4f6f8" }}>
 
 
 
-            <Typography mt={1} fontSize={14} > {invoiceFrom.street1}</Typography>
-            <Typography mt={1} fontSize={14} > {invoiceFrom.street2}</Typography>
+            <Typography mt={1} fontSize={14} > {billingAddress.street1}</Typography>
+            <Typography mt={1} fontSize={14} > {billingAddress.street2}</Typography>
 
 
             <Stack direction="row" spacing={3}>
 
               <Stack direction="row" >
                 <Typography mt={1} fontSize={16} fontWeight={600} > State -&nbsp; </Typography>
-                <Typography mt={1} fontSize={16} > {invoiceFrom.state}</Typography>
+                <Typography mt={1} fontSize={16} > {billingAddress.state}</Typography>
               </Stack>
               <Stack direction="row">
                 <Typography mt={1} fontSize={16} fontWeight={600} > City -&nbsp; </Typography>
-                <Typography mt={1} fontSize={16} > {invoiceFrom.city}</Typography>
+                <Typography mt={1} fontSize={16} > {billingAddress.city}</Typography>
               </Stack>
               <Stack direction="row">
                 <Typography mt={1} fontSize={16} fontWeight={600} >Pincode -&nbsp; </Typography>
-                <Typography mt={1} fontSize={16} > {invoiceFrom.pinCode}</Typography>
+                <Typography mt={1} fontSize={16} > {billingAddress.pinCode}</Typography>
               </Stack>
 
 
@@ -90,7 +90,7 @@ export default function InvoiceNewEditAddress({ address, resetAddress, isSubmitt
           </Card>
         ) : (
           <Typography typography="caption" sx={{ color: 'error.main' }}>
-            {errors.invoiceFrom ? errors.invoiceFrom.message : null}
+            {errors.billingAddress ? errors.billingAddress.message : null}
           </Typography>
         )}
       </Stack>
@@ -111,39 +111,39 @@ export default function InvoiceNewEditAddress({ address, resetAddress, isSubmitt
           <InvoiceAddressListDialog
             open={openTo}
             onClose={onCloseTo}
-            selected={(selectedId) => invoiceTo?.id === selectedId}
-            onSelect={(address) => setValue('invoiceTo', address)}
+            selected={(selectedId) => deliveryAddress?.id === selectedId}
+            onSelect={(address) => setValue('deliveryAddress', address)}
             addressOptions={address}
           />
         </Stack>
-        {isSubmitted && !invoiceTo &&
+        {isSubmitted && !deliveryAddress &&
         <Typography variant="h7" sx={{ color:  'red' }}>
           Delivery Address is Required!
         </Typography>
 }
 
-        {invoiceTo ? (
+        {deliveryAddress ? (
           <Card sx={{ borderRadius: 1, mt: 2, p: 2, backgroundColor: "#f4f6f8" }}>
 
 
 
-            <Typography mt={1} fontSize={14} > {invoiceTo.street1}</Typography>
-            <Typography mt={1} fontSize={14} > {invoiceTo.street2}</Typography>
+            <Typography mt={1} fontSize={14} > {deliveryAddress.street1}</Typography>
+            <Typography mt={1} fontSize={14} > {deliveryAddress.street2}</Typography>
 
 
             <Stack direction="row" spacing={3}>
 
               <Stack direction="row" >
                 <Typography mt={1} fontSize={16} fontWeight={600} > State -&nbsp; </Typography>
-                <Typography mt={1} fontSize={16} > {invoiceTo.state}</Typography>
+                <Typography mt={1} fontSize={16} > {deliveryAddress.state}</Typography>
               </Stack>
               <Stack direction="row">
                 <Typography mt={1} fontSize={16} fontWeight={600} > City -&nbsp; </Typography>
-                <Typography mt={1} fontSize={16} > {invoiceTo.city}</Typography>
+                <Typography mt={1} fontSize={16} > {deliveryAddress.city}</Typography>
               </Stack>
               <Stack direction="row">
                 <Typography mt={1} fontSize={16} fontWeight={600} >Pincode -&nbsp; </Typography>
-                <Typography mt={1} fontSize={16} > {invoiceTo.pinCode}</Typography>
+                <Typography mt={1} fontSize={16} > {deliveryAddress.pinCode}</Typography>
               </Stack>
 
 
@@ -152,7 +152,7 @@ export default function InvoiceNewEditAddress({ address, resetAddress, isSubmitt
           </Card>
         ) : (
           <Typography typography="caption" sx={{ color: 'error.main' }}>
-            {errors.invoiceTo ? errors.invoiceTo.message : null}
+            {errors.deliveryAddress ? errors.deliveryAddress.message : null}
           </Typography>
         )}
       </Stack>

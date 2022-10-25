@@ -40,7 +40,7 @@ export default function InvoiceAddressListDialog({ open, selected, onClose, onSe
           <>
             {addressOptions.map((add) => (
             
-            <Card sx={{ borderRadius: 1, mt: 2, p: 2, backgroundColor: "#f4f6f8" }} onClick={()=>{handleSelect(add)}}>
+            <Card key={add} sx={{ borderRadius: 1, mt: 2, p: 2, backgroundColor: "#f4f6f8" }} onClick={()=>{handleSelect(add)}}>
             <Label
                 variant={theme.palette.mode === "light" ? "ghost" : "filled"}
                 color="success"

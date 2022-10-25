@@ -14,7 +14,7 @@ const ORDER_PURPOSE = [{ id: 2, name: "Job Work" }, { id: 1, name: "Distribution
 const ORDER_RIORITY = [{ id: 1, name: "Urgent" }, { id: 2, name: "High" }, {id: 3, name:"Medium"}, {id:4, name:"Low"}];
 
 
-export default function InvoiceNewEditStatusDate({ customerList, setCustomerID, isSubmitted, setPurpose }) {
+export default function InvoiceNewEditStatusDate({ customerList, setCustomerID, isSubmitted, setPurpose, setPriority }) {
   const { control, watch } = useFormContext();
   const values = watch();
   const [custID, setCustID] = useState(-1);
@@ -94,8 +94,8 @@ export default function InvoiceNewEditStatusDate({ customerList, setCustomerID, 
         SelectProps={{ native: false, sx: { textTransform: 'capitalize' } }}
         sx={{maxWidth:160}}
         onChange={(e) => {
-          setOrderPurpose(e.target.value);
-          setPurpose(e.target.value)
+          setOrderPriority(e.target.value);
+          setPriority(e.target.value)
         }}
 
       >
@@ -140,7 +140,7 @@ export default function InvoiceNewEditStatusDate({ customerList, setCustomerID, 
         control={control}
         render={({ field, fieldState: { error } }) => (
           <DatePicker
-            label="Expected Delivery Date"
+            label="Delivery Date"
             value={field.value}
             onChange={(newValue) => {
               field.onChange(newValue);

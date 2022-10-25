@@ -11,41 +11,28 @@ import { fNumber, fCurrency } from '../../../../utils/formatNumber';
 import Iconify from '../../../../components/Iconify';
 import { RHFSelect, RHFTextField } from '../../../../components/hook-form';
 
-export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, setItemDetails, itemDataFlag, isSubmitted }) {
+export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, setItemDetails, isSubmitted }) {
   const { control, setValue, watch, resetField } = useFormContext();
   const { fields, append, remove } = useFieldArray({
     control,
     name: 'items',
   });
 
-  const [subGradeList, setSubGradeList] = useState([]);
+  const [subGradeList, setsubGradeList] = useState([]);
 
   const dispatch = useDispatch();
   const values = watch();
 
-  const totalOnRow = values.items.map((item) => item.quantity * item.price);
-
-  const totalPrice = sum(totalOnRow) - values.discount + values.taxes;
-
-  useEffect(() => {
-    console.log(values.items)
-    setItemDetails(values.items);
-  }, [itemDataFlag]);
-
-  useEffect(() => {
-    setValue('totalPrice', totalPrice);
-  }, [setValue, totalPrice]);
-
   const handleAdd = () => {
     append({
       item: '',
-      make: '',
-      grade: '',
-      subgrade: '',
+      makeID: '',
+      gradeID: '',
+      subGradeID: '',
       quantity: 1,
       length: '',
       width: '',
-      thickness: '',
+      thick: '',
       wt: ''
     });
   };
@@ -55,9 +42,7 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
 
   const handleClearService = useCallback(
     (index) => {
-      resetField(`items[${index}].quantity`);
-      resetField(`items[${index}].price`);
-      resetField(`items[${index}].total`);
+      resetField(`typeIDs[${index}].quantity`);
     },
     [resetField]
   );
@@ -65,11 +50,9 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
   const handleSelectGrade = (index, gradeID) => {
     const gradeData = gradeList.filter(grade => grade.id === gradeID);
     if (gradeData) {
-
       subGradeList[index] = gradeData[0].subGradeResponseList;
-      setSubGradeList(subGradeList);
+      setsubGradeList(subGradeList);
     }
-    console.log(subGradeList)
   }
 
   const handleSelectService = useCallback(
@@ -78,51 +61,32 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
     },
     [setValue, values.items]
   );
-
-  const handleChangeQuantity = useCallback(
-    (event, index) => {
-      setValue(`items[${index}].quantity`, Number(event.target.value));
-      setValue(`items[${index}].total`, values.items.map((item) => item.quantity * item.price)[index]);
-    },
-    [setValue, values.items]
-  );
-
-  const handleChangePrice = useCallback(
-    (event, index) => {
-      setValue(`items[${index}].price`, Number(event.target.value));
-      setValue(`items[${index}].total`, values.items.map((item) => item.quantity * item.price)[index]);
-    },
-    [setValue, values.items]
-  );
-
   const calculateWT = (index) => {
     const itemDetails = values.items[index];
-    console.log(itemDetails)
-    if (itemDetails.length && itemDetails.quantity && itemDetails.thickness && itemDetails.width) {
-      console.log((itemDetails.length /1000) * itemDetails.thickness *(itemDetails.width / 1000) * 7.85)
-        values.items[index].wt = (itemDetails.length /1000) * itemDetails.thickness *(itemDetails.width / 1000) * 7.85;
+    if (itemDetails.length && itemDetails.quantity && itemDetails.thick && itemDetails.width) {
+      handleSelectService(index,Math.round((((itemDetails.length /1000) * itemDetails.thick *(itemDetails.width / 1000) * 7.85)*(itemDetails.quantity/1000))*10000000)/10000000, 'wt');
     }
   }
 
   return (
     <Box sx={{ p: 3 }}>
-      <Typography variant="h6" sx={{ color: 'text.disabled', mb: 3 }}>
+      <Typography variant="h6" sx={{ color: 'text.disabled', mb: 1 }}>
         Item Details:
       </Typography>
 
       <Stack divider={<Divider flexItem sx={{ borderStyle: 'dashed' }} />} spacing={3}>
         {fields.map((item, index) => (
-          <>
-            <Typography sx={{ color: 'text.disabled' }} bold> Item No. {index + 1}</Typography>
+          <Box key={index}>
+            <Typography sx={{ color: 'text.disabled', mb:3 }} > Item No. {index + 1}</Typography>
             <Stack key={item.id} alignItems="flex-end" spacing={2.5}>
 
               <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ width: 1 }}>
 
                 <RHFSelect
                   required
-                  error={isSubmitted && values.items[index].make === ""}
-                  helperText={isSubmitted && values.items[index].make === "" ? "Select Make" : ""}
-                  name={`items[${index}].make`}
+                  error={isSubmitted && values.items[index].makeID === ""}
+                  helperText={isSubmitted && values.items[index].makeID === "" ? "Select Make" : ""}
+                  name={`items[${index}].makeID`}
                   size="small"
                   label="Make"
                   InputLabelProps={{ shrink: true }}
@@ -145,7 +109,7 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
                     <MenuItem
                       key={option.id}
                       value={option.id}
-                      onClick={() => handleSelectService(index, option.id, 'make')}
+                      onClick={() => handleSelectService(index, option.id, 'makeID')}
                       sx={{
                         mx: 1,
                         my: 0.5,
@@ -161,10 +125,10 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
 
                 <RHFSelect
                   required
-                  error={isSubmitted && values.items[index].item === ""}
-                  helperText={isSubmitted && values.items[index].item === "" ? "Select Item" : ""}
+                  error={isSubmitted && values.items[index].typeID === ""}
+                  helperText={isSubmitted && values.items[index].typeID === "" ? "Select Item" : ""}
 
-                  name={`items[${index}].item`}
+                  name={`items[${index}].typeID`}
                   size="small"
                   label="Item"
                   InputLabelProps={{ shrink: true }}
@@ -191,7 +155,7 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
                     <MenuItem
                       key={option.id}
                       value={option.id}
-                      onClick={() => handleSelectService(index, option.id, 'item')}
+                      onClick={() => handleSelectService(index, option.id, 'typeID')}
                       sx={{
                         mx: 1,
                         my: 0.5,
@@ -207,10 +171,10 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
 
                 <RHFSelect
                   required
-                  error={isSubmitted && values.items[index].grade === ""}
-                  helperText={isSubmitted && values.items[index].grade === "" ? "Select Grade" : ""}
+                  error={isSubmitted && values.items[index].gradeID === ""}
+                  helperText={isSubmitted && values.items[index].gradeID === "" ? "Select Grade" : ""}
 
-                  name={`items[${index}].grade`}
+                  name={`items[${index}].gradeID`}
                   size="small"
                   label="Grade"
                   InputLabelProps={{ shrink: true }}
@@ -237,7 +201,7 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
                     <MenuItem
                       key={option.id}
                       value={option.id}
-                      onClick={() => handleSelectGrade(index, option.id, 'grade')}
+                      onClick={() => handleSelectGrade(index, option.id, 'gradeID')}
                       // onClick={() => setGrade(index, option.name)}
                       sx={{
                         mx: 1,
@@ -252,9 +216,9 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
                   ))}
                 </RHFSelect>
                 <RHFSelect
-                  name={`items[${index}].subGrade`}
+                  name={`items[${index}].subGradeID`}
                   size="small"
-                  label="SubGrade"
+                  label="subGrade"
                   InputLabelProps={{ shrink: true }}
                   SelectProps={{ native: false, sx: { textTransform: 'capitalize' } }}
 
@@ -279,7 +243,7 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
                     <MenuItem
                       key={option.id}
                       value={option.id}
-                      onClick={() => handleSelectService(index, option.name)}
+                      onClick={() => handleSelectGrade(index, option.id, 'subGradeID')}
                       sx={{
                         mx: 1,
                         my: 0.5,
@@ -299,19 +263,23 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
                 <RHFTextField
                   size="small"
                   required
-                  error={isSubmitted && !values.items[index].thickness}
-                  helperText={isSubmitted && !values.items[index].thickness ? "Thickness is Required !" : ""}
+                  error={isSubmitted && !values.items[index].thick}
+                  helperText={isSubmitted && !values.items[index].thick ? "Thickness is Required !" : ""}
                   type="number"
-                  name={`items[${index}].thickness`}
+                  name={`items[${index}].thick`}
                   label="Thickness (mm)"
-                  onChange={() => {
+                  onChange={(e) => {
+                    handleSelectService(index, e.target.value*1, 'thick')
                     calculateWT(index)
                   }}
                   InputLabelProps={{ shrink: true }}
                 />
                 <RHFTextField
                   required
-                  onChange={() => calculateWT(index)}
+                  onChange={(e) =>{ 
+                    handleSelectService(index, e.target.value*1, 'length')
+                    calculateWT(index)
+                  }}
                   error={isSubmitted && !values.items[index].length}
                   helperText={isSubmitted && !values.items[index].length ? "Length is Required !" : ""}
                   size="small"
@@ -324,7 +292,11 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
                 />
                 <RHFTextField
                   required
-                  onChange={() => calculateWT(index)}
+                  onChange={(e) =>{
+                    handleSelectService(index, e.target.value*1, 'width')  
+                     calculateWT(index)
+                    
+                  }}
                   error={isSubmitted && !values.items[index].width}
                   helperText={isSubmitted && !values.items[index].width ? "Width is Required !" : ""}
                   size="small"
@@ -337,7 +309,11 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
 
                 <RHFTextField
                   required
-                  onChange={() => calculateWT(index)}
+                  onChange={(e) =>{
+                    handleSelectService(index, e.target.value*1, 'quantity')  
+                    calculateWT(index)
+                    
+                 }}
                   error={isSubmitted && !values.items[index].quantity}
                   helperText={isSubmitted && !values.items[index].quantity ? "Quantity is Required!" : ""}
                   size="small"
@@ -354,10 +330,21 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
                   size="small"
                   name={`items[${index}].wt`}
                   label="Net Wt in MT"
-
-                  value={values.items[index].wt}
-
+                  value={values.items[index].wt ? values.items[index].wt : "--"}
                 />
+
+                 {/* <RHFTextField
+                disabled
+                size="small"
+                name={`items[${index}].total`}
+                label="Total"
+                placeholder="0"
+                value={fNumber(totalOnRow[index])}
+                InputProps={{
+                  startAdornment: <InputAdornment position="start">$</InputAdornment>,
+                }}
+                sx={{ maxWidth: { md: 96 } }}
+              /> */}
 
                 <Button
                   size="small"
@@ -369,7 +356,7 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
                 </Button>
               </Stack>
             </Stack>
-          </>
+          </Box>
 
         ))}
       </Stack>
