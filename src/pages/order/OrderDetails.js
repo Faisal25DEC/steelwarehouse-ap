@@ -2,7 +2,7 @@ import { useParams } from 'react-router-dom';
 // @mui
 import { Container } from '@mui/material';
 // routes
-import { PATH_ADMIN_ORG, PATH_DASHBOARD } from '../../routes/paths';
+import { PATH_ADMIN_ORG, PATH_DASHBOARD, PATH_SALE } from '../../routes/paths';
 // _mock_
 import { _invoices } from '../../_mock';
 // hooks
@@ -79,8 +79,8 @@ export default function OrderDetails() {
           heading="Order Details"
           links={[
             { name: 'Dashboard', href: PATH_DASHBOARD.root },
-            { name: 'Order', href: PATH_ADMIN_ORG.orgSettings},
-            { name: `Order-${OrderById?.id}` || '' },
+            { name: 'Order', href: PATH_SALE.order.list},
+            { name: `# ${OrderById?.id}` || '' },
           ]}
         />
 
