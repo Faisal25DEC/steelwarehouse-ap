@@ -120,7 +120,8 @@ export default function Router() {
       ),
       children: [
         { path: 'order/list', element: <SaleOrder /> },
-        { path:'order/new', element: <NewSaleOrder/> }
+        { path:'order/new', element: <NewSaleOrder/> },
+        { path:'order/details', element: <OrderDetails/> },
       ]
     },
 
@@ -192,8 +193,12 @@ const CoilDetails = Loadable(lazy(() => import('../pages/coil/CoilDetails')));
 const CoilNo = Loadable(lazy(() => import('../pages/coil/CoilNo')));
 
 // Sale
-const SaleOrder = Loadable(lazy(() => import('../pages/Sale/SaleOrder')));
-const NewSaleOrder = Loadable(lazy(() => import('../pages/Sale/NewSaleOrder')));
+const SaleOrder = Loadable(lazy(() => import('../pages/sale/SaleOrder')));
+const NewSaleOrder = Loadable(lazy(() => import('../pages/sale/NewSaleOrder')));
+
+//order
+const OrderDetails = Loadable(lazy(() => import('../pages/order/OrderDetails')));
+
 
 // Admin 
 const OrgSettings = Loadable(lazy(() => import('../pages/Organisation/OrgSettings')));
@@ -209,7 +214,7 @@ const Warehouse = Loadable(lazy(() => import('../pages/Organisation/Warehouse'))
 // INVOICE
 const InvoiceList = Loadable(lazy(() => import('../pages/dashboard/InvoiceList')));
 const InvoiceDetails = Loadable(lazy(() => import('../pages/dashboard/InvoiceDetails')));
-const InvoiceCreate = Loadable(lazy(() => import('../pages/Sale/SaleOrder')));
+const InvoiceCreate = Loadable(lazy(() => import('../pages/sale/SaleOrder')));
 const InvoiceEdit = Loadable(lazy(() => import('../pages/dashboard/InvoiceEdit')));
 
 // BLOG
