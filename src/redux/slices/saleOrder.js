@@ -8,6 +8,17 @@ const initialState = {
   isLoading: false,
   error: null,
   saleOrderList: [],
+  OrderById:{customerName:null,
+    status:null,
+    priority:null,
+    deliveryDate:null,
+    date:null,
+    totalPrice:null,
+    deliveryAddress:{},
+    billingAddress:{},
+    orderItemResponseList:[],
+    id:null
+  }
 };
 
 const slice = createSlice({
@@ -27,7 +38,12 @@ const slice = createSlice({
       state.isLoading = false;
       state.saleOrderList = action.payload;
     },
+    getOrderByIdSuccess(state, action) {
+      state.isLoading = false;
+      state.OrderById = action.payload;
+    },
   },
+  
 });
 
 // Reducer
@@ -68,3 +84,15 @@ export function updateSaleOrderStatus() {
       }
     };
 }
+
+export function getOrderById(id) {
+  return async () => {
+    dispatch(slice.actions.startLoading());
+    try {
+      const response = await axios.get(`order/${id}`); 
+      dispatch(slice.actions.getOrderByIdSuccess(response.data));
+    } catch (error) {
+      dispatch(slice.actions.hasError(error));
+    }
+  }
+};

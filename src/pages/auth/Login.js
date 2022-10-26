@@ -81,7 +81,7 @@ export default function Login() {
               Don’t have an account? {''}
               {/* <Link variant="subtitle2" component={RouterLink} to={PATH_AUTH.register}> */}
               <Link>
-                 Contact Durga Steel Industries
+                  
               </Link>
             </Typography>
           )}

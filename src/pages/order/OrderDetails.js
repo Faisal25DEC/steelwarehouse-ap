@@ -12,30 +12,84 @@ import Page from '../../components/Page';
 import HeaderBreadcrumbs from '../../components/HeaderBreadcrumbs';
 // sections
 import Order from './details';
+import { getOrderById } from 'src/redux/slices/saleOrder';
+import { useSelector } from 'react-redux';
+import { useEffect } from 'react';
+import { dispatch } from 'src/redux/store';
+import { SkeletonProduct } from 'src/components/skeleton';
 
 // ----------------------------------------------------------------------
 
-export default function InvoiceDetails() {
+export default function OrderDetails() {
   const { themeStretch } = useSettings();
+  const { OrderById, isLoading } = useSelector((state) => state.saleOrder);
 
-  const { id } = useParams();
+  const { id = '' } = useParams();
 
-  const order = _invoices.find((order) => order.id === id);
+  useEffect (() => {
+    dispatch(getOrderById(id));
+  }, [dispatch,id]);
 
+//  const orderById = {
+//     date: 1666719808001,
+//     status: 1,
+//     priority: 1,
+//     deliveryDate: 1666719374559,
+//     customerName: 'S N Steel Traders' ,
+//     lastUpdate: 1666719808001,
+//     addedEmpName: 'Syed Nawaz',
+//     modifiedEmpName: 'Syed Nawaz',
+//     deliveryAddress: {
+//       type: 2,
+//       street1: s,
+//       street2: s,
+//       city: s,
+//       state: s,
+//       pinCode: 12,
+//       id: 1
+//     },
+//     billingAddress: {
+//       type: 2,
+//       street1: s,
+//       street2: s,
+//       city: s,
+//       state: s,
+//       pinCode: 12,
+//       id: 1
+//     },
+//     orderItemResponseList: [
+//       {
+//         thick: 5,
+//         width: 2200,
+//         length: 1200,
+//         qty: 1,
+//         make: 'TATA STEEL',
+//         grade: Grade,
+//         subGrade: 'HRBO',
+//         type: 'HR',
+//         id: 8
+//       }]
+//     }
   return (
-    <Page title="Invoice: View">
+    <>
+    {!isLoading && (
+    <Page title="Order: View">
       <Container maxWidth={themeStretch ? false : 'lg'}>
         <HeaderBreadcrumbs
-          heading="Invoice Details"
+          heading="Order Details"
           links={[
             { name: 'Dashboard', href: PATH_DASHBOARD.root },
             { name: 'Order', href: PATH_ADMIN_ORG.orgSettings},
-            { name: `INV-${order?.orderNumber}` || '' },
+            { name: `Order-${OrderById?.id}` || '' },
           ]}
         />
 
-        <Order order={order} />
+        <Order order={OrderById} />
       </Container>
     </Page>
+     )}
+
+     {/* {isLoading && <SkeletonProduct />} */}
+     </>
   );
 }

@@ -68,13 +68,13 @@ export default function OrderSettingTableRow({
     const handleDelete = () => {
         deleteCoilItemList(id);
     };
-    const linkToCustomer = PATH_SALE.order.view(id * 1);
+    const linkToDetails = PATH_SALE.order.view(id * 1);
 
 
     return (
         <TableRow hover>
             <TableCell sx={{ display: "flex", alignItems: "left" }}>
-                <Link to={linkToCustomer} component={RouterLink}>
+                <Link to={linkToDetails} component={RouterLink}>
                     <Typography variant="subtitle2" noWrap>
                         # {id}
                     </Typography>

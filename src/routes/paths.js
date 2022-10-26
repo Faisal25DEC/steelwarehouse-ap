@@ -76,7 +76,7 @@ export const PATH_SALE = {
   order: {
     list: path(ROOTS_SALE, '/order/list'),
     new: path(ROOTS_SALE, '/order/new'),
-    view: (id) => path(ROOTS_SALE, `'/order/${id}`),
+    view: (id) => path(ROOTS_SALE, `/order/${id}`),
   }
 }
 export const PATH_DASHBOARD = {

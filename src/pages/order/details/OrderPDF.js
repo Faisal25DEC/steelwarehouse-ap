@@ -1,17 +1,17 @@
 import PropTypes from 'prop-types';
 import { Page, View, Text, Image, Document } from '@react-pdf/renderer';
 // utils
-import styles from './InvoiceStyle';
+import styles from './OrderStyle';
 import { fCurrency } from 'src/utils/formatNumber';
 import { fDate } from 'src/utils/formatTime';
 
 // ----------------------------------------------------------------------
 
-InvoicePDF.propTypes = {
-  invoice: PropTypes.object.isRequired,
+OrderPDF.propTypes = {
+  order: PropTypes.object.isRequired,
 };
 
-export default function InvoicePDF({ invoice }) {
+export default function OrderPDF({ order }) {
   const {
     items,
     taxes,
@@ -24,7 +24,7 @@ export default function InvoicePDF({ invoice }) {
     invoiceFrom,
     invoiceNumber,
     subTotalPrice,
-  } = invoice;
+  } = order;
 
   return (
     <Document>
@@ -39,14 +39,14 @@ export default function InvoicePDF({ invoice }) {
 
         <View style={[styles.gridContainer, styles.mb40]}>
           <View style={styles.col6}>
-            <Text style={[styles.overline, styles.mb8]}>Invoice from</Text>
+            <Text style={[styles.overline, styles.mb8]}>Order from</Text>
             <Text style={styles.body1}>{invoiceFrom.name}</Text>
             <Text style={styles.body1}>{invoiceFrom.address}</Text>
             <Text style={styles.body1}>{invoiceFrom.phone}</Text>
           </View>
 
           <View style={styles.col6}>
-            <Text style={[styles.overline, styles.mb8]}>Invoice to</Text>
+            <Text style={[styles.overline, styles.mb8]}>Order to</Text>
             <Text style={styles.body1}>{invoiceTo.name}</Text>
             <Text style={styles.body1}>{invoiceTo.address}</Text>
             <Text style={styles.body1}>{invoiceTo.phone}</Text>
@@ -64,7 +64,7 @@ export default function InvoicePDF({ invoice }) {
           </View>
         </View>
 
-        <Text style={[styles.overline, styles.mb8]}>Invoice Details</Text>
+        <Text style={[styles.overline, styles.mb8]}>Order Details</Text>
 
         <View style={styles.table}>
           <View style={styles.tableHeader}>

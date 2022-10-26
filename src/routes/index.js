@@ -121,7 +121,7 @@ export default function Router() {
       children: [
         { path: 'order/list', element: <SaleOrder /> },
         { path:'order/new', element: <NewSaleOrder/> },
-        { path:'order/details', element: <OrderDetails/> },
+        { path:'order/:id', element: <OrderDetails/> }
       ]
     },
 

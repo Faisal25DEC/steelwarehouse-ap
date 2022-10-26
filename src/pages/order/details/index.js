@@ -22,12 +22,14 @@ import {
 // import Image from '../../../../components/Image';
 // import Scrollbar from '../../../../components/Scrollbar';
 //
-import InvoiceToolbar from './InvoiceToolbar';
+import OrderToolbar from './OrderToolbar';
 import { fDate } from 'src/utils/formatTime';
 import { fCurrency } from 'src/utils/formatNumber';
 import Label from 'src/components/Label';
 import Image from 'src/components/Image';
 import Scrollbar from 'src/components/Scrollbar';
+import OrderSettingTableRow from 'src/pages/sale/OrderSettingTableRow';
+import { orderPriority, orderStatus } from 'src/pages/sale/SaleConstants';
 
 // ----------------------------------------------------------------------
 
@@ -40,11 +42,11 @@ const RowResultStyle = styled(TableRow)(({ theme }) => ({
 
 // ----------------------------------------------------------------------
 
-InvoiceDetails.propTypes = {
+OrderDetails.propTypes = {
   order: PropTypes.object.isRequired,
 };
 
-export default function InvoiceDetails({ order }) {
+export default function   OrderDetails({ order }) {
   const theme = useTheme();
 
   if (!order) {
@@ -52,78 +54,198 @@ export default function InvoiceDetails({ order }) {
   }
 
   const {
-    items,
-    taxes,
+    customerName,
     status,
-    dueDate,
-    discount,
-    invoiceTo,
-    createDate,
+    priority,
+    deliveryDate,
+    date,
     totalPrice,
-    invoiceFrom,
-    invoiceNumber,
-    subTotalPrice,
-  } = order;
+    deliveryAddress,
+    billingAddress,
+    orderItemResponseList,
+    id,
+    addedEmpName,
+    lastUpdate,
+    modifiedEmpName,
 
+  } = order;
+  const calculateWT = (itemDetails) => {
+    if (itemDetails.length && itemDetails.qty && itemDetails.thick && itemDetails.width) {
+     return Math.round((((itemDetails.length /1000) * itemDetails.thick *(itemDetails.width / 1000) * 7.85)*(itemDetails.qty/1000))*10000000)/10000000 ;
+    //  Math.round((((itemDetails.length /1000) * itemDetails.thick (itemDetails.width / 1000) * 7.85)(itemDetails.quantity/1000))*10000000)/10000000, 'wt')
+    }
+  }
+let totalQty = 0
+  const getTotalQty =() =>{
+    orderItemResponseList.forEach(element => {
+      totalQty+=element.qty 
+    });
+    return totalQty
+  }
+  let totalWt = 0
+  const getTotalWt =() =>{
+    orderItemResponseList.forEach(itemDetails => {
+      totalWt+=Math.round((((itemDetails.length /1000) * itemDetails.thick *(itemDetails.width / 1000) * 7.85)*(itemDetails.qty/1000))*10000000)/10000000
+    });
+    return totalWt
+  }
   return (
     <>
-      <InvoiceToolbar order={order} />
-
+{/*       <OrderToolbar order={order} />
+ */}
       <Card sx={{ pt: 5, px: 5 }}>
         <Grid container>
-          <Grid item xs={12} sm={6} sx={{ mb: 5 }}>
-            <Image disabledEffect visibleByDefault alt="logo" src="/logo/logo_full.svg" sx={{ maxWidth: 120 }} />
-          </Grid>
+        {/*   <Grid item xs={12} sm={6} sx={{ mb: 5 }}>
+          {customerName}
+          </Grid> */}
+    {/*    
+            <Grid item xs={12} sm={6} sx={{ mb: 5 }}>
+              <Box sx={{ textAlign: { sm: 'right' } }}>
+                <Label
+                  variant={theme.palette.mode === 'light' ? 'ghost' : 'filled'}
+                  color={
+                    (status === 'paid' && 'success') ||
+                    (status === 'unpaid' && 'warning') ||
+                    (status === 'overdue' && 'error') ||
+                    'default'
+                  }
+                  sx={{ textTransform: 'uppercase', mb: 1 }}
+                >
+                  {status}
+                </Label>
 
-          <Grid item xs={12} sm={6} sx={{ mb: 5 }}>
-            <Box sx={{ textAlign: { sm: 'right' } }}>
-              <Label
-                variant={theme.palette.mode === 'light' ? 'ghost' : 'filled'}
-                color={
-                  (status === 'paid' && 'success') ||
-                  (status === 'unpaid' && 'warning') ||
-                  (status === 'overdue' && 'error') ||
-                  'default'
+                <Typography variant="h6">{`INV-${id}`}</Typography>
+              </Box>
+            </Grid> */}
+          <TableRow hover >
+
+            <TableCell align='left' >
+                {status === orderStatus.DRAFT &&
+                    <Label
+                        variant="filled"
+                        color="warning"
+                        sx={{ textTransform: "capitalize", mr: 3 }}
+                    >
+                      Draft
+                    </Label>
                 }
-                sx={{ textTransform: 'uppercase', mb: 1 }}
-              >
-                {status}
-              </Label>
+                {status === orderStatus.PLANNED &&
+                    <Label
+                        variant="filled"
+                        color="primary"
+                        sx={{ textTransform: "capitalize", mr: 3 }}
+                    >
+                      Planned
+                    </Label>
+                }
+                {status === orderStatus.PROCESSED &&
+                    <Label
+                        variant="filled"
+                        color="success"
+                        sx={{ textTransform: "capitalize", mr: 3 }}
+                    >
+                      Processed
+                    </Label>
+                }
+                {status === orderStatus.VERIFIED &&
+                    <Label
+                        variant="filled"
+                        color="info"
+                        sx={{ textTransform: "capitalize", mr: 3 }}
+                    >
+                      Verified
+                    </Label>
+                }
+            </TableCell>
 
-              <Typography variant="h6">{`INV-${invoiceNumber}`}</Typography>
-            </Box>
+            <TableCell align='left' sx={{ textTransform: "capitalize" }}>
+                {customerName}
+            </TableCell>
+
+            <TableCell align='left'>
+                {priority === orderPriority.HIGH &&
+                    <Label
+                        variant="filled"
+                        color="warning"
+                        sx={{ textTransform: "capitalize", mr: 3 }}
+                    >
+                      High
+                    </Label>
+                }
+                {priority === orderPriority.URGENT &&
+                    <Label
+                        variant="filled"
+                       color="error"
+                        sx={{ textTransform: "capitalize", mr: 3 }}
+                    >
+                      Urgent
+                    </Label>
+                }
+                {priority === orderPriority.LOW &&
+                    <Label
+                        variant="filled"
+                       
+                        sx={{ textTransform: "capitalize", mr: 3 }}
+                    >
+                      Low
+                    </Label>
+                }
+                {priority === orderPriority.MEDIUM &&
+                    <Label
+                        variant="filled"
+                        color="primary"
+                        sx={{ textTransform: "capitalize", mr: 3 }}
+                    >
+                      Medium
+                    </Label>
+                }
+            </TableCell>
+
+            <TableCell align='left' sx={{ textTransform: "capitalize", mr: 3 }}>
+                {addedEmpName}
+            </TableCell>
+
+            <TableCell align='left' sx={{ textTransform: "capitalize", mr: 3 }}>
+            {new Date(lastUpdate).toDateString()} 
+            </TableCell>
+
+
+            <TableCell align='left' sx={{ textTransform: "capitalize", mr: 3 }}>
+                {modifiedEmpName}
+            </TableCell>
+           
+        </TableRow>
+          <Grid item xs={12} sm={6} sx={{ mb: 5 }}>
+            <Typography paragraph variant="overline" sx={{ color: 'text.disabled' }}>
+              Billing Address
+            </Typography>
+            <Typography variant="body2"> {billingAddress.type}, {billingAddress.street1} ,{billingAddress.street2}</Typography>
+            <Typography variant="body2"> {billingAddress.city} , {billingAddress.state}</Typography>
+            <Typography variant="body2"> {billingAddress.pinCode}</Typography>
           </Grid>
 
           <Grid item xs={12} sm={6} sx={{ mb: 5 }}>
             <Typography paragraph variant="overline" sx={{ color: 'text.disabled' }}>
-              Invoice from
+              Delivery Address
             </Typography>
-            <Typography variant="body2">{invoiceFrom.name}</Typography>
-            <Typography variant="body2">{invoiceFrom.address}</Typography>
-            <Typography variant="body2">Phone: {invoiceFrom.phone}</Typography>
-          </Grid>
-
-          <Grid item xs={12} sm={6} sx={{ mb: 5 }}>
-            <Typography paragraph variant="overline" sx={{ color: 'text.disabled' }}>
-              Invoice to
-            </Typography>
-            <Typography variant="body2">{invoiceTo.name}</Typography>
-            <Typography variant="body2">{invoiceTo.address}</Typography>
-            <Typography variant="body2">Phone: {invoiceTo.phone}</Typography>
+            <Typography variant="body2"> {deliveryAddress.type}, {deliveryAddress.street1} ,{deliveryAddress.street2}</Typography>
+            <Typography variant="body2"> {deliveryAddress.city} , {deliveryAddress.state}</Typography>
+            <Typography variant="body2"> {deliveryAddress.pinCode}</Typography>
+            {/* <Typography variant="body2">Phone: {deliveryAddress.phone}</Typography> */}
           </Grid>
 
           <Grid item xs={12} sm={6} sx={{ mb: 5 }}>
             <Typography paragraph variant="overline" sx={{ color: 'text.disabled' }}>
               date create
             </Typography>
-            <Typography variant="body2">{fDate(createDate)}</Typography>
+            <Typography variant="body2">{fDate(date)}</Typography>
           </Grid>
 
           <Grid item xs={12} sm={6} sx={{ mb: 5 }}>
             <Typography paragraph variant="overline" sx={{ color: 'text.disabled' }}>
-              Due date
+              Delivery date
             </Typography>
-            <Typography variant="body2">{fDate(dueDate)}</Typography>
+            <Typography variant="body2">{fDate(deliveryDate)}</Typography>
           </Grid>
         </Grid>
 
@@ -138,37 +260,37 @@ export default function InvoiceDetails({ order }) {
               >
                 <TableRow>
                   <TableCell width={40}>#</TableCell>
-                  <TableCell align="left">Description</TableCell>
-                  <TableCell align="left">Qty</TableCell>
-                  <TableCell align="right">Unit price</TableCell>
-                  <TableCell align="right">Total</TableCell>
+                  <TableCell align="left">Item</TableCell>
+                  <TableCell align="left">Quantity</TableCell>
+                  <TableCell align="left">Approx Net Wt</TableCell>
                 </TableRow>
               </TableHead>
 
               <TableBody>
-                {items.map((row, index) => (
+                {orderItemResponseList.map((item, index) => (
                   <TableRow
                     key={index}
                     sx={{
                       borderBottom: (theme) => `solid 1px ${theme.palette.divider}`,
                     }}
                   >
-                    <TableCell>{index + 1}</TableCell>
-                    <TableCell align="left">
+                  {/*   <TableCell align="left">
                       <Box sx={{ maxWidth: 560 }}>
                         <Typography variant="subtitle2">{row.title}</Typography>
                         <Typography variant="body2" sx={{ color: 'text.secondary' }} noWrap>
                           {row.description}
                         </Typography>
                       </Box>
-                    </TableCell>
-                    <TableCell align="left">{row.quantity}</TableCell>
-                    <TableCell align="right">{fCurrency(row.price)}</TableCell>
-                    <TableCell align="right">{fCurrency(row.price * row.quantity)}</TableCell>
+                    </TableCell> */}
+                     <TableCell>{index + 1}</TableCell>
+                     <TableCell align="left"> {item.make.concat(" ",item.grade, "(",item.qty,")   ", item.subGrade ," ",item.thick,"mm x", item.length ,"mm x",item.width,"mm ", item.type) }</TableCell>
+                     <TableCell>{item.qty}</TableCell>
+                    <TableCell align="left">{calculateWT(item)} MT</TableCell>
+
                   </TableRow>
                 ))}
 
-                <RowResultStyle>
+              {/*   <RowResultStyle>
                   <TableCell colSpan={3} />
                   <TableCell align="right">
                     <Box sx={{ mt: 2 }} />
@@ -178,9 +300,9 @@ export default function InvoiceDetails({ order }) {
                     <Box sx={{ mt: 2 }} />
                     <Typography>{fCurrency(subTotalPrice)}</Typography>
                   </TableCell>
-                </RowResultStyle>
+                </RowResultStyle> */}
 
-                <RowResultStyle>
+         {/*        <RowResultStyle>
                   <TableCell colSpan={3} />
                   <TableCell align="right">
                     <Typography>Discount</Typography>
@@ -189,8 +311,8 @@ export default function InvoiceDetails({ order }) {
                     <Typography sx={{ color: 'error.main' }}>{discount && fCurrency(-discount)}</Typography>
                   </TableCell>
                 </RowResultStyle>
-
-                <RowResultStyle>
+ */}
+               {/*  <RowResultStyle>
                   <TableCell colSpan={3} />
                   <TableCell align="right">
                     <Typography>Taxes</Typography>
@@ -199,14 +321,17 @@ export default function InvoiceDetails({ order }) {
                     <Typography>{taxes && fCurrency(taxes)}</Typography>
                   </TableCell>
                 </RowResultStyle>
-
+ */}
                 <RowResultStyle>
-                  <TableCell colSpan={3} />
-                  <TableCell align="right">
+                  <TableCell></TableCell>
+                  <TableCell  >
                     <Typography variant="h6">Total</Typography>
                   </TableCell>
-                  <TableCell align="right" width={140}>
-                    <Typography variant="h6">{fCurrency(totalPrice)}</Typography>
+                  <TableCell variant="h6">
+                  <Typography variant="h6"> {getTotalQty()}</Typography>
+                   </TableCell>
+                  <TableCell align="left" width={140}>
+                    <Typography variant="h6">{getTotalWt()} MT</Typography>
                   </TableCell>
                 </RowResultStyle>
               </TableBody>
@@ -216,7 +341,7 @@ export default function InvoiceDetails({ order }) {
 
         <Divider sx={{ mt: 5 }} />
 
-        <Grid container>
+        {/* <Grid container>
           <Grid item xs={12} md={9} sx={{ py: 3 }}>
             <Typography variant="subtitle2">NOTES</Typography>
             <Typography variant="body2">
@@ -227,7 +352,7 @@ export default function InvoiceDetails({ order }) {
             <Typography variant="subtitle2">Have a Question?</Typography>
             <Typography variant="body2">support@minimals.cc</Typography>
           </Grid>
-        </Grid>
+        </Grid> */}
       </Card>
     </>
   );
