@@ -41,7 +41,7 @@ import {
   TableNoData
 } from "../../components/table";
 
-import CoilSettingTableRow from "../coil/CoilSettingTableRow";
+import OrderSettingTableRow from "./OrderSettingTableRow";
 
 // ----------------------------------------------------------------------
 
@@ -100,33 +100,12 @@ export default function SaleOrder() {
     formState: { errors, isSubmitting },
   } = methods;
 
-  const onSubmit = async (data) => {
-    try {
-      const response = await axios.post("product/type", data);
-      if (response.status === 201) {
-        enqueueSnackbar("Sale Order added successfully!");
-
-        handleClose();
-      } else {
-        enqueueSnackbar("Error while adding Sale Order details..", {
-          variant: "error",
-        });
-      }
-    } catch (error) {
-      setError("afterSubmit", { ...error, message: error.message });
-    }
-    reset();
-  };
-
-  const onSubmit1 = async () => {
-    // console.log(updateSaleOrderList(id, description, saleOrderName));
-  };
-
+ 
   const [open, setOpen] = useState(false);
   const [openEdit, setOpenEdit] = useState(false);
   // const [dialog, setDialog] = useState(DIALOG_DATA);
   const dispatch = useDispatch();
-  const { SaleOrderList, isLoading } = useSelector((state) => state.saleOrder);
+  const { saleOrderList, isLoading } = useSelector((state) => state.saleOrder);
 
 
 
@@ -154,7 +133,7 @@ export default function SaleOrder() {
   const { currentTab: filterStatus, onChangeTab: onChangeFilterStatus } = useTabs("all");
 
   const dataFiltered = applySortFilter({
-    SaleOrderList,
+    saleOrderList,
     comparator: getComparator(order, orderBy),
     filterName,
     filterRole,
@@ -198,7 +177,7 @@ export default function SaleOrder() {
                       order={order}
                       orderBy={orderBy}
                       headLabel={TABLE_HEAD}
-                      rowCount={SaleOrderList.length}
+                      rowCount={saleOrderList.length}
                       numSelected={selected.length}
                       onSort={onSort}
                     />
@@ -207,7 +186,7 @@ export default function SaleOrder() {
                       {dataFiltered
                         .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                         .map((row) => (
-                          <CoilSettingTableRow
+                          <OrderSettingTableRow
                             key={row.id}
                             row={row}
                             handleDialog={setOpen}
@@ -218,7 +197,7 @@ export default function SaleOrder() {
 
                       <TableEmptyRows
                         height={denseHeight}
-                        emptyRows={emptyRows(page, rowsPerPage, SaleOrderList.length)}
+                        emptyRows={emptyRows(page, rowsPerPage, saleOrderList.length)}
                       />
 
                       <TableNoData isNotFound={isNotFound} />
@@ -254,8 +233,8 @@ export default function SaleOrder() {
 
 // ----------------------------------------------------------------------
 
-function applySortFilter({ SaleOrderList, comparator, filterName, filterStatus, filterRole }) {
-  const stabilizedThis = SaleOrderList.map((el, index) => [el, index]);
+function applySortFilter({ saleOrderList, comparator, filterName, filterStatus, filterRole }) {
+  const stabilizedThis = saleOrderList.map((el, index) => [el, index]);
 
   stabilizedThis.sort((a, b) => {
     const order = comparator(a[0], b[0]);
@@ -263,21 +242,21 @@ function applySortFilter({ SaleOrderList, comparator, filterName, filterStatus, 
     return a[1] - b[1];
   });
 
-  SaleOrderList = stabilizedThis.map((el) => el[0]);
+  saleOrderList = stabilizedThis.map((el) => el[0]);
 
   if (filterName) {
-    SaleOrderList = SaleOrderList.filter(
+    saleOrderList = saleOrderList.filter(
       (saleOrder) => saleOrder.name.toLowerCase().indexOf(filterName.toLowerCase()) !== -1
     );
   }
 
   if (filterStatus !== "all") {
-    SaleOrderList = SaleOrderList.filter((saleOrder) => saleOrder.status === filterStatus);
+    saleOrderList = saleOrderList.filter((saleOrder) => saleOrder.status === filterStatus);
   }
 
   if (filterRole !== "all") {
-    SaleOrderList = SaleOrderList.filter((saleOrder) => saleOrder.role === filterRole);
+    saleOrderList = saleOrderList.filter((saleOrder) => saleOrder.role === filterRole);
   }
 
-  return SaleOrderList;
+  return saleOrderList;
 }

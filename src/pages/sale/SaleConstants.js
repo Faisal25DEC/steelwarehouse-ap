@@ -1,0 +1,8 @@
+export const orderStatus = {
+     DRAFT : 1,
+     VERIFIED : 2,
+     PLANNED : 3,
+     PROCESSING : 4,
+     PROCESSED : 5,
+}
+export const orderPriority = { URGENT : 1, HIGH : 2, MEDIUM:3, LOW:4 }

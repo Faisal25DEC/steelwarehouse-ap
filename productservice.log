@@ -1,0 +1,31 @@
+2022-10-25 18:35:21.630  INFO dsi --- [           main] c.s.p.ProductserviceApplication          : Starting ProductserviceApplication v0.0.1-SNAPSHOT using Java 17.0.4 on dsi with PID 1120286 (/root/test_server/ProductService.jar started by root in /)
+2022-10-25 18:35:21.649  INFO dsi --- [           main] c.s.p.ProductserviceApplication          : The following 1 profile is active: "test"
+2022-10-25 18:35:23.873  INFO dsi --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2022-10-25 18:35:24.150  INFO dsi --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 254 ms. Found 21 JPA repository interfaces.
+2022-10-25 18:35:25.907  INFO dsi --- [           main] o.s.b.w.e.t.TomcatWebServer              : Tomcat initialized with port(s): 8081 (http)
+2022-10-25 18:35:25.957  INFO dsi --- [           main] o.a.c.h.Http11NioProtocol                : Initializing ProtocolHandler ["http-nio-8081"]
+2022-10-25 18:35:25.958  INFO dsi --- [           main] o.a.c.c.StandardService                  : Starting service [Tomcat]
+2022-10-25 18:35:25.964  INFO dsi --- [           main] o.a.c.c.StandardEngine                   : Starting Servlet engine: [Apache Tomcat/9.0.64]
+2022-10-25 18:35:26.155  INFO dsi --- [           main] o.a.c.c.C.[.[.[/api]                     : Initializing Spring embedded WebApplicationContext
+2022-10-25 18:35:26.156  INFO dsi --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4399 ms
+2022-10-25 18:35:26.576  INFO dsi --- [           main] c.z.h.HikariDataSource                   : HikariPool-1 - Starting...
+2022-10-25 18:35:27.416  INFO dsi --- [           main] c.z.h.HikariDataSource                   : HikariPool-1 - Start completed.
+2022-10-25 18:35:27.712  INFO dsi --- [           main] o.h.j.i.u.LogHelper                      : HHH000204: Processing PersistenceUnitInfo [name: default]
+2022-10-25 18:35:27.950  INFO dsi --- [           main] o.h.Version                              : HHH000412: Hibernate ORM core version 5.6.9.Final
+2022-10-25 18:35:28.412  INFO dsi --- [           main] o.h.a.c.Version                          : HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2022-10-25 18:35:28.681  INFO dsi --- [           main] o.h.d.Dialect                            : HHH000400: Using dialect: org.hibernate.dialect.MySQL8Dialect
+2022-10-25 18:35:29.347  INFO dsi --- [           main] o.h.v.i.u.Version                        : HV000001: Hibernate Validator 6.2.3.Final
+2022-10-25 18:35:34.263  INFO dsi --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2022-10-25 18:35:34.274  INFO dsi --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2022-10-25 18:35:38.372  INFO dsi --- [           main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2Controller#getDocumentation(String, HttpServletRequest)]
+2022-10-25 18:35:39.237  INFO dsi --- [           main] o.s.s.w.DefaultSecurityFilterChain       : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@7b451bf4, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@844e66d, org.springframework.security.web.context.SecurityContextPersistenceFilter@6eabe718, org.springframework.security.web.header.HeaderWriterFilter@205159dc, org.springframework.web.filter.CorsFilter@5b665a30, org.springframework.security.web.authentication.logout.LogoutFilter@45b96e4c, com.steelwarehouse.productservice.security.jwt.AuthTokenFilter@512abf25, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@f9b8129, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@55fb36de, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@26a45089, org.springframework.security.web.session.SessionManagementFilter@7114e780, org.springframework.security.web.access.ExceptionTranslationFilter@20820df0, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@5b3518e1]
+2022-10-25 18:35:39.449  WARN dsi --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2022-10-25 18:35:39.789  INFO dsi --- [           main] o.a.c.h.Http11NioProtocol                : Starting ProtocolHandler ["http-nio-8081"]
+2022-10-25 18:35:39.857  INFO dsi --- [           main] o.s.b.w.e.t.TomcatWebServer              : Tomcat started on port(s): 8081 (http) with context path '/api'
+2022-10-25 18:35:39.859  INFO dsi --- [           main] d.s.w.p.DocumentationPluginsBootstrapper : Context refreshed
+2022-10-25 18:35:39.915  INFO dsi --- [           main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
+2022-10-25 18:35:40.033  INFO dsi --- [           main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
+2022-10-25 18:35:40.742  INFO dsi --- [           main] c.s.p.ProductserviceApplication          : Started ProductserviceApplication in 19.913 seconds (JVM running for 22.224)
+2022-10-25 18:38:46.532  INFO dsi --- [nio-8081-exec-3] o.a.c.c.C.[.[.[/api]                     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2022-10-25 18:38:46.535  INFO dsi --- [nio-8081-exec-3] o.s.w.s.DispatcherServlet                : Initializing Servlet 'dispatcherServlet'
+2022-10-25 18:38:46.539  INFO dsi --- [nio-8081-exec-3] o.s.w.s.DispatcherServlet                : Completed initialization in 4 ms

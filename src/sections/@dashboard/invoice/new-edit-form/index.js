@@ -62,7 +62,7 @@ export default function InvoiceNewEditForm({ isEdit, customerList, currentInvoic
       deliveryDate: new Date(),
       billingAddress: currentInvoice?.invoiceFrom || {},
       deliveryAddress: currentInvoice?.invoiceTo || null,
-      items: currentInvoice?.items || [{ typeID: '', makeID: '', gradeID: '', subGradeID: '', quantity: 1, wt: ''}]
+      items: currentInvoice?.items || [{ typeID: '', makeID: '', gradeID: '', subGradeID: '', qty: 1, wt: ''}]
     }),
     [currentInvoice]
   );
@@ -75,16 +75,13 @@ export default function InvoiceNewEditForm({ isEdit, customerList, currentInvoic
     data.date = new Date(values.createDate).getTime();
     data.deliveryDate = new Date(values.deliveryDate).getTime();
     data.billingAddressID = values.billingAddress.id;
-    data.deliveryAddress = values.deliveryAddress.id;
+    data.deliveryAddressID = values.deliveryAddress.id;
     data.orderItemRequest = values.items;
-    console.log("values")
-    console.log(values)
-    console.log(data)
     try{
       const response = await axios.post("order", data);
       if (response.status === 201) {
         enqueueSnackbar("Order added successfully!");
-        
+        navigate(PATH_SALE.order.list)
       } else {
         enqueueSnackbar("Error while adding Order details..", {
           variant: "error",

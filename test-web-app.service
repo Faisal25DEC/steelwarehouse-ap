@@ -1,0 +1,11 @@
+[Unit]
+Description=webappserver Daemon
+
+[Service]
+
+ExecStart=/root/.nvm/versions/node/v16.15.1/bin/node /usr/local/bin/serve -l 3031 -s /root/test_server/web-app/build
+User=root
+
+[Install]
+WantedBy=multi-user.target
+

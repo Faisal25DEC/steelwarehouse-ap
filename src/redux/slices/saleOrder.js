@@ -7,7 +7,7 @@ import { dispatch } from '../store';
 const initialState = {
   isLoading: false,
   error: null,
-  SaleOrderList: [],
+  saleOrderList: [],
 };
 
 const slice = createSlice({

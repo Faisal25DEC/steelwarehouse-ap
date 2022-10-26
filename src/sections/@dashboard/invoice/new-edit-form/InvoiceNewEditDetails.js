@@ -29,7 +29,7 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
       makeID: '',
       gradeID: '',
       subGradeID: '',
-      quantity: 1,
+      qty: 1,
       length: '',
       width: '',
       thick: '',
@@ -42,7 +42,7 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
 
   const handleClearService = useCallback(
     (index) => {
-      resetField(`typeIDs[${index}].quantity`);
+      resetField(`typeIDs[${index}].qty`);
     },
     [resetField]
   );
@@ -63,8 +63,8 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
   );
   const calculateWT = (index) => {
     const itemDetails = values.items[index];
-    if (itemDetails.length && itemDetails.quantity && itemDetails.thick && itemDetails.width) {
-      handleSelectService(index,Math.round((((itemDetails.length /1000) * itemDetails.thick *(itemDetails.width / 1000) * 7.85)*(itemDetails.quantity/1000))*10000000)/10000000, 'wt');
+    if (itemDetails.length && itemDetails.qty && itemDetails.thick && itemDetails.width) {
+      handleSelectService(index,Math.round((((itemDetails.length /1000) * itemDetails.thick *(itemDetails.width / 1000) * 7.85)*(itemDetails.qty/1000))*10000000)/10000000, 'wt');
     }
   }
 
@@ -218,7 +218,7 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
                 <RHFSelect
                   name={`items[${index}].subGradeID`}
                   size="small"
-                  label="subGrade"
+                  label="Sub Grade"
                   InputLabelProps={{ shrink: true }}
                   SelectProps={{ native: false, sx: { textTransform: 'capitalize' } }}
 
@@ -310,15 +310,15 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
                 <RHFTextField
                   required
                   onChange={(e) =>{
-                    handleSelectService(index, e.target.value*1, 'quantity')  
+                    handleSelectService(index, e.target.value*1, 'qty')  
                     calculateWT(index)
                     
                  }}
-                  error={isSubmitted && !values.items[index].quantity}
-                  helperText={isSubmitted && !values.items[index].quantity ? "Quantity is Required!" : ""}
+                  error={isSubmitted && !values.items[index].qty}
+                  helperText={isSubmitted && !values.items[index].qty ? "Quantity is Required!" : ""}
                   size="small"
                   type="number"
-                  name={`items[${index}].quantity`}
+                  name={`items[${index}].qty`}
                   label="Quantity"
 
                   InputLabelProps={{ shrink: true }}
