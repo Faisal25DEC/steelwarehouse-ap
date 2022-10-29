@@ -242,3 +242,23 @@ export function getCoilList() {
     }
   };
 }
+
+export async function orderVerified(data) {
+  try {
+    const { orderId }= data
+    const response = await axios.put(`product/order/${orderId}`, data);
+    return response.data.orderVerified;
+  } catch (error) {
+    dispatch(slice.actions.hasError(error));
+  }
+}
+export async function  addEmployeeMachineList(data) {
+  try {
+    const {employeeID , machineID , orderId }= data
+    const response = await axios.put(`order/${orderId}/mapEmployeeMachine`, {employeeID , machineID });
+    console.log(response)
+    return response.data;
+  } catch (error) {
+    dispatch(slice.actions.hasError(error));
+  }
+}

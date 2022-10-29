@@ -1,21 +1,10 @@
 import PropTypes from 'prop-types';
 // @mui
-import { styled, useTheme } from '@mui/material/styles';
-import {
-  Box, Button,
-  Card,
-  Grid,
-  Table,
-  Divider,
-  TableRow,
-  TableBody,
-  TableHead,
-  TableCell,
-  Typography,
-  TableContainer,
-  Stack
-} from '@mui/material';
 import { LoadingButton } from '@mui/lab';
+import {
+  Box, Button, Card, Divider, Grid, IconButton, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography
+} from '@mui/material';
+import { styled, useTheme } from '@mui/material/styles';
 // utils
 // import { fDate } from '../../../../utils/formatTime';
 // import { fCurrency } from '../../../../utils/formatNumber';
@@ -24,15 +13,20 @@ import { LoadingButton } from '@mui/lab';
 // import Image from '../../../../components/Image';
 // import Scrollbar from '../../../../components/Scrollbar';
 
-import { fDate } from '../../../utils/formatTime';
-import { fCurrency } from '../../../utils/formatNumber';
-import Label from '../../../components/Label';
-import Image from '../../../components/Image';
+import { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import LoadingScreen from 'src/components/LoadingScreen';
+import useToggle from 'src/hooks/useToggle';
+import { getEmployeeList } from 'src/redux/slices/admin';
+import { getMachineList } from 'src/redux/slices/coil';
+import { getOrdersSuggestItem, updateOrder } from 'src/redux/slices/saleOrder';
 import Iconify from '../../../components/Iconify';
+import Label from '../../../components/Label';
 import Scrollbar from '../../../components/Scrollbar';
-import OrderSettingTableRow from '../../sale/OrderSettingTableRow';
-import { orderPriority, orderStatus, orderPurpose } from '../../sale/SaleConstants';
 import useResponsive from '../../../hooks/useResponsive';
+import { fDate } from '../../../utils/formatTime';
+import { orderPriority, orderPurpose, orderStatus } from '../../sale/SaleConstants';
+import OrderListDialog from './OrderListDialog';
 
 // ----------------------------------------------------------------------
 
@@ -53,6 +47,35 @@ OrderDetails.propTypes = {
 export default function OrderDetails({ order }) {
   const theme = useTheme();
   const upMd = useResponsive('up', 'md');
+  const dispatch = useDispatch();
+  const { employeeList, isLoading } = useSelector((state) => state.admin);
+  const { machineList, isLoading:isLoading1} = useSelector((state) => state.coil);
+  const { orderSuggestItem, isLoading:isLoading2} = useSelector((state) => state.saleOrder);
+
+  const [employee, setEmployee] = useState({ id: "", name: "" });
+  const [machine, setMachine] = useState({ id: "", name: "" });
+  const [open, setOpen] = useState(false);
+
+  const { toggle: openFrom, onOpen: onOpenFrom, onClose: onCloseFrom } = useToggle();
+  const { toggle: openTo, onOpen: onOpenTo, onClose: onCloseTo } = useToggle();
+  useEffect(() => {
+    dispatch(getEmployeeList());
+  }, []);
+  useEffect(() => {
+    dispatch(getMachineList());
+  }, []);
+  const verified = async ()=>{
+    // dispatch(orderVerified(data))
+  }
+  // useEffect(() => {
+  //   dispatch(updateOrder({machineID:machine.id, orderId :id}));
+  // }, [machine]);
+ /*  useEffect(() => {
+    if(!employee.id==""){
+    dispatch(updateOrder({employeeID :employee.id,  orderId :id}));
+    }
+  }, [dispatch, employee]); */
+
   if (!order) {
     return null;
   }
@@ -96,8 +119,29 @@ export default function OrderDetails({ order }) {
     });
     return totalWt
   }
+
+  const onSelect = (data) => {
+    console.log(data)
+    setEmployee({ id: data.id, name: data.name })
+    dispatch(updateOrder({employeeID :data.id,  orderId :id}));
+
+  }
+  const onSelectTo = (data) => {
+    console.log(data)
+    setMachine({ id: data.id, name: data.name })
+    dispatch(updateOrder({ machineID:data.id,  orderId :order.id}));
+  }
+  
+  const CollapsibleTableRow =()=> {
+    dispatch(getOrdersSuggestItem(id));
+
+   setOpen(!open)
+  }
   return (
     <>
+     {isLoading ? (
+                  <LoadingScreen  />
+                ) : (
       <Card sx={{ pt: 5, px: 5 }}>
         <Grid container>
           <Grid item xs={12} sm={4} sx={{ mb: 2 }}>
@@ -175,10 +219,7 @@ export default function OrderDetails({ order }) {
                 size="medium"
                 variant="contained"
                 // loading={loadingSend && isSubmitting}
-                onClick={() => {
-                  // setIsSubmitted(true)
-                  // addOrders();
-                }}
+                onClick={verified}
               >
                 Mark as verified
               </LoadingButton>
@@ -195,21 +236,29 @@ export default function OrderDetails({ order }) {
           divider={<Divider flexItem orientation={upMd ? 'vertical' : 'horizontal'} sx={{ borderStyle: 'dashed' }} />}
           sx={{ p: 3 }}
         >
-          
-            
+
+
           <Stack sx={{ width: 1 }}>
             <Stack direction="column" alignItems="left" sx={{ mb: 1 }}>
 
               <Button
                 size="small"
                 endIcon={<Iconify icon='eva:edit-fill' />}
-              // onClick={}
+                onClick={onOpenFrom}
               >Assigned Employee :
               </Button>
+              <OrderListDialog
+                open={openFrom}
+                onClose={onCloseFrom}
+                onSelect={onSelect}
+                options={employeeList}
+                id='Employee ID'
+                select='Employee'
+              />
+              <Typography variant="body2">ID : {employee.id}</Typography>  <Typography variant="body2"> Name : {employee.name}</Typography>
 
-              <Typography variant="body2">ID : 12  | Name : Nawaz</Typography>
-             
             </Stack>
+
           </Stack>
           <Stack sx={{ width: 1 }}>
             <Stack direction="column" alignItems="left" sx={{ mb: 1 }}>
@@ -217,12 +266,19 @@ export default function OrderDetails({ order }) {
               <Button
                 size="small"
                 endIcon={<Iconify icon='eva:edit-fill' />}
-              // onClick={}
+              onClick={onOpenTo}
               >Assigned Machine :
               </Button>
+              <OrderListDialog
+                open={openTo}
+                onClose={onCloseTo}
+                onSelect={onSelectTo}
+                options={machineList}
+                id='Machine ID'
+                select= 'Machine'
+              />
+              <Typography variant="body2">ID : {machine.id}  </Typography>  <Typography variant="body2">Name : {machine.name}</Typography>
 
-              <Typography variant="body2">ID : 12  | Name : Nawaz</Typography>
-             
             </Stack>
           </Stack>
 
@@ -285,6 +341,9 @@ export default function OrderDetails({ order }) {
                 }}
               >
                 <TableRow>
+                <TableCell>
+            
+        </TableCell>
                   <TableCell align="left">#</TableCell>
                   <TableCell align="left">Item</TableCell>
                   <TableCell align="left">Quantity</TableCell>
@@ -300,14 +359,15 @@ export default function OrderDetails({ order }) {
                       borderBottom: (theme) => `solid 1px ${theme.palette.divider}`,
                     }}
                   >
-                    {/*   <TableCell align="left">
-                      <Box sx={{ maxWidth: 560 }}>
-                        <Typography variant="subtitle2">{row.title}</Typography>
-                        <Typography variant="body2" sx={{ color: 'text.secondary' }} noWrap>
-                          {row.description}
-                        </Typography>
-                      </Box>
-                    </TableCell> */}
+                    <TableCell>
+            <IconButton
+              size='small'
+              color={open ? "primary" : "default"}
+              onClick={CollapsibleTableRow}
+            >
+              <Iconify icon={open ? "eva:arrow-ios-upward-fill" : "eva:arrow-ios-downward-fill"} />
+            </IconButton>
+        </TableCell>
                     <TableCell>{index + 1}</TableCell>
                     <TableCell align="left"> {item.make.concat(" / ", item.grade, (item.subGrade == null ? "" : " / " + item.subGrade), "  ( ", item.thick, " mm x ", item.length, " mm x ", item.width, " mm )  ", item.type)}</TableCell>
                     <TableCell>{item.qty}</TableCell>
@@ -315,39 +375,6 @@ export default function OrderDetails({ order }) {
 
                   </TableRow>
                 ))}
-
-                {/*   <RowResultStyle>
-                  <TableCell colSpan={3} />
-                  <TableCell align="right">
-                    <Box sx={{ mt: 2 }} />
-                    <Typography>Subtotal</Typography>
-                  </TableCell>
-                  <TableCell align="right" width={120}>
-                    <Box sx={{ mt: 2 }} />
-                    <Typography>{fCurrency(subTotalPrice)}</Typography>
-                  </TableCell>
-                </RowResultStyle> */}
-
-                {/*        <RowResultStyle>
-                  <TableCell colSpan={3} />
-                  <TableCell align="right">
-                    <Typography>Discount</Typography>
-                  </TableCell>
-                  <TableCell align="right" width={120}>
-                    <Typography sx={{ color: 'error.main' }}>{discount && fCurrency(-discount)}</Typography>
-                  </TableCell>
-                </RowResultStyle>
- */}
-                {/*  <RowResultStyle>
-                  <TableCell colSpan={3} />
-                  <TableCell align="right">
-                    <Typography>Taxes</Typography>
-                  </TableCell>
-                  <TableCell align="right" width={120}>
-                    <Typography>{taxes && fCurrency(taxes)}</Typography>
-                  </TableCell>
-                </RowResultStyle>
- */}
                 <RowResultStyle>
                   <TableCell>&nbsp;</TableCell>
                   <TableCell  >
@@ -367,19 +394,9 @@ export default function OrderDetails({ order }) {
 
         <Divider sx={{ mt: 5, borderStyle: 'dashed' }} />
 
-        {/* <Grid container>
-          <Grid item xs={12} md={9} sx={{ py: 3 }}>
-            <Typography variant="subtitle2">NOTES</Typography>
-            <Typography variant="body2">
-              We appreciate your business. Should you need us to add VAT or extra notes let us know!
-            </Typography>
-          </Grid>
-          <Grid item xs={12} md={3} sx={{ py: 3, textAlign: 'right' }}>
-            <Typography variant="subtitle2">Have a Question?</Typography>
-            <Typography variant="body2">support@minimals.cc</Typography>
-          </Grid>
-        </Grid> */}
       </Card>
+    
+                )}
     </>
   );
 }
