@@ -1,6 +1,8 @@
+import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 // @mui
 import { Container } from '@mui/material';
+import { useSelector } from 'react-redux';
 // routes
 import { PATH_ADMIN_ORG, PATH_DASHBOARD, PATH_SALE } from '../../routes/paths';
 // _mock_
@@ -12,11 +14,11 @@ import Page from '../../components/Page';
 import HeaderBreadcrumbs from '../../components/HeaderBreadcrumbs';
 // sections
 import Order from './details';
-import { getOrderById } from 'src/redux/slices/saleOrder';
-import { useSelector } from 'react-redux';
-import { useEffect } from 'react';
-import { dispatch } from 'src/redux/store';
-import { SkeletonProduct } from 'src/components/skeleton';
+import { getOrderById } from '../../redux/slices/saleOrder';
+
+
+import { dispatch } from '../../redux/store';
+import { SkeletonProduct } from '../../components/skeleton';
 
 // ----------------------------------------------------------------------
 

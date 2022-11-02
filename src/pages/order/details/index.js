@@ -74,6 +74,7 @@ export default function OrderDetails({ order }) {
     modifiedEmpName,
 
   } = order;
+
   const calculateWT = (itemDetails) => {
     if (itemDetails.length && itemDetails.qty && itemDetails.thick && itemDetails.width) {
       const wt = Math.round((((itemDetails.length / 1000) * itemDetails.thick * (itemDetails.width / 1000) * 7.85) * (itemDetails.qty / 1000)) * 10000000) / 10000000;
@@ -188,7 +189,7 @@ export default function OrderDetails({ order }) {
         </Grid>
 
 
-        <Divider sx={{ mb: 2, borderStyle: 'dashed' }} />
+        <Divider sx={{ mb: 2, borderStyle: 'ridge' }} />
         <Stack
           spacing={{ xs: 2, md: 5 }}
           direction={{ xs: 'column', md: 'row' }}
@@ -244,7 +245,7 @@ export default function OrderDetails({ order }) {
           </Stack>
         </Stack>
 
-        <Divider sx={{ mb: 2, borderStyle: 'dashed' }} />
+        <Divider sx={{ mb: 2, borderStyle: 'riged' }} />
 
         <Stack
           spacing={{ xs: 2, md: 5 }}
@@ -309,7 +310,8 @@ export default function OrderDetails({ order }) {
                       </Box>
                     </TableCell> */}
                     <TableCell>{index + 1}</TableCell>
-                    <TableCell align="left"> {item.make.concat(" / ", item.grade, (item.subGrade == null ? "" : " / " + item.subGrade), "  ( ", item.thick, " mm x ", item.length, " mm x ", item.width, " mm )  ", item.type)}</TableCell>
+                    {/* eslint-disable-next-line react-hooks/exhaustive-deps */}
+                    <TableCell align="left">{item.make} |  {item.grade} | {item.subGrade == null ? "" : item.subGrade.toString().concat(' | ')} {item.thick}  mm x {item.length}  mm x {item.width} mm  {item.type}</TableCell>
                     <TableCell>{item.qty}</TableCell>
                     <TableCell align="left">{calculateWT(item)}</TableCell>
 

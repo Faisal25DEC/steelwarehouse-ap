@@ -196,7 +196,7 @@ const CoilNo = Loadable(lazy(() => import('../pages/coil/CoilNo')));
 const SaleOrder = Loadable(lazy(() => import('../pages/sale/SaleOrder')));
 const NewSaleOrder = Loadable(lazy(() => import('../pages/sale/NewSaleOrder')));
 
-//order
+// order
 const OrderDetails = Loadable(lazy(() => import('../pages/order/OrderDetails')));
 
 
