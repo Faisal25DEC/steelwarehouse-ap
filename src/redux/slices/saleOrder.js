@@ -18,7 +18,8 @@ const initialState = {
     billingAddress:{},
     orderItemResponseList:[],
     id:null
-  }
+  },
+  orderSuggestItem:{}
 };
 
 const slice = createSlice({
@@ -41,6 +42,10 @@ const slice = createSlice({
     getOrderByIdSuccess(state, action) {
       state.isLoading = false;
       state.OrderById = action.payload;
+    },
+    getOrderSuggestSuccess(state, action) {
+      state.isLoading = false;
+      state.orderSuggestItem = action.payload;
     },
   },
   
@@ -96,3 +101,29 @@ export function getOrderById(id) {
     }
   }
 };
+export function updateOrder(data) {
+ const {orderId, employeeID, machineID} = data
+  return async () => {
+    dispatch(slice.actions.startLoading());
+    try {
+      const response = await axios.put(`order/${orderId}`, {employeeID,machineID}); 
+      return response.data;
+    } catch (error) {
+      dispatch(slice.actions.hasError(error));
+    }
+  }
+};
+
+
+export function getOrdersSuggestItem(id) {
+  return async () => {
+    dispatch(slice.actions.startLoading());
+    try {
+      const response = await axios.get(`order/orderitem/${id}/suggest`); 
+      dispatch(slice.actions.getOrderSuggestSuccess(response.data));
+    } catch (error) {
+      dispatch(slice.actions.hasError(error));
+    }
+  }
+};
+
