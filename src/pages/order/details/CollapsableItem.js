@@ -73,7 +73,7 @@ boxShadow: (theme) => theme.customShadows.z8,
 }}
 > */}
                         <Typography variant='h6' sx={{ m: 2, mt: 0 }}>
-                            Coil List
+                           Suggested Items
                         </Typography>
                         <Table size='small' aria-label='purchases'>
                             <TableHead>

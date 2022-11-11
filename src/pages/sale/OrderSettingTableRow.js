@@ -155,7 +155,7 @@ export default function OrderSettingTableRow({
                 {priority === orderPriority.MEDIUM &&
                     <Label
                         variant="filled"
-                        color="primary"
+                        color="secondary"
                         sx={{ textTransform: "capitalize", mr: 1 }}
                     >
                       Medium

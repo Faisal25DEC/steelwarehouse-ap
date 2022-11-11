@@ -108,16 +108,18 @@ export default function OrderDetails({ order }) {
     modifiedEmpName,
 
   } = order;
-  const verified = async ()=>{
-    const data = {id , status:orderStatus.VERIFIED}
-    const resp=orderVerified(data);
-resp.then(
-  (value) => {
-    console.log(value)
-    order.status= orderStatus.VERIFIED
-    console.log(value)
+
+  const calculateWT = (itemDetails) => {
+    if (itemDetails.length && itemDetails.qty && itemDetails.thick && itemDetails.width) {
+      const wt = Math.round((((itemDetails.length / 1000) * itemDetails.thick * (itemDetails.width / 1000) * 7.85) * (itemDetails.qty / 1000)) * 10000000) / 10000000;
+      //  Math.round((((itemDetails.length /1000) * itemDetails.thick (itemDetails.width / 1000) * 7.85)(itemDetails.quantity/1000))*10000000)/10000000, 'wt')
+      return wt.toString().concat("  MT");
     }
-)  }
+ }
+ const verified = async ()=>{
+  const data = {id , status:orderStatus.VERIFIED}
+  orderVerified(data);
+ }
   let totalQty = 0
   const getTotalQty = () => {
     orderItemResponseList.forEach(element => {
@@ -243,7 +245,7 @@ resp.then(
         </Grid>
 
 
-        <Divider sx={{ mb: 2, borderStyle: 'dashed' }} />
+        <Divider sx={{ mb: 2, borderStyle: 'ridge' }} />
         <Stack
           spacing={{ xs: 2, md: 5 }}
           direction={{ xs: 'column', md: 'row' }}
@@ -314,7 +316,7 @@ resp.then(
           </Stack>
         </Stack>
 
-        <Divider sx={{ mb: 2, borderStyle: 'dashed' }} />
+        <Divider sx={{ mb: 2, borderStyle: 'riged' }} />
 
         <Stack
           spacing={{ xs: 2, md: 5 }}
