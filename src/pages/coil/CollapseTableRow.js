@@ -1,24 +1,15 @@
 import PropTypes from "prop-types";
 import { useState } from "react";
 // @mui
+import { Icon } from "@iconify/react";
 import {
-  Paper,
-  Table,
-  Collapse,
-  TableRow,
-  TableHead,
-  TableBody,
-  TableCell,
-  Typography,
-  IconButton,
-  Switch,
+  Collapse, IconButton, Paper, Switch, Table, TableBody,
+  TableCell, TableHead, TableRow, Typography
 } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
-import { Icon } from "@iconify/react";
 // components
 import Iconify from "../../components/Iconify";
 import Label from "../../components/Label";
-import CoilSettingTableRow from "./CoilSettingTableRow";
 // ----------------------------------------------------------------------
 
 CollapsibleTableRow.propTypes = {
@@ -30,7 +21,7 @@ export default function CollapsibleTableRow(props) {
   const theme = useTheme();
 
   const [open, setOpen] = useState(false);
-  const { isActive, name, id, addedEmpName, lastUpdatedTime, modifiedEmpName } = row;
+  const { isActive, id } = row;
   const [active, setActive] = useState(isActive);
   const [showLoading, setShowLoading] = useState(false);
 

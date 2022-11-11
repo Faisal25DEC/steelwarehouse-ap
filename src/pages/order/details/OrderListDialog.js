@@ -1,7 +1,6 @@
 import PropTypes from 'prop-types';
 // @mui
 import { Card, Dialog, Stack, Typography } from '@mui/material';
-import { useTheme } from "@mui/material/styles";
 import Label from 'src/components/Label';
 import Scrollbar from 'src/components/Scrollbar';
 // components
@@ -24,7 +23,6 @@ export default function OrderListDialog({ open, id, select, onClose, onSelect, o
     onSelect(data);
     onClose();
   };
-  const theme = useTheme();
 
   return (
     <Dialog fullWidth maxWidth="xs" open={open} onClose={onClose}>

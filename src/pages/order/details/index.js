@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 // @mui
 import { LoadingButton } from '@mui/lab';
 import {
-  Box, Button, Card, Divider, Grid, IconButton, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography
+  Box, Button, Card, Divider, Grid, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography
 } from '@mui/material';
 import { styled, useTheme } from '@mui/material/styles';
 // utils
@@ -18,7 +18,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import LoadingScreen from 'src/components/LoadingScreen';
 import useToggle from 'src/hooks/useToggle';
 import { getEmployeeList } from 'src/redux/slices/admin';
-import { getMachineList } from 'src/redux/slices/coil';
+import { getMachineList, orderVerified } from 'src/redux/slices/coil';
 import { getOrdersSuggestItem, updateOrder } from 'src/redux/slices/saleOrder';
 import Iconify from '../../../components/Iconify';
 import Label from '../../../components/Label';
@@ -26,6 +26,7 @@ import Scrollbar from '../../../components/Scrollbar';
 import useResponsive from '../../../hooks/useResponsive';
 import { fDate } from '../../../utils/formatTime';
 import { orderPriority, orderPurpose, orderStatus } from '../../sale/SaleConstants';
+import CollapsableItem from './CollapsableItem';
 import OrderListDialog from './OrderListDialog';
 
 // ----------------------------------------------------------------------
@@ -64,9 +65,19 @@ export default function OrderDetails({ order }) {
   useEffect(() => {
     dispatch(getMachineList());
   }, []);
-  const verified = async ()=>{
-    // dispatch(orderVerified(data))
-  }
+  useEffect(() => {
+    if(order.assignedEmpID!= 0){
+      const assignedEmployee = employeeList.find(emp => emp.id === order.assignedEmpID);
+
+      setEmployee({id:assignedEmployee?.id,name:assignedEmployee?.name})
+    }
+  }, []);
+   useEffect(() => {
+    if(order.assignedMachineID!= 0){
+      const assignedMachine = machineList.find(emp => emp.id === order.assignedMachineID);
+      setMachine({id:assignedMachine?.id,name:assignedMachine?.name})
+    }
+  }, []);
   // useEffect(() => {
   //   dispatch(updateOrder({machineID:machine.id, orderId :id}));
   // }, [machine]);
@@ -97,14 +108,16 @@ export default function OrderDetails({ order }) {
     modifiedEmpName,
 
   } = order;
-  const calculateWT = (itemDetails) => {
-    if (itemDetails.length && itemDetails.qty && itemDetails.thick && itemDetails.width) {
-      const wt = Math.round((((itemDetails.length / 1000) * itemDetails.thick * (itemDetails.width / 1000) * 7.85) * (itemDetails.qty / 1000)) * 10000000) / 10000000;
-      //  Math.round((((itemDetails.length /1000) * itemDetails.thick (itemDetails.width / 1000) * 7.85)(itemDetails.quantity/1000))*10000000)/10000000, 'wt')
-      return wt.toString().concat("  MT");
+  const verified = async ()=>{
+    const data = {id , status:orderStatus.VERIFIED}
+    const resp=orderVerified(data);
+resp.then(
+  (value) => {
+    console.log(value)
+    order.status= orderStatus.VERIFIED
+    console.log(value)
     }
-
-  }
+)  }
   let totalQty = 0
   const getTotalQty = () => {
     orderItemResponseList.forEach(element => {
@@ -123,17 +136,18 @@ export default function OrderDetails({ order }) {
   const onSelect = (data) => {
     console.log(data)
     setEmployee({ id: data.id, name: data.name })
-    dispatch(updateOrder({employeeID :data.id,  orderId :id}));
+    updateOrder({employeeID :data.id,  orderId :id});
 
   }
   const onSelectTo = (data) => {
     console.log(data)
     setMachine({ id: data.id, name: data.name })
-    dispatch(updateOrder({ machineID:data.id,  orderId :order.id}));
+    updateOrder({ machineID:data.id,  orderId :order.id});
   }
   
   const CollapsibleTableRow =()=> {
     dispatch(getOrdersSuggestItem(id));
+ 
 
    setOpen(!open)
   }
@@ -343,7 +357,7 @@ export default function OrderDetails({ order }) {
                 <TableRow>
                 <TableCell>
             
-        </TableCell>
+              </TableCell>
                   <TableCell align="left">#</TableCell>
                   <TableCell align="left">Item</TableCell>
                   <TableCell align="left">Quantity</TableCell>
@@ -353,28 +367,11 @@ export default function OrderDetails({ order }) {
 
               <TableBody>
                 {orderItemResponseList.map((item, index) => (
-                  <TableRow
-                    key={index}
-                    sx={{
-                      borderBottom: (theme) => `solid 1px ${theme.palette.divider}`,
-                    }}
-                  >
-                    <TableCell>
-            <IconButton
-              size='small'
-              color={open ? "primary" : "default"}
-              onClick={CollapsibleTableRow}
-            >
-              <Iconify icon={open ? "eva:arrow-ios-upward-fill" : "eva:arrow-ios-downward-fill"} />
-            </IconButton>
-        </TableCell>
-                    <TableCell>{index + 1}</TableCell>
-                    <TableCell align="left"> {item.make.concat(" / ", item.grade, (item.subGrade == null ? "" : " / " + item.subGrade), "  ( ", item.thick, " mm x ", item.length, " mm x ", item.width, " mm )  ", item.type)}</TableCell>
-                    <TableCell>{item.qty}</TableCell>
-                    <TableCell align="left">{calculateWT(item)}</TableCell>
-
-                  </TableRow>
+             <CollapsableItem orderId={id} index={index} item={item}/>
+               
                 ))}
+                 
+
                 <RowResultStyle>
                   <TableCell>&nbsp;</TableCell>
                   <TableCell  >
@@ -387,8 +384,17 @@ export default function OrderDetails({ order }) {
                     <Typography variant="h6">{getTotalWt()} MT</Typography>
                   </TableCell>
                 </RowResultStyle>
+                
+
+
+
+         
+
+
+
               </TableBody>
             </Table>
+            
           </TableContainer>
         </Scrollbar>
 

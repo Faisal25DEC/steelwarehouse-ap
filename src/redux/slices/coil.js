@@ -245,8 +245,8 @@ export function getCoilList() {
 
 export async function orderVerified(data) {
   try {
-    const { orderId }= data
-    const response = await axios.put(`product/order/${orderId}`, data);
+    const { id, status }= data
+    const response = await axios.put(`order/${id}`, {status:status});
     return response.data.orderVerified;
   } catch (error) {
     dispatch(slice.actions.hasError(error));
