@@ -7,7 +7,7 @@ import {
 } from "@mui/material";
 // components
 import { useSelector } from "react-redux";
-import Iconify from "src/components/Iconify";
+import Iconify from "../../../components/Iconify";
 // ----------------------------------------------------------------------
 
 CollapsableItem.propTypes = {
