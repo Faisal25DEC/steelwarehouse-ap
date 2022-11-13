@@ -137,14 +137,14 @@ export default function OrderDetails({ order }) {
 
   const onSelect = (data) => {
     console.log(data)
-    setEmployee({ id: data.id, name: data.name })
     updateOrder({employeeID :data.id,  orderId :id});
+    setEmployee({ id: data.id, name: data.name })
 
   }
   const onSelectTo = (data) => {
+    updateOrder({ machineID:data.id,  orderId :order.id});
     console.log(data)
     setMachine({ id: data.id, name: data.name })
-    updateOrder({ machineID:data.id,  orderId :order.id});
   }
   
   const CollapsibleTableRow =()=> {

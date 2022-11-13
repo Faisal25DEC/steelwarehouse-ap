@@ -1,5 +1,5 @@
 import PropTypes from "prop-types";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 // @mui
 import {
     Checkbox, Collapse, IconButton, Table, TableBody,
@@ -8,6 +8,8 @@ import {
 // components
 import { useSelector } from "react-redux";
 import Iconify from "../../../components/Iconify";
+import { getOrdersSuggestItem } from "src/redux/slices/saleOrder";
+import { dispatch } from "src/redux/store";
 // ----------------------------------------------------------------------
 
 CollapsableItem.propTypes = {
@@ -32,8 +34,14 @@ export default function CollapsableItem(props) {
         }
 
     }
+    useEffect(() => {
+        if(open){
+            console.log("Hi")
+        dispatch(getOrdersSuggestItem(orderId))
+        }
+    }, [open])
+    
     const CollapsibleTableRow = () => {
-        // dispatch(getOrdersSuggestItem(orderId));
         setOpen(!open)
     }
     return (

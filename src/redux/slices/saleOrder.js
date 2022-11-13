@@ -101,20 +101,19 @@ export function getOrderById(id) {
     }
   }
 };
-export function updateOrder(data) {
+export async function updateOrder(data) {
  const {orderId, employeeID, machineID} = data
-  return async () => {
-    dispatch(slice.actions.startLoading());
+
     try {
-      const response = await axios.put(`order/${orderId}`, {employeeID,machineID}); 
-      return response.data;
-    } catch (error) {
-      dispatch(slice.actions.hasError(error));
-    }
+      const response= await axios.put(`order/${orderId}`, {employeeID,machineID}); 
+       return response.data;
+      } catch (error) {
+        return false;
+      }
   }
-};
 
 
+      
 export function getOrdersSuggestItem(id) {
   return async () => {
     dispatch(slice.actions.startLoading());
