@@ -231,7 +231,7 @@ export async function updateCoilMakeStatus(makeID, status) {
   }
 }
 
-export function getCoilList() {
+export function  getCoilList() {
   return async () => {
     dispatch(slice.actions.startLoading());
     try {
@@ -245,8 +245,8 @@ export function getCoilList() {
 
 export async function orderVerified(data) {
   try {
-    const { id, status }= data
-    const response = await axios.put(`order/${id}`, {status:status});
+    const { id, orderStatus }= data
+    const response = await axios.put(`order/${id}`, {status:orderStatus});
     return response.data.orderVerified;
   } catch (error) {
     dispatch(slice.actions.hasError(error));

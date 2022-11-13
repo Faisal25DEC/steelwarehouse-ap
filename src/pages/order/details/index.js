@@ -117,7 +117,7 @@ export default function OrderDetails({ order }) {
     }
  }
  const verified = async ()=>{
-  const data = {id , status:orderStatus.VERIFIED}
+  const data = {id , orderStatus:orderStatus.VERIFIED}
   orderVerified(data);
  }
   let totalQty = 0
