@@ -102,10 +102,10 @@ export function getOrderById(id) {
   }
 };
 export async function updateOrder(data) {
- const {orderId, employeeID, machineID} = data
+ const {orderId, assignedEmpID, assignedMachineID} = data
 
     try {
-      const response= await axios.put(`order/${orderId}`, {employeeID,machineID}); 
+      const response= await axios.put(`order/${orderId}`, {assignedEmpID,assignedMachineID }); 
        return response.data;
       } catch (error) {
         return false;

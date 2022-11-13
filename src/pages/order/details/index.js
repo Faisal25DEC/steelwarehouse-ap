@@ -137,12 +137,12 @@ export default function OrderDetails({ order }) {
 
   const onSelect = (data) => {
     console.log(data)
-    updateOrder({employeeID :data.id,  orderId :id});
+    updateOrder({assignedEmpID :data.id,  orderId :id});
     setEmployee({ id: data.id, name: data.name })
 
   }
   const onSelectTo = (data) => {
-    updateOrder({ machineID:data.id,  orderId :order.id});
+    updateOrder({ assignedMachineID:data.id,  orderId :order.id});
     console.log(data)
     setMachine({ id: data.id, name: data.name })
   }
@@ -375,6 +375,7 @@ export default function OrderDetails({ order }) {
                  
 
                 <RowResultStyle>
+                  <TableCell>&nbsp;</TableCell>
                   <TableCell>&nbsp;</TableCell>
                   <TableCell  >
                     <Typography variant="h6">Total</Typography>
