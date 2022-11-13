@@ -19,7 +19,7 @@ const initialState = {
     orderItemResponseList:[],
     id:null
   },
-  orderSuggestItem:{}
+  orderSuggestItem:[]
 };
 
 const slice = createSlice({
