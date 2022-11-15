@@ -78,6 +78,7 @@ export default function OrderDetails({ order }) {
       setMachine({id:assignedMachine?.id,name:assignedMachine?.name})
     }
   }, []);
+ 
   // useEffect(() => {
   //   dispatch(updateOrder({machineID:machine.id, orderId :id}));
   // }, [machine]);
@@ -87,9 +88,9 @@ export default function OrderDetails({ order }) {
     }
   }, [dispatch, employee]); */
 
-  if (!order) {
+  /* if (!order) {
     return null;
-  }
+  } */
 
   const {
     customerName,
@@ -146,13 +147,7 @@ export default function OrderDetails({ order }) {
     console.log(data)
     setMachine({ id: data.id, name: data.name })
   }
-  
-  const CollapsibleTableRow =()=> {
-    dispatch(getOrdersSuggestItem(id));
- 
 
-   setOpen(!open)
-  }
   return (
     <>
      {isLoading ? (
@@ -369,7 +364,7 @@ export default function OrderDetails({ order }) {
 
               <TableBody>
                 {orderItemResponseList.map((item, index) => (
-             <CollapsableItem orderId={id} index={index} item={item}/>
+             <CollapsableItem orderId={id} index={index} item={item} key ={item.id}/>
                
                 ))}
                  

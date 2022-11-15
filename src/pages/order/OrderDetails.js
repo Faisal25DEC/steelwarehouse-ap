@@ -30,7 +30,7 @@ export default function OrderDetails() {
 
   useEffect (() => {
     dispatch(getOrderById(id));
-  }, [dispatch,id]);
+  }, [id]);
 
 //  const orderById = {
 //     date: 1666719808001,
