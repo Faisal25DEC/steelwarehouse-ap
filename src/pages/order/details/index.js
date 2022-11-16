@@ -59,6 +59,8 @@ export default function OrderDetails({ order }) {
 
   const { toggle: openFrom, onOpen: onOpenFrom, onClose: onCloseFrom } = useToggle();
   const { toggle: openTo, onOpen: onOpenTo, onClose: onCloseTo } = useToggle();
+  const [selectedItems, setSelectedItems] = useState([]);
+
   useEffect(() => {
     dispatch(getEmployeeList());
   }, []);
@@ -147,7 +149,18 @@ export default function OrderDetails({ order }) {
     console.log(data)
     setMachine({ id: data.id, name: data.name })
   }
+  const submit = () => {
+    console.log(selectedItems)
+  }
+  const getDataOfItems = (data) => {
+        console.log("data")
+        console.log(data)
+        console.log("data")
 
+    setSelectedItems(data)
+    //console.log()
+  }
+  
   return (
     <>
      {isLoading ? (
@@ -364,7 +377,7 @@ export default function OrderDetails({ order }) {
 
               <TableBody>
                 {orderItemResponseList.map((item, index) => (
-             <CollapsableItem orderId={id} index={index} item={item} key ={item.id}/>
+             <CollapsableItem orderId={id} index={index} item={item} key ={item.id} getDataOfItems={getDataOfItems} />
                
                 ))}
                  
@@ -395,7 +408,9 @@ export default function OrderDetails({ order }) {
             
           </TableContainer>
         </Scrollbar>
-
+        <LoadingButton   align="right" size="large" type="submit" variant="contained" onClick ={submit} >
+            Submit
+          </LoadingButton>
         <Divider sx={{ mt: 5, borderStyle: 'dashed' }} />
 
       </Card>

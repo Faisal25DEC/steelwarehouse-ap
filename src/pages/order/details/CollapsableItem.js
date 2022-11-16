@@ -6,34 +6,40 @@ import {
     TableCell, TableHead, TableRow, Typography
 } from "@mui/material";
 // components
-import { useSelector } from "react-redux";
-import Iconify from "../../../components/Iconify";
-import { getOrdersSuggestItem } from "src/redux/slices/saleOrder";
+import axios from "../../../utils/axios";
+
 import { useDispatch } from "react-redux";
+import LoadingScreen from "src/components/LoadingScreen";
+import Iconify from "../../../components/Iconify";
+import { Box } from "@mui/system";
 // ----------------------------------------------------------------------
 
 CollapsableItem.propTypes = {
-    orderId:PropTypes.number,
-     index:PropTypes.number,
-      item:PropTypes.object 
+    orderId: PropTypes.number,
+    index: PropTypes.number,
+    item: PropTypes.object,
+    getDataOfItems: PropTypes.func
 };
 
 export default function CollapsableItem(props) {
-    const { orderId, index, item } = props;
+    const { orderId, index, item, getDataOfItems } = props;
     // const theme = useTheme();
     const dispatch = useDispatch();
 
-    const { orderSuggestItem, isLoading } = useSelector((state) => state.saleOrder);
+    // const { orderSuggestItem, isLoading } = useSelector((state) => state.saleOrder);
 
     const [open, setOpen] = useState(false);
     const [selectedItems, setSelectedItems] = useState([]);
-   /*  useEffect(() => {
-        if(open){
-            console.log("Hi")
-        dispatch(getOrdersSuggestItem(item.id))
-        }
-    }, [open]) */
-    
+    const [orderSuggestItem, setOrderSuggestItem] = useState([]);
+    const [isLoading, setLoading] = useState(false);
+    const [itemQty, setItemQty] = useState([]);
+    /*  useEffect(() => {
+         if(open){
+             console.log("Hi")
+         dispatch(getOrdersSuggestItem(item.id))
+         }
+     }, [open]) */
+
     //   const { isActive, name, id, addedEmpName, lastUpdatedTime, modifiedEmpName } = row;
     //   const [active, setActive] = useState(isActive);
     // const [showLoading, setShowLoading] = useState(false);
@@ -44,28 +50,114 @@ export default function CollapsableItem(props) {
             return wt.toString().concat("  MT");
         }
     }
-    console.log(orderSuggestItem)
-    const CollapsibleTableRow = () => {
-        dispatch(getOrdersSuggestItem(item.id))
-        setOpen(!open)
-    }
-    const SelectedItem= (id) =>{
-        
-        setSelectedItems(oldArray => [...oldArray, id]);
+    const setData =(data) => {
+        data.forEach((item)=>{
+            setItemQty(oldArray => [...oldArray, {itemId:item.id,quantity:1}]);
+        })
 
     }
+    
+    const CollapsibleTableRow = async () => {
+        if (!open) {
+            try {
+                setLoading(true)
+                const response = await axios.get(`order/orderitem/${item.id}/suggest`);
+                if (response.status === 200) {
+                    //   enqueueSnackbar("Department added successfully!");
+
+                    setOrderSuggestItem(response.data)
+
+                    setData(response.data);
+                }
+            } catch (error) {
+                console.log(error)
+            }
+            console.log(orderSuggestItem)
+
+            setLoading(false)
+        }
+        setOpen(!open)
+        
+    }
+/*     useEffect(() => {
+       
+    }, [itemQty]) */
+    
+    const SelectedItem = (id) => {
+        if(!selectedItems.find((item) => item.itemId==id)){
+        const currentItem= itemQty.find((item) => item.itemId==id)
+        setSelectedItems(oldArray => [...oldArray, currentItem]);
+        }
+        else{
+            const currentItems= selectedItems.filter((item) => item.itemId!=id)
+            setSelectedItems( currentItems); 
+        }
+    }
+    /* const getQuantity = (id) => {
+       const currentItem= itemQty.find((item)=>{item.id==id})
+       return currentItem.quantity
+    } */
+    const decrementQty = (id) => {
+        const newState = itemQty.map(obj => {
+          // 👇️ if id equals 2, update country property
+          if (obj.itemId === id) {
+            return {...obj, quantity: obj.quantity-1};
+          }
+    
+          // 👇️ otherwise return object as is
+          return obj;
+        });
+        const newState1 = selectedItems.map(obj => {
+            // 👇️ if id equals 2, update country property
+            if (obj.itemId === id) {
+              return {...obj, quantity: obj.quantity-1};
+            }
+      
+            // 👇️ otherwise return object as is
+            return obj;
+          });
+        setSelectedItems(newState1)
+        setItemQty(newState);
+      };
+     const incrementQty = (id) => {
+        const newState = itemQty.map(obj => {
+          // 👇️ if id equals 2, update country property
+          if (obj.itemId === id) {
+            return {...obj, quantity: obj.quantity+1};
+          }
+    
+          // 👇️ otherwise return object as is
+          return obj;
+        });
+        const newState1 = selectedItems.map(obj => {
+            // 👇️ if id equals 2, update country property
+            if (obj.itemId === id) {
+              return {...obj, quantity: obj.quantity+1};
+            }
+      
+            // 👇️ otherwise return object as is
+            return obj;
+          });
+        setSelectedItems(newState1)
+        setItemQty(newState);
+      };
+
+      useEffect(() => {
+        getDataOfItems(selectedItems)
+    }, [selectedItems,itemQty])
+      
     return (
         <>
             <TableRow >
                 <TableCell>
-                 {/*  {orderSuggestItem.length !== 0 ? (  */}
+                    {/*  {orderSuggestItem.length !== 0 ? (  */}
                     <IconButton
                         size='small'
                         color={open ? "primary" : "default"}
-                        onClick={CollapsibleTableRow}            >
+                        onClick={()=>CollapsibleTableRow()}            >
                         <Iconify icon={open ? "eva:arrow-ios-upward-fill" : "eva:arrow-ios-downward-fill"} />
                     </IconButton>
-                 {/*  ) : (
+                    {/*  ) : (
             ""
          )}  */}
                 </TableCell>
@@ -77,84 +169,135 @@ export default function CollapsableItem(props) {
                 <TableCell align="left">{calculateWT(item)}</TableCell>
 
             </TableRow>
+            {isLoading ? (
+                <LoadingScreen />
+            ) : (
+                <TableRow>
 
-            <TableRow>
-                <TableCell sx={{ py: 0 }} colSpan={8}>
-                    <Collapse in={open} unmountOnExit>
-                        {/* <Paper
-sx={{
-px: 1,
-py: 2,
-mb: 3,
-borderRadius: 1.5,
-boxShadow: (theme) => theme.customShadows.z8,
-}}
-> */}
-                        <Typography variant='h6' sx={{ m: 2, mt: 0 }}>
-                           Suggested Items
-                        </Typography>
-                                           {orderSuggestItem.length !== 0 ? (  
+                    <TableCell sx={{ py: 0 }} colSpan={8}>
 
-                        <Table size='small' aria-label='purchases'>
-                            <TableHead>
-                                <TableRow>
-                                    <TableCell></TableCell>
-                                    <TableCell>Coil No</TableCell>
-                                    <TableCell>Current WT (in KG)</TableCell>
-                                    <TableCell>Make</TableCell>
-                                    <TableCell>Item</TableCell>
-                                    <TableCell>Grade</TableCell>
-                                    <TableCell>Thick</TableCell>
-                                    <TableCell>Width</TableCell>
-                                </TableRow>
-                            </TableHead>
-                            <TableBody>
-                                 {orderSuggestItem.map((suggestItem) => (
-                                <TableRow key={1}>
-                                    <Checkbox  onClick={()=>{SelectedItem(suggestItem.id)}} />
+                        <Collapse in={open} unmountOnExit>
+                            {orderSuggestItem.length !== 0 ? (
 
-                                    <TableRow>
-                                        <TableCell sx={{ display: 'flex', alignItems: 'center' }}>
-                                                <Typography variant="subtitle2" noWrap>
-                                                    {suggestItem.coilNumber}
-                                                </Typography>
-                                        </TableCell>
-                                        <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
-                                            {suggestItem.currentWeight}
-                                        </TableCell>
-                                        <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
-                                            {suggestItem.make}
-                                        </TableCell>
-                                        <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
-                                            {suggestItem.type}
-                                        </TableCell>
-                                        <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
-                                            {suggestItem.grade}
-                                        </TableCell>
+                                <>
+                                    <Typography variant='h6' sx={{ m: 2, mt: 0 }}>
+                                        Suggested Items
+                                    </Typography>
 
-                                        <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
-                                            {suggestItem.thick}
-                                        </TableCell>
+                                    <Table size='small' aria-label='purchases'>
+                                        <TableHead>
+                                            <TableRow>
+                                                <TableCell></TableCell>
+                                                <TableCell>Coil No</TableCell>
+                                                <TableCell>Current WT (in KG)</TableCell>
+                                                <TableCell>Make</TableCell>
+                                                <TableCell>Item</TableCell>
+                                                <TableCell>Grade</TableCell>
+                                                <TableCell>Thick</TableCell>
+                                                <TableCell>Width</TableCell>
+                                                <TableCell>Quantity</TableCell>
+                                            </TableRow>
+                                        </TableHead>
+                                        <TableBody>
+                                            {orderSuggestItem.map((suggestItem) => (
+                                                <TableRow key={suggestItem.id}>
+                                                    <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
+                                                        <Checkbox onClick={() => { SelectedItem(suggestItem.id) }} />
+                                                    </TableCell>
+                                                    <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
+                                                        <Typography variant="subtitle2" noWrap>
+                                                            {suggestItem.coilNumber}
+                                                        </Typography>
+                                                    </TableCell>
+                                                    <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
+                                                        {suggestItem.currentWeight}
+                                                    </TableCell>
+                                                    <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
+                                                        {suggestItem.make}
+                                                    </TableCell>
+                                                    <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
+                                                        {suggestItem.type}
+                                                    </TableCell>
+                                                    <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
+                                                        {suggestItem.grade}
+                                                    </TableCell>
 
-                                        <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
-                                            {suggestItem.width}
-                                        </TableCell>
-                                    </TableRow>
+                                                    <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
+                                                        {suggestItem.thick}
+                                                    </TableCell>
 
-                                </TableRow>
-                             ))} 
-                            </TableBody>
-                        </Table>
-                          ) : (
-             <Typography variant='h6' sx={{ m: 2, mt: 0 }}>
-                          No Items to Display
-                        </Typography>
-         )} 
-                        {/*   </Paper>*/}
-                    </Collapse>
-                </TableCell>
-            </TableRow>
+                                                    <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
+                                                        {suggestItem.width}
+                                                    </TableCell>
+                                                    <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
+                                                     <Incrementer
+                                                     name="quantity"
+                                                     itemQty={itemQty}
+                                                    id={suggestItem.id}
+                                                     onIncrementQuantity={()=>incrementQty(suggestItem.id)}
+                                                     onDecrementQuantity={()=>decrementQty(suggestItem.id)}
+                                                   />
+                                                    </TableCell>
+
+                                                </TableRow>
+
+                                            ))}
+                                        </TableBody>
+                                    </Table>
+                                </>
+                            ) : (
+                                <Typography variant='h6' sx={{ m: 2, mt: 0 }}>
+                                    No Items to Display
+                                </Typography>
+                            )}
+                        </Collapse>
+                    </TableCell>
+
+                </TableRow>
+            )}
         </>
     );
 
 }
+
+
+
+Incrementer.propTypes = {
+    id: PropTypes.number,
+    itemQty: PropTypes.array,
+    onIncrementQuantity: PropTypes.func,
+    onDecrementQuantity: PropTypes.func,
+  };
+  
+  function Incrementer({ id, itemQty, onIncrementQuantity, onDecrementQuantity }) {
+    const getQuantity = (id, itemQty) => {
+        const currentItem= itemQty.find((item) => item.itemId==id)
+        return currentItem.quantity
+     }
+    return (
+      <Box
+        sx={{
+          py: 0.5,
+          px: 0.75,
+          border: 1,
+          lineHeight: 0,
+          borderRadius: 1,
+          display: 'flex',
+          alignItems: 'center',
+          borderColor: 'grey.50032',
+        }}
+      >
+        <IconButton size="small" color="inherit"   onClick={onDecrementQuantity}>
+          <Iconify icon={'eva:minus-fill'} width={14} height={14} />
+        </IconButton>
+  
+        <Typography variant="body2" component="span" sx={{ width: 40, textAlign: 'center' }}>
+          {getQuantity(id, itemQty)}
+        </Typography>
+  
+        <IconButton size="small" color="inherit" onClick={onIncrementQuantity}>
+          <Iconify icon={'eva:plus-fill'} width={14} height={14} />
+        </IconButton>
+      </Box>
+    );
+  }
