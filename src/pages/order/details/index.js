@@ -149,9 +149,7 @@ export default function OrderDetails({ order }) {
     console.log(data)
     setMachine({ id: data.id, name: data.name })
   }
-  const submit = () => {
-    console.log(selectedItems)
-  }
+ 
   const getDataOfItems = (data) => {
         console.log("data")
         console.log(data)
@@ -408,11 +406,7 @@ export default function OrderDetails({ order }) {
             
           </TableContainer>
         </Scrollbar>
-        <LoadingButton   align="right" size="large" type="submit" variant="contained" onClick ={submit} >
-            Submit
-          </LoadingButton>
-        <Divider sx={{ mt: 5, borderStyle: 'dashed' }} />
-
+       
       </Card>
     
                 )}

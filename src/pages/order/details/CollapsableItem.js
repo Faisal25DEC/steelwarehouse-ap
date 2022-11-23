@@ -2,18 +2,22 @@ import PropTypes from "prop-types";
 import { useEffect, useState } from "react";
 // @mui
 import {
-    Checkbox, Collapse, IconButton, Table, TableBody,
+    Button,
+    Checkbox, Collapse, Divider, IconButton, Stack, styled, Table, TableBody,
     TableCell, TableHead, TableRow, Typography
 } from "@mui/material";
 // components
 import axios from "../../../utils/axios";
 
+import { Box } from "@mui/system";
+import { useSnackbar } from "notistack";
 import { useDispatch } from "react-redux";
 import LoadingScreen from "src/components/LoadingScreen";
 import Iconify from "../../../components/Iconify";
-import { Box } from "@mui/system";
+import cssStyles from "src/utils/cssStyles";
+import Label from "src/components/Label";
 // ----------------------------------------------------------------------
-
+  
 CollapsableItem.propTypes = {
     orderId: PropTypes.number,
     index: PropTypes.number,
@@ -27,12 +31,15 @@ export default function CollapsableItem(props) {
     const dispatch = useDispatch();
 
     // const { orderSuggestItem, isLoading } = useSelector((state) => state.saleOrder);
+    const { enqueueSnackbar } = useSnackbar();
 
     const [open, setOpen] = useState(false);
     const [selectedItems, setSelectedItems] = useState([]);
     const [orderSuggestItem, setOrderSuggestItem] = useState([]);
     const [isLoading, setLoading] = useState(false);
     const [itemQty, setItemQty] = useState([]);
+    const [error, setError] = useState("");
+    const [isSuggestAdded, setSuggestAdded] = useState(false);
     /*  useEffect(() => {
          if(open){
              console.log("Hi")
@@ -52,7 +59,7 @@ export default function CollapsableItem(props) {
     }
     const setData =(data) => {
         data.forEach((item)=>{
-            setItemQty(oldArray => [...oldArray, {itemId:item.id,quantity:1}]);
+            setItemQty(oldArray => [...oldArray, {ID:item.id,qty:1}]);
         })
 
     }
@@ -84,12 +91,12 @@ export default function CollapsableItem(props) {
     }, [itemQty]) */
     
     const SelectedItem = (id) => {
-        if(!selectedItems.find((item) => item.itemId==id)){
-        const currentItem= itemQty.find((item) => item.itemId==id)
+        if(!selectedItems.find((item) => item.ID==id)){
+        const currentItem= itemQty.find((item) => item.ID==id)
         setSelectedItems(oldArray => [...oldArray, currentItem]);
         }
         else{
-            const currentItems= selectedItems.filter((item) => item.itemId!=id)
+            const currentItems= selectedItems.filter((item) => item.ID!=id)
             setSelectedItems( currentItems); 
         }
     }
@@ -100,8 +107,8 @@ export default function CollapsableItem(props) {
     const decrementQty = (id) => {
         const newState = itemQty.map(obj => {
           // 👇️ if id equals 2, update country property
-          if (obj.itemId === id) {
-            return {...obj, quantity: obj.quantity-1};
+          if (obj.ID === id) {
+            return {...obj, qty: obj.qty-1};
           }
     
           // 👇️ otherwise return object as is
@@ -109,8 +116,8 @@ export default function CollapsableItem(props) {
         });
         const newState1 = selectedItems.map(obj => {
             // 👇️ if id equals 2, update country property
-            if (obj.itemId === id) {
-              return {...obj, quantity: obj.quantity-1};
+            if (obj.ID === id) {
+              return {...obj, qty: obj.qty-1};
             }
       
             // 👇️ otherwise return object as is
@@ -122,8 +129,8 @@ export default function CollapsableItem(props) {
      const incrementQty = (id) => {
         const newState = itemQty.map(obj => {
           // 👇️ if id equals 2, update country property
-          if (obj.itemId === id) {
-            return {...obj, quantity: obj.quantity+1};
+          if (obj.ID === id) {
+            return {...obj, qty: obj.qty+1};
           }
     
           // 👇️ otherwise return object as is
@@ -131,8 +138,8 @@ export default function CollapsableItem(props) {
         });
         const newState1 = selectedItems.map(obj => {
             // 👇️ if id equals 2, update country property
-            if (obj.itemId === id) {
-              return {...obj, quantity: obj.quantity+1};
+            if (obj.ID === id) {
+              return {...obj, qty: obj.qty+1};
             }
       
             // 👇️ otherwise return object as is
@@ -145,7 +152,33 @@ export default function CollapsableItem(props) {
       useEffect(() => {
         getDataOfItems(selectedItems)
     }, [selectedItems,itemQty])
-      
+
+      const submit = async () => {
+        console.log(selectedItems)
+        // selectedItems.forEach((item)=>{
+        //     setItemQty(oldArray => [...oldArray, {ID:item.id,qty:1}]);
+        // })
+        try {
+          const response = await axios.post(`order/orderitem/${item.id}/product`, selectedItems);
+          if (response.status === 200) {
+            enqueueSnackbar("product added to order item!");
+            setSuggestAdded(response.isAdded)
+            setOpen(!open)
+          } else {
+            setSuggestAdded(error.isAdded)
+            setError(error.errorMsg)    
+            enqueueSnackbar("Error adding product to order item..", {
+              variant: "error",
+            });
+          
+          }
+        } catch (error) {
+            console.log("repsonse.errorrepsosadfnse.error")
+            setSuggestAdded(error.isAdded)
+            setError(error.errorMsg)            
+          console.log(error);
+        }
+      };
     return (
         <>
             <TableRow >
@@ -189,7 +222,7 @@ export default function CollapsableItem(props) {
                                             <TableRow>
                                                 <TableCell></TableCell>
                                                 <TableCell>Coil No</TableCell>
-                                                <TableCell>Current WT (in KG)</TableCell>
+                                                <TableCell>WT (in KG)</TableCell>
                                                 <TableCell>Make</TableCell>
                                                 <TableCell>Item</TableCell>
                                                 <TableCell>Grade</TableCell>
@@ -233,7 +266,9 @@ export default function CollapsableItem(props) {
                                                      <Incrementer
                                                      name="quantity"
                                                      itemQty={itemQty}
+                                                     maxQty={item.qty}
                                                     id={suggestItem.id}
+                                                    suggestQty= {suggestItem.qty}
                                                      onIncrementQuantity={()=>incrementQty(suggestItem.id)}
                                                      onDecrementQuantity={()=>decrementQty(suggestItem.id)}
                                                    />
@@ -242,19 +277,45 @@ export default function CollapsableItem(props) {
                                                 </TableRow>
 
                                             ))}
-                                        </TableBody>
+
+                                                {/* <Divider sx={{ mt: 5, borderStyle: 'dashed' }} /> */}
+                                               
+                                                    
+                                                    
+                                            </TableBody>
                                     </Table>
+                                      {/* <LoadingButton color="primary" align="right" size="large" type="submit" variant="contained"  >
+                                                        Submit
+                                    </LoadingButton>  */}
+                                        <Stack direction="row" justifyContent="space-between"  >
+                                            <Typography variant='h6' sx={{ m: 2 }}>
+                                                <Label
+                                                    color= "error"
+                                                    variant="filled" 
+                                                    sx={{ textTransform: "capitalize", m: 1, fontSize : 16}}
+                                                >
+                                                    {error}
+                                                </Label>
+                                            </Typography>
+                                            <Button color="primary" variant="contained" sx={{ m: 2, mr: 5 }} onClick={submit} >
+                                                Submit
+                                            </Button>
+                                        </Stack> 
+
                                 </>
                             ) : (
                                 <Typography variant='h6' sx={{ m: 2, mt: 0 }}>
-                                    No Items to Display
+                                    No stock in inventry
                                 </Typography>
                             )}
+                                 <Divider sx={{ borderStyle: 'dashed' }} /> 
                         </Collapse>
+                       
                     </TableCell>
-
+                   
                 </TableRow>
             )}
+             
         </>
     );
 
@@ -269,25 +330,26 @@ Incrementer.propTypes = {
     onDecrementQuantity: PropTypes.func,
   };
   
-  function Incrementer({ id, itemQty, onIncrementQuantity, onDecrementQuantity }) {
+  function Incrementer({ id, itemQty, onIncrementQuantity, onDecrementQuantity,maxQty,suggestQty }) {
     const getQuantity = (id, itemQty) => {
-        const currentItem= itemQty.find((item) => item.itemId==id)
-        return currentItem.quantity
+        const currentItem= itemQty.find((item) => item.ID==id)
+        return currentItem.qty
      }
+     
     return (
       <Box
         sx={{
           py: 0.5,
-          px: 0.75,
+          px: 0.75,     
           border: 1,
           lineHeight: 0,
           borderRadius: 1,
           display: 'flex',
-          alignItems: 'center',
+              alignItems: 'center',
           borderColor: 'grey.50032',
         }}
       >
-        <IconButton size="small" color="inherit"   onClick={onDecrementQuantity}>
+        <IconButton size="small" color="inherit" disabled={getQuantity(id, itemQty) <= 1}   onClick={onDecrementQuantity}>
           <Iconify icon={'eva:minus-fill'} width={14} height={14} />
         </IconButton>
   
@@ -295,7 +357,7 @@ Incrementer.propTypes = {
           {getQuantity(id, itemQty)}
         </Typography>
   
-        <IconButton size="small" color="inherit" onClick={onIncrementQuantity}>
+        <IconButton size="small" color="inherit" disabled={(getQuantity(id, itemQty) >= suggestQty) || (getQuantity(id, itemQty) >= maxQty) } onClick={onIncrementQuantity}>
           <Iconify icon={'eva:plus-fill'} width={14} height={14} />
         </IconButton>
       </Box>
