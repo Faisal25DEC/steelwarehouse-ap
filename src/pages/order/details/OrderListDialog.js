@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
 // @mui
 import { Card, Dialog, Stack, Typography } from '@mui/material';
-import Label from 'src/components/Label';
-import Scrollbar from 'src/components/Scrollbar';
+import Label from '../../../components/Label';
+import Scrollbar from '../../../components/Scrollbar';
 // components
 
 

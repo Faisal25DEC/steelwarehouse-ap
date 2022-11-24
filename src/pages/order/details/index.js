@@ -15,11 +15,11 @@ import { styled, useTheme } from '@mui/material/styles';
 
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import LoadingScreen from 'src/components/LoadingScreen';
-import useToggle from 'src/hooks/useToggle';
-import { getEmployeeList } from 'src/redux/slices/admin';
-import { getMachineList, orderVerified } from 'src/redux/slices/coil';
-import { getOrdersSuggestItem, updateOrder } from 'src/redux/slices/saleOrder';
+import LoadingScreen from '../../../components/LoadingScreen';
+import useToggle from '../../../hooks/useToggle';
+import { getEmployeeList } from '../../../redux/slices/admin';
+import { getMachineList, orderVerified } from '../../../redux/slices/coil';
+import { getOrdersSuggestItem, updateOrder } from '../../../redux/slices/saleOrder';
 import Iconify from '../../../components/Iconify';
 import Label from '../../../components/Label';
 import Scrollbar from '../../../components/Scrollbar';
@@ -68,14 +68,14 @@ export default function OrderDetails({ order }) {
     dispatch(getMachineList());
   }, []);
   useEffect(() => {
-    if(order.assignedEmpID!= 0){
+    if(order.assignedEmpID !== 0){
       const assignedEmployee = employeeList.find(emp => emp.id === order.assignedEmpID);
 
       setEmployee({id:assignedEmployee?.id,name:assignedEmployee?.name})
     }
   }, []);
    useEffect(() => {
-    if(order.assignedMachineID!= 0){
+    if(order.assignedMachineID !== 0){
       const assignedMachine = machineList.find(emp => emp.id === order.assignedMachineID);
       setMachine({id:assignedMachine?.id,name:assignedMachine?.name})
     }
@@ -158,7 +158,7 @@ export default function OrderDetails({ order }) {
         console.log("data")
 
     setSelectedItems(data)
-    //console.log()
+   
   }
   
   return (
@@ -366,7 +366,7 @@ export default function OrderDetails({ order }) {
               >
                 <TableRow>
                 <TableCell>
-            
+            &nbsp;
               </TableCell>
                   <TableCell align="left">#</TableCell>
                   <TableCell align="left">Item</TableCell>
