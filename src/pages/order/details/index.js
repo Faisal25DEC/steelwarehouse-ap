@@ -29,6 +29,8 @@ import { orderPriority, orderPurpose, orderStatus } from '../../sale/SaleConstan
 import CollapsableItem from './CollapsableItem';
 import OrderListDialog from './OrderListDialog';
 
+import axios from "../../../utils/axios";
+
 // ----------------------------------------------------------------------
 
 const RowResultStyle = styled(TableRow)(({ theme }) => ({
@@ -375,7 +377,7 @@ export default function OrderDetails({ order }) {
 
               <TableBody>
                 {orderItemResponseList.map((item, index) => (
-             <CollapsableItem orderId={id} index={index} item={item} key ={item.id} getDataOfItems={getDataOfItems} />
+             <CollapsableItem orderId={id} index={index} item={item} key ={item.id} axios={axios} getDataOfItems={getDataOfItems} />
                
                 ))}
                  
@@ -393,14 +395,6 @@ export default function OrderDetails({ order }) {
                     <Typography variant="h6">{getTotalWt()} MT</Typography>
                   </TableCell>
                 </RowResultStyle>
-                
-
-
-
-         
-
-
-
               </TableBody>
             </Table>
             

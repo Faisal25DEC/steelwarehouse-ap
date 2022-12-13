@@ -7,14 +7,13 @@ import {
     TableCell, TableHead, TableRow, Typography
 } from "@mui/material";
 // components
-import axios from "../../../utils/axios";
 
 import { Box } from "@mui/system";
 import { useSnackbar } from "notistack";
 import { useDispatch } from "react-redux";
 import LoadingScreen from "../../../components/LoadingScreen";
 import Iconify from "../../../components/Iconify";
-import axios from "../../../utils/axios";
+
 import cssStyles from "../../../utils/cssStyles";
 import Label from "../../../components/Label";
 // ----------------------------------------------------------------------
@@ -27,7 +26,7 @@ CollapsableItem.propTypes = {
 };
 
 export default function CollapsableItem(props) {
-    const { orderId, index, item, getDataOfItems } = props;
+    const { orderId, index, item, getDataOfItems, axios } = props;
     // const theme = useTheme();
     const dispatch = useDispatch();
 
@@ -89,12 +88,12 @@ export default function CollapsableItem(props) {
     }
 
     const SelectedItem = (id) => {
-        if(!selectedItems.find((item) => item.ID==id)){
-        const currentItem= itemQty.find((item) => item.ID==id)
+        if(!selectedItems.find((item) => item.ID===id)){
+        const currentItem= itemQty.find((item) => item.ID=== id)
         setSelectedItems(oldArray => [...oldArray, currentItem]);
         }
         else{
-            const currentItems= selectedItems.filter((item) => item.ID!=id)
+            const currentItems= selectedItems.filter((item) => item.ID !== id)
             setSelectedItems( currentItems); 
         }
     }
@@ -334,7 +333,7 @@ Incrementer.propTypes = {
   
   function Incrementer({ id, itemQty, onIncrementQuantity, onDecrementQuantity,maxQty,suggestQty }) {
     const getQuantity = (id, itemQty) => {
-        const currentItem= itemQty.find((item) => item.ID==id)
+        const currentItem= itemQty.find((item) => item.ID === id)
         return currentItem.qty
      }
 
