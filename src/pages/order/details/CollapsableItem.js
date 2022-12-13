@@ -13,7 +13,6 @@ import { useSnackbar } from "notistack";
 import { useDispatch } from "react-redux";
 import LoadingScreen from "../../../components/LoadingScreen";
 import Iconify from "../../../components/Iconify";
-
 import cssStyles from "../../../utils/cssStyles";
 import Label from "../../../components/Label";
 // ----------------------------------------------------------------------
@@ -38,7 +37,7 @@ export default function CollapsableItem(props) {
     const [orderSuggestItem, setOrderSuggestItem] = useState([]);
     const [isLoading, setLoading] = useState(false);
     const [itemQty, setItemQty] = useState([]);
-    const [error, setError] = useState("");
+    const [errorMsg, setErrorMsg] = useState("");
     const [isSuggestAdded, setSuggestAdded] = useState(false);
     /*  useEffect(() => {
          if(open){
@@ -157,13 +156,15 @@ export default function CollapsableItem(props) {
         // })
         try {
           const response = await axios.post(`order/orderitem/${item.id}/product`, selectedItems);
-          if (response.status === 200) {
+          if (response.status === 201) {
             enqueueSnackbar("product added to order item!");
             setSuggestAdded(response.isAdded)
             setOpen(!open)
+            setErrorMsg("")
+
           } else {
-            setSuggestAdded(error.isAdded)
-            setError(error.errorMsg)
+            setSuggestAdded(response.isAdded)
+            setErrorMsg(response.errorMsg)
             enqueueSnackbar("Error adding product to order item..", {
               variant: "error",
             });
@@ -172,7 +173,7 @@ export default function CollapsableItem(props) {
         } catch (error) {
             console.log("repsonse.errorrepsosadfnse.error")
             setSuggestAdded(error.isAdded)
-            setError(error.errorMsg)
+            setErrorMsg(error.errorMsg)
           console.log(error);
         }
       };
@@ -289,15 +290,19 @@ export default function CollapsableItem(props) {
                                                         Submit
                                     </LoadingButton>  */}
                                         <Stack direction="row" justifyContent="space-between"  >
+                                             {errorMsg!= "" ? (
                                             <Typography variant='h6' sx={{ m: 2 }}>
                                                 <Label
                                                     color= "error"
                                                     variant="filled"
                                                     sx={{ textTransform: "capitalize", m: 1, fontSize : 16}}
                                                 >
-                                                    {error}
+                                                    {errorMsg}
                                                 </Label>
                                             </Typography>
+                                            ) : (
+                                                <Typography />
+                                            )}
                                             <Button color="primary" variant="contained" sx={{ m: 2, mr: 5 }} onClick={submit} >
                                                 Submit
                                             </Button>
