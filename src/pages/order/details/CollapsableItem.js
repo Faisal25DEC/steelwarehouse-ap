@@ -95,6 +95,7 @@ export default function CollapsableItem(props) {
             const currentItems= selectedItems.filter((item) => item.ID !== id)
             setSelectedItems( currentItems); 
         }
+        console.log(selectedItems)
     }
     /* const getQuantity = (id) => {
        const currentItem= itemQty.find((item)=>{item.id==id})
@@ -290,7 +291,7 @@ export default function CollapsableItem(props) {
                                                         Submit
                                     </LoadingButton>  */}
                                         <Stack direction="row" justifyContent="space-between"  >
-                                             {errorMsg!= "" ? (
+                                             {errorMsg !== "" ? (
                                             <Typography variant='h6' sx={{ m: 2 }}>
                                                 <Label
                                                     color= "error"
