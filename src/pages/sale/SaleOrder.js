@@ -3,25 +3,20 @@ import { useSnackbar } from "notistack";
 import { useEffect, useState } from "react";
 import * as Yup from "yup";
 
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from "react-router-dom";
 // @mui
-import {
-  Box, Button, Card, Container, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, Stack, Switch, Table, TableBody, TableContainer,
-  TablePagination, Link
-} from "@mui/material";
+import { Box, Button, Card, Container, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, Stack, Switch, Table, TableBody, TableContainer, TablePagination, Link } from "@mui/material";
 // @mui
 import { LoadingButton } from "@mui/lab";
 import { useForm } from "react-hook-form";
 import { PATH_SALE } from "../../routes/paths";
-import HeaderBreadcrumbs from '../../components/HeaderBreadcrumbs';
+import HeaderBreadcrumbs from "../../components/HeaderBreadcrumbs";
 
 import { updateSaleOrderList, getSaleOrderList, updateSaleOrderStatus } from "../../redux/slices/saleOrder";
 
 import axios from "../../utils/axios";
 
-import {
-  FormProvider, RHFTextField
-} from "../../components/hook-form";
+import { FormProvider, RHFTextField } from "../../components/hook-form";
 
 import LoadingScreen from "../../components/LoadingScreen";
 import { useDispatch, useSelector } from "../../redux/store";
@@ -35,11 +30,7 @@ import useTabs from "../../hooks/useTabs";
 import Iconify from "../../components/Iconify";
 import Page from "../../components/Page";
 import Scrollbar from "../../components/Scrollbar";
-import {
-  TableEmptyRows,
-  TableHeadCustom,
-  TableNoData
-} from "../../components/table";
+import { TableEmptyRows, TableHeadCustom, TableNoData } from "../../components/table";
 
 import OrderSettingTableRow from "./OrderSettingTableRow";
 
@@ -55,7 +46,6 @@ const TABLE_HEAD = [
   { id: "modifiedBy", label: "Last Modified By", align: "left" },
   { id: "Edit/Delete", label: "Edit/Delete", align: "center" },
 ];
-
 
 // ----------------------------------------------------------------------
 
@@ -100,14 +90,11 @@ export default function SaleOrder() {
     formState: { errors, isSubmitting },
   } = methods;
 
- 
   const [open, setOpen] = useState(false);
   const [openEdit, setOpenEdit] = useState(false);
   // const [dialog, setDialog] = useState(DIALOG_DATA);
   const dispatch = useDispatch();
   const { saleOrderList, isLoading } = useSelector((state) => state.saleOrder);
-
-
 
   useEffect(() => {
     dispatch(getSaleOrderList());
@@ -142,24 +129,18 @@ export default function SaleOrder() {
 
   const denseHeight = dense ? 52 : 72;
 
-  const isNotFound =
-    (!dataFiltered.length && !!filterName) ||
-    (!dataFiltered.length && !!filterRole) ||
-    (!dataFiltered.length && !!filterStatus);
+  const isNotFound = (!dataFiltered.length && !!filterName) || (!dataFiltered.length && !!filterRole) || (!dataFiltered.length && !!filterStatus);
 
   return (
     <>
-      <Page title='Order: List'>
+      <Page title="Order: List">
         <Container maxWidth={themeStretch ? false : "lg"}>
           <HeaderBreadcrumbs
             heading="Order"
-            links={[
-              { name: 'List' }
-            ]}
-
+            links={[{ name: "List" }]}
             action={
-              <Link key='SaleOrder' component={RouterLink} to={PATH_SALE.order.new}>
-                <Button variant="contained" startIcon={<Iconify icon={'eva:plus-fill'} />}>
+              <Link key="SaleOrder" component={RouterLink} to={PATH_SALE.order.new}>
+                <Button variant="contained" startIcon={<Iconify icon={"eva:plus-fill"} />}>
                   New Order
                 </Button>
               </Link>
@@ -173,32 +154,14 @@ export default function SaleOrder() {
                   <LoadingScreen />
                 ) : (
                   <Table size={dense ? "small" : "medium"}>
-                    <TableHeadCustom
-                      order={order}
-                      orderBy={orderBy}
-                      headLabel={TABLE_HEAD}
-                      rowCount={saleOrderList.length}
-                      numSelected={selected.length}
-                      onSort={onSort}
-                    />
+                    <TableHeadCustom order={order} orderBy={orderBy} headLabel={TABLE_HEAD} rowCount={saleOrderList.length} numSelected={selected.length} onSort={onSort} />
 
                     <TableBody>
-                      {dataFiltered
-                        .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                        .map((row) => (
-                          <OrderSettingTableRow
-                            key={row.id}
-                            row={row}
-                            handleDialog={setOpen}
-                            setOpenEdit={setOpenEdit}
-                            handleStatusChange={handleStatusChange}
-                          />
-                        ))}
+                      {dataFiltered.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage).map((row) => (
+                        <OrderSettingTableRow key={row.id} row={row} handleDialog={setOpen} setOpenEdit={setOpenEdit} handleStatusChange={handleStatusChange} />
+                      ))}
 
-                      <TableEmptyRows
-                        height={denseHeight}
-                        emptyRows={emptyRows(page, rowsPerPage, saleOrderList.length)}
-                      />
+                      <TableEmptyRows height={denseHeight} emptyRows={emptyRows(page, rowsPerPage, saleOrderList.length)} />
 
                       <TableNoData isNotFound={isNotFound} />
                     </TableBody>
@@ -208,21 +171,9 @@ export default function SaleOrder() {
             </Scrollbar>
 
             <Box sx={{ position: "relative" }}>
-              <TablePagination
-                rowsPerPageOptions={[25, 50, 100]}
-                component='div'
-                count={dataFiltered.length}
-                rowsPerPage={rowsPerPage}
-                page={page}
-                onPageChange={onChangePage}
-                onRowsPerPageChange={onChangeRowsPerPage}
-              />
+              <TablePagination rowsPerPageOptions={[25, 50, 100]} component="div" count={dataFiltered.length} rowsPerPage={rowsPerPage} page={page} onPageChange={onChangePage} onRowsPerPageChange={onChangeRowsPerPage} />
 
-              <FormControlLabel
-                control={<Switch checked={dense} onChange={onChangeDense} />}
-                label='Dense'
-                sx={{ px: 3, py: 1.5, top: 0, position: { md: "absolute" } }}
-              />
+              <FormControlLabel control={<Switch checked={dense} onChange={onChangeDense} />} label="Dense" sx={{ px: 3, py: 1.5, top: 0, position: { md: "absolute" } }} />
             </Box>
           </Card>
         </Container>
@@ -245,9 +196,7 @@ function applySortFilter({ saleOrderList, comparator, filterName, filterStatus, 
   saleOrderList = stabilizedThis.map((el) => el[0]);
 
   if (filterName) {
-    saleOrderList = saleOrderList.filter(
-      (saleOrder) => saleOrder.name.toLowerCase().indexOf(filterName.toLowerCase()) !== -1
-    );
+    saleOrderList = saleOrderList.filter((saleOrder) => saleOrder.name.toLowerCase().indexOf(filterName.toLowerCase()) !== -1);
   }
 
   if (filterStatus !== "all") {

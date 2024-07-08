@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import { Link as RouterLink, useNavigate } from "react-router-dom";
 import { useSnackbar } from "notistack";
 // @mui
+
 import {
   Box,
   Tab,
@@ -12,7 +13,7 @@ import {
   Card,
   Table,
   Switch,
-Button,
+  Button,
   Tooltip,
   Divider,
   TableBody,
@@ -48,7 +49,10 @@ import {
 
 import LoadingScreen from "../../components/LoadingScreen";
 import { useDispatch, useSelector } from "../../redux/store";
-import { getCoilGradeList, updateCoilGradeStatus } from "../../redux/slices/coil";
+import {
+  getCoilGradeList,
+  updateCoilGradeStatus,
+} from "../../redux/slices/coil";
 // routes
 import { PATH_COIL } from "../../routes/paths";
 // hooks
@@ -142,7 +146,10 @@ export default function GradeList() {
     try {
       data.name = data.subName;
       delete data.subName;
-      const response = await axios.post("product/grade/subgrade", data);
+      const response = await axios.post(
+        "http://139.59.44.201:8080/api/product/grade/subgrade",
+        data
+      );
       if (response.status === 201) {
         enqueueSnackbar("Sub-Grade added successfully!");
         handleClose();
@@ -161,7 +168,10 @@ export default function GradeList() {
 
   const onSubmit = async (data) => {
     try {
-      const response = await axios.post("product/grade", data);
+      const response = await axios.post(
+        "http://139.59.44.201:8080/api/product/grade",
+        data
+      );
       if (response.status === 201) {
         enqueueSnackbar("Grade added successfully!");
         handleClose();
@@ -203,7 +213,8 @@ export default function GradeList() {
 
   const [filterRole, setFilterRole] = useState("all");
 
-  const { currentTab: filterStatus, onChangeTab: onChangeFilterStatus } = useTabs("all");
+  const { currentTab: filterStatus, onChangeTab: onChangeFilterStatus } =
+    useTabs("all");
 
   const dataFiltered = applySortFilter({
     gradeList,
@@ -222,10 +233,10 @@ export default function GradeList() {
 
   return (
     <>
-      <Page title='Grade: List'>
+      <Page title="Grade: List">
         <Container maxWidth={themeStretch ? false : "lg"}>
           <Button
-            variant='contained'
+            variant="contained"
             onClick={() => {
               setOpen(true);
             }}
@@ -236,7 +247,7 @@ export default function GradeList() {
           </Button>
 
           <Button
-            variant='contained'
+            variant="contained"
             onClick={() => {
               setOpenSub(true);
             }}
@@ -264,7 +275,10 @@ export default function GradeList() {
 
                     <TableBody>
                       {dataFiltered
-                        .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                        .slice(
+                          page * rowsPerPage,
+                          page * rowsPerPage + rowsPerPage
+                        )
                         .map((row) => (
                           <CollapsibleTableRow
                             key={row.id}
@@ -275,7 +289,11 @@ export default function GradeList() {
 
                       <TableEmptyRows
                         height={denseHeight}
-                        emptyRows={emptyRows(page, rowsPerPage, gradeList.length)}
+                        emptyRows={emptyRows(
+                          page,
+                          rowsPerPage,
+                          gradeList.length
+                        )}
                       />
 
                       <TableNoData isNotFound={isNotFound} />
@@ -288,7 +306,7 @@ export default function GradeList() {
             <Box sx={{ position: "relative" }}>
               <TablePagination
                 rowsPerPageOptions={[25, 50, 100]}
-                component='div'
+                component="div"
                 count={dataFiltered.length}
                 rowsPerPage={rowsPerPage}
                 page={page}
@@ -298,7 +316,7 @@ export default function GradeList() {
 
               <FormControlLabel
                 control={<Switch checked={dense} onChange={onChangeDense} />}
-                label='Dense'
+                label="Dense"
                 sx={{ px: 3, py: 1.5, top: 0, position: { md: "absolute" } }}
               />
             </Box>
@@ -311,15 +329,24 @@ export default function GradeList() {
         <DialogContent>
           <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
             <Stack spacing={3} sx={{ mt: 3 }}>
-              <RHFTextField name='name' label='Enter Grade Name *' />
+              <RHFTextField name="name" label="Enter Grade Name *" />
 
-              <RHFTextField name='description' multiline rows={4} label='Enter Grade Description' />
+              <RHFTextField
+                name="description"
+                multiline
+                rows={4}
+                label="Enter Grade Description"
+              />
             </Stack>
             <DialogActions>
-              <Button onClick={handleClose} color='inherit'>
+              <Button onClick={handleClose} color="inherit">
                 Cancel
               </Button>
-              <LoadingButton type='submit' variant='contained' loading={isSubmitting}>
+              <LoadingButton
+                type="submit"
+                variant="contained"
+                loading={isSubmitting}
+              >
                 Save Grade
               </LoadingButton>
             </DialogActions>
@@ -330,9 +357,12 @@ export default function GradeList() {
       <Dialog open={openSub} onClose={handleClose} fullWidth={100}>
         <DialogTitle>Add Sub-Grade</DialogTitle>
         <DialogContent>
-          <FormProvider methods={subMethods} onSubmit={handleSubmit2(onSubmit2)}>
+          <FormProvider
+            methods={subMethods}
+            onSubmit={handleSubmit2(onSubmit2)}
+          >
             <Stack spacing={3} sx={{ mt: 3 }}>
-              <RHFSelect name='gradeID' label='Select Grade *'>
+              <RHFSelect name="gradeID" label="Select Grade *">
                 <option />
 
                 {gradeList.map((option) => (
@@ -342,14 +372,23 @@ export default function GradeList() {
                 ))}
               </RHFSelect>
 
-              <RHFTextField name='subName' label='Enter Sub Grade Name *' />
-              <RHFTextField name='description' multiline rows={4} label='Enter Grade Description' />
+              <RHFTextField name="subName" label="Enter Sub Grade Name *" />
+              <RHFTextField
+                name="description"
+                multiline
+                rows={4}
+                label="Enter Grade Description"
+              />
             </Stack>
             <DialogActions>
-              <Button onClick={handleClose} color='inherit'>
+              <Button onClick={handleClose} color="inherit">
                 Cancel
               </Button>
-              <LoadingButton type='submit' variant='contained' loading={isSubmitting2}>
+              <LoadingButton
+                type="submit"
+                variant="contained"
+                loading={isSubmitting2}
+              >
                 Save Sub - Grade
               </LoadingButton>
             </DialogActions>
@@ -362,7 +401,13 @@ export default function GradeList() {
 
 // ----------------------------------------------------------------------
 
-function applySortFilter({ gradeList, comparator, filterName, filterStatus, filterRole }) {
+function applySortFilter({
+  gradeList,
+  comparator,
+  filterName,
+  filterStatus,
+  filterRole,
+}) {
   const stabilizedThis = gradeList.map((el, index) => [el, index]);
 
   stabilizedThis.sort((a, b) => {
@@ -375,7 +420,8 @@ function applySortFilter({ gradeList, comparator, filterName, filterStatus, filt
 
   if (filterName) {
     gradeList = gradeList.filter(
-      (grade) => grade.name.toLowerCase().indexOf(filterName.toLowerCase()) !== -1
+      (grade) =>
+        grade.name.toLowerCase().indexOf(filterName.toLowerCase()) !== -1
     );
   }
 

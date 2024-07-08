@@ -14,7 +14,7 @@ const initialState = {
   gradeList: [],
   coilDetails: {},
   coilNumberList: [],
-  machineList: []
+  machineList: [],
 };
 
 const slice = createSlice({
@@ -62,7 +62,7 @@ const slice = createSlice({
     getCoilNoListSuccess(state, action) {
       state.isLoading = false;
       state.coilNumberList = action.payload;
-    }
+    },
   },
 });
 
@@ -87,7 +87,7 @@ export function getCoilGradeList() {
   return async () => {
     dispatch(slice.actions.startLoading());
     try {
-      const response = await axios.get("product/grade");
+      const response = await axios.get("/product/grade");
       dispatch(slice.actions.getCoilGradeListSuccess(response.data));
     } catch (error) {
       dispatch(slice.actions.hasError(error));
@@ -121,14 +121,17 @@ export function getCoilNoList() {
 
 export async function downloadCoilPDF(coilID, coilNumber) {
   try {
-    axios.get(`product/${coilID}/downloadPDF`, { responseType: "blob" }).then((response) => {
-      const url = window.URL.createObjectURL(new Blob([response.data]));
-      const link = document.createElement("a");
-      link.href = url;
-      link.setAttribute("download", `${coilNumber}.pdf`);
-      document.body.appendChild(link);
-      link.click();
-    });
+    axios
+      .get(`product/${coilID}/downloadPDF`, { responseType: "blob" })
+      .then((response) => {
+        const url = window.URL.createObjectURL(new Blob([response.data]));
+        const link = document.createElement("a");
+        link.href = url;
+        link.setAttribute("download", `${coilNumber}.pdf`);
+        document.body.appendChild(link);
+        link.click();
+        document.removeChild(link);
+      });
   } catch (error) {
     console.log(error);
   }
@@ -154,7 +157,7 @@ export function getCoilItemList() {
   return async () => {
     dispatch(slice.actions.startLoading());
     try {
-      const response = await axios.get("product/type"); 
+      const response = await axios.get("/product/type");
       dispatch(slice.actions.getCoilItemListSuccess(response.data));
     } catch (error) {
       dispatch(slice.actions.hasError(error));
@@ -231,7 +234,7 @@ export async function updateCoilMakeStatus(makeID, status) {
   }
 }
 
-export function  getCoilList() {
+export function getCoilList() {
   return async () => {
     dispatch(slice.actions.startLoading());
     try {
@@ -245,18 +248,21 @@ export function  getCoilList() {
 
 export async function orderVerified(data) {
   try {
-    const { id, orderStatus }= data
-    const response = await axios.put(`order/${id}`, {status:orderStatus});
+    const { id, orderStatus } = data;
+    const response = await axios.put(`order/${id}`, { status: orderStatus });
     return response.data.orderVerified;
   } catch (error) {
     dispatch(slice.actions.hasError(error));
   }
 }
-export async function  addEmployeeMachineList(data) {
+export async function addEmployeeMachineList(data) {
   try {
-    const {employeeID , machineID , orderId }= data
-    const response = await axios.put(`order/${orderId}/mapEmployeeMachine`, {employeeID , machineID });
-    console.log(response)
+    const { employeeID, machineID, orderId } = data;
+    const response = await axios.put(`order/${orderId}/mapEmployeeMachine`, {
+      employeeID,
+      machineID,
+    });
+    console.log(response);
     return response.data;
   } catch (error) {
     dispatch(slice.actions.hasError(error));

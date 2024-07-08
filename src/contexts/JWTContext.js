@@ -1,9 +1,9 @@
-import PropTypes from 'prop-types';
-import { createContext, useEffect, useReducer } from 'react';
-import { createNull } from 'typescript';
+import PropTypes from "prop-types";
+import { createContext, useEffect, useReducer } from "react";
+import { createNull } from "typescript";
 // utils
-import axios from '../utils/axios';
-import { isValidToken, setSession } from '../utils/jwt';
+import axios from "../utils/axios";
+import { isValidToken, setSession } from "../utils/jwt";
 
 // ----------------------------------------------------------------------
 
@@ -11,7 +11,7 @@ const initialState = {
   isAuthenticated: false,
   isInitialized: false,
   ID: createNull,
-  empID: createNull
+  empID: createNull,
 };
 
 const handlers = {
@@ -22,7 +22,7 @@ const handlers = {
       isAuthenticated,
       isInitialized: true,
       ID,
-      empID
+      empID,
     };
   },
   LOGIN: (state, action) => {
@@ -32,22 +32,23 @@ const handlers = {
       ...state,
       isAuthenticated: true,
       ID,
-      empID
+      empID,
     };
   },
   LOGOUT: (state) => ({
     ...state,
     isAuthenticated: false,
     ID: null,
-    empID: null
-  })
+    empID: null,
+  }),
 };
 
-const reducer = (state, action) => (handlers[action.type] ? handlers[action.type](state, action) : state);
+const reducer = (state, action) =>
+  handlers[action.type] ? handlers[action.type](state, action) : state;
 
 const AuthContext = createContext({
   ...initialState,
-  method: 'jwt',
+  method: "jwt",
   login: () => Promise.resolve(),
   logout: () => Promise.resolve(),
   register: () => Promise.resolve(),
@@ -65,25 +66,25 @@ function AuthProvider({ children }) {
   useEffect(() => {
     const initialize = async () => {
       try {
-        const accessToken = localStorage.getItem('accessToken');
+        const accessToken = localStorage.getItem("accessToken");
 
         if (accessToken && isValidToken(accessToken)) {
           setSession(accessToken);
 
-           const { ID } = localStorage.getItem('ID');
-           const { empID } = localStorage.getItem('empID');
+          const { ID } = localStorage.getItem("ID");
+          const { empID } = localStorage.getItem("empID");
 
           dispatch({
-            type: 'INITIALIZE',
+            type: "INITIALIZE",
             payload: {
               isAuthenticated: true,
               empID,
-              ID
+              ID,
             },
           });
         } else {
           dispatch({
-            type: 'INITIALIZE',
+            type: "INITIALIZE",
             payload: {
               isAuthenticated: false,
               user: null,
@@ -93,7 +94,7 @@ function AuthProvider({ children }) {
       } catch (err) {
         console.error(err);
         dispatch({
-          type: 'INITIALIZE',
+          type: "INITIALIZE",
           payload: {
             isAuthenticated: false,
             user: null,
@@ -106,20 +107,23 @@ function AuthProvider({ children }) {
   }, []);
 
   const login = async (mobileNo, password) => {
-    const response = await axios.post('/auth/signin', {
-      mobileNo,
-      password,
-    });
+    const response = await axios.post(
+      "http://139.59.44.201:8080/api/auth/signin",
+      {
+        mobileNo,
+        password,
+      }
+    );
     const { jwt, ID, empID } = response.data;
     setSession(jwt);
-    localStorage.setItem('ID', ID);
+    localStorage.setItem("ID", ID);
 
-    localStorage.setItem('empID', empID);
+    localStorage.setItem("empID", empID);
     dispatch({
-      type: 'LOGIN',
+      type: "LOGIN",
       payload: {
         ID,
-        empID
+        empID,
       },
     });
   };
@@ -147,15 +151,15 @@ function AuthProvider({ children }) {
 
   const logout = async () => {
     setSession(null);
-    
-    dispatch({ type: 'LOGOUT' });
+
+    dispatch({ type: "LOGOUT" });
   };
 
   return (
     <AuthContext.Provider
       value={{
         ...state,
-        method: 'jwt',
+        method: "jwt",
         login,
         logout,
         // register,

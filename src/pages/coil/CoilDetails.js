@@ -1,75 +1,86 @@
-import { sentenceCase } from 'change-case';
-import { useParams } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { sentenceCase } from "change-case";
+import { useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
 // @mui
-import { alpha, styled, useTheme } from '@mui/material/styles';
-import { Box, Tab, Card, Grid, Divider, Container, Typography, Stack } from '@mui/material';
-import { Icon } from '@iconify/react';
-import { TabContext, TabList, TabPanel } from '@mui/lab';
-import { HOST_API } from '../../config';
+import { alpha, styled, useTheme } from "@mui/material/styles";
+import {
+  Box,
+  Tab,
+  Card,
+  Grid,
+  Divider,
+  Container,
+  Typography,
+  Stack,
+} from "@mui/material";
+import { Icon } from "@iconify/react";
+import { TabContext, TabList, TabPanel } from "@mui/lab";
+import { HOST_API } from "../../config";
 // redux
 
-import { getCoilDetails, downloadCoilPDF } from '../../redux/slices/coil';
-import { useDispatch, useSelector } from '../../redux/store';
+import { getCoilDetails, downloadCoilPDF } from "../../redux/slices/coil";
+import { useDispatch, useSelector } from "../../redux/store";
 // routes
-import { PATH_COIL, PATH_DASHBOARD } from '../../routes/paths';
+import { PATH_COIL, PATH_DASHBOARD } from "../../routes/paths";
 // hooks
-import useSettings from '../../hooks/useSettings';
+import useSettings from "../../hooks/useSettings";
 // components
-import Page from '../../components/Page';
+import Page from "../../components/Page";
 
-import Markdown from '../../components/Markdown';
-import { SkeletonProduct } from '../../components/skeleton';
-import HeaderBreadcrumbs from '../../components/HeaderBreadcrumbs';
+import Markdown from "../../components/Markdown";
+import { SkeletonProduct } from "../../components/skeleton";
+import HeaderBreadcrumbs from "../../components/HeaderBreadcrumbs";
 // sections
 import {
   ProductDetailsSummary,
   ProductDetailsReview,
   ProductDetailsCarousel,
-} from '../../sections/@dashboard/e-commerce/product-details';
-
-
-
-
+} from "../../sections/@dashboard/e-commerce/product-details";
 
 // ----------------------------------------------------------------------
 
 export default function CoilDetails() {
   const theme = useTheme();
   const { themeStretch } = useSettings();
-  const acToken = localStorage.getItem('accessToken');
+  const acToken = localStorage.getItem("accessToken");
   const dispatch = useDispatch();
 
-  const { id = '' } = useParams();
+  const { id = "" } = useParams();
   const coilImages = {
-    images: [`${HOST_API}${id}/QR.png`,
-    `${HOST_API}${id}/invoice.png`,
-    `${HOST_API}${id}/vehicle.png`,
-    `${HOST_API}${id}/testCer.png`
-
+    images: [
+      // "https://cdn.pixabay.com/photo/2014/06/03/19/38/board-361516_640.jpg",
+      // "https://cdn.pixabay.com/photo/2014/06/03/19/38/board-361516_640.jpg",
+      // "https://cdn.pixabay.com/photo/2014/06/03/19/38/board-361516_640.jpg",
+      `${HOST_API}${id}/QR.png`,
+      `${HOST_API}${id}/invoice.png`,
+      `${HOST_API}${id}/vehicle.png`,
+      `${HOST_API}${id}/testCer.png`,
     ],
-    accessToken: acToken
-  }
-
+    accessToken: acToken,
+  };
 
   const { coilDetails, isLoading, error } = useSelector((state) => state.coil);
+  // const coilDetails = {};
+  // const isLoading = false;
+  // const error = undefined;
+
   useEffect(() => {
     dispatch(getCoilDetails(id));
   }, [dispatch, id]);
-  
-  const downloadPDF = ()=>{
+
+  const downloadPDF = () => {
     downloadCoilPDF(id, coilDetails.coilNumber);
-  }
+  };
   return (
     <Page title="Coil: Coil Details">
-      <Container maxWidth={themeStretch ? false : 'lg'}>
+      <Container maxWidth={themeStretch ? false : "lg"}>
         <HeaderBreadcrumbs
           heading="Coil Details"
           links={[
-            { name: 'List', href: PATH_COIL.list },
+            { name: "List", href: PATH_COIL.list },
             {
-              name: 'Details'
-            }
+              name: "Details",
+            },
           ]}
         />
         {!isLoading && (
@@ -78,324 +89,479 @@ export default function CoilDetails() {
               <Grid container>
                 <Grid item xs={12} md={5} lg={6}>
                   <ProductDetailsCarousel product={coilImages} />
-                  <Grid key={1} container xs={12} md={12}>
-                    <Grid item xs={6} md={6}>
-                      <Card sx={{ display: 'flex', alignItems: 'center', m: 1, p: 2, backgroundColor: theme.palette.primary.light }}>
-                        <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 1, alignItems: 'center' }}>
-                          <Typography variant="subtitle2" noWrap sx={{ color: 'black', textAlign: 'center' }}>
-                            {coilDetails.ys}
-                          </Typography>
-                          <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 1, alignItems: 'center' }}>
-                            <Typography variant="body2" sx={{ color: 'black', textAlign: 'center' }} noWrap>
-                              YS
-                            </Typography>
-                          </Box>
-                        </Box>
-                      </Card>
-                    </Grid>
-                    <Grid item xs={6} md={6}>
-                      <Card sx={{ display: 'flex', alignItems: 'center', m: 1, p: 2, backgroundColor: theme.palette.primary.light }}>
-                        <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 1, alignItems: 'center' }}>
-                          <Typography variant="subtitle2" noWrap sx={{ color: 'black', textAlign: 'center' }}>
-                            {coilDetails.uts}
-                          </Typography>
-                          <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 1, alignItems: 'center' }}>
-                            <Typography variant="body2" sx={{ color: 'black', textAlign: 'center' }} noWrap>
-                              UTS
-                            </Typography>
-                          </Box>
-                        </Box>
-                      </Card>
-                    </Grid>
-                    <Grid item xs={6} md={6}>
-                      <Card sx={{ display: 'flex', alignItems: 'center', m: 1, mt:2, p: 2, backgroundColor: theme.palette.primary.light }}>
-                        <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 1, alignItems: 'center' }}>
-                          <Typography variant="subtitle2" noWrap sx={{ color: 'black', textAlign: 'center' }}>
-                            {coilDetails.company}
-                          </Typography>
-                          <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 1, alignItems: 'center' }}>
-                            <Typography variant="body2" sx={{ color: 'black', textAlign: 'center' }} noWrap>
-                              Company
-                            </Typography>
-                          </Box>
-                        </Box>
-                      </Card>
-                    </Grid>
-                    <Grid item xs={6} md={6}>
-                      <Card sx={{ display: 'flex', alignItems: 'center', m: 1, mt:2, p: 2, backgroundColor: theme.palette.primary.light }}>
-                        <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 1, alignItems: 'center' }}>
-                          <Typography variant="subtitle2" noWrap sx={{ color: 'black', textAlign: 'center' }}>
-                            {coilDetails.purpose}
-                          </Typography>
-                          <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 1, alignItems: 'center' }}>
-                            <Typography variant="body2" sx={{ color: 'black', textAlign: 'center' }} noWrap>
-                              Coil Purpose
-                            </Typography>
-                          </Box>
-                        </Box>
-                      </Card>
-                    </Grid>
-                  </Grid>
-
-
-
                 </Grid>
                 <Grid item xs={12} md={7} lg={6}>
-                  <Grid container spacing={2} sx={{ p: 2 }}>
-                  <Grid key={1} item xs={12} md={6}>
-                      <Card sx={{  alignItems: 'center', p: 2, backgroundColor: theme.palette.primary.light, cursor:"pointer" }} onClick={downloadPDF}>
-                        <Stack justifyContent="space-around"
-  alignItems="center" >
-                        <Icon icon="carbon:generate-pdf" fontSize={25} />
-                      <Typography variant="body2" noWrap sx={{ color: 'black', textAlign: 'center' }}>
-                      Download Coil PDF
-                          </Typography>
-                    
-                    </Stack>
-                      </Card>
-                    </Grid>
-                    <Grid key={1} item xs={12} md={6}>
-                      <Card sx={{ display: 'flex', alignItems: 'center', p: 2, backgroundColor: theme.palette.primary.light }}>
-                        <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 1, alignItems: 'center' }}>
-                          <Typography variant="subtitle2" noWrap sx={{ color: 'black', textAlign: 'center' }}>
-                            {coilDetails.coilNumber}
-                          </Typography>
-                          <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 1, alignItems: 'center' }}>
-                            <Typography variant="body2" sx={{ color: 'black', textAlign: 'center' }} noWrap>
-                              Coil Number
-                            </Typography>
-                          </Box>
-                        </Box>
-                      </Card>
-                    </Grid>
+                  <Card
+                    sx={{
+                      alignItems: "center",
+                      p: 2,
+                      m: 1,
+                      backgroundColor: theme.palette.primary.common,
+                    }}>
+                    <Typography fontSize={18} fontWeight={"bold"}>
+                      Information
+                    </Typography>
 
-                   
-                  </Grid>
+                    <Box mt={2} container xs={12} md={12}>
+                      <Box
+                        mt={1}
+                        display="flex"
+                        sx={{
+                          flexGrow: 1,
+                          minWidth: 0,
+                          pl: 1,
+                          pr: 1,
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                        }}>
+                        <Typography
+                          variant="body2"
+                          sx={{ color: "black", textAlign: "center" }}
+                          noWrap>
+                          Coil Number
+                        </Typography>
+                        <Typography
+                          variant="subtitle2"
+                          noWrap
+                          sx={{ color: "black", textAlign: "center" }}>
+                          {coilDetails.coilNumber ||
+                            "12333333333333333312313131313131313"}
+                        </Typography>
+                      </Box>
+                      <Box
+                        mt={1}
+                        display="flex"
+                        sx={{
+                          flexGrow: 1,
+                          minWidth: 0,
+                          pl: 1,
+                          pr: 1,
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                        }}>
+                        <Typography
+                          variant="body2"
+                          sx={{ color: "black", textAlign: "center" }}
+                          noWrap>
+                          Party
+                        </Typography>
+                        <Typography
+                          variant="subtitle2"
+                          noWrap
+                          sx={{ color: "black", textAlign: "center" }}>
+                          Durga Steel Industries
+                        </Typography>
+                      </Box>
 
+                      <Box
+                        mt={1}
+                        display="flex"
+                        sx={{
+                          flexGrow: 1,
+                          minWidth: 0,
+                          pl: 1,
+                          pr: 1,
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                        }}>
+                        <Typography
+                          variant="body2"
+                          sx={{ color: "black", textAlign: "center" }}
+                          noWrap>
+                          YS
+                        </Typography>
+                        <Typography
+                          variant="subtitle2"
+                          noWrap
+                          sx={{ color: "black", textAlign: "center" }}>
+                          {coilDetails.ys || 0}
+                        </Typography>
+                      </Box>
+                      <Box
+                        mt={1}
+                        display="flex"
+                        sx={{
+                          flexGrow: 1,
+                          minWidth: 0,
+                          pl: 1,
+                          pr: 1,
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                        }}>
+                        <Typography
+                          variant="body2"
+                          sx={{ color: "black", textAlign: "center" }}
+                          noWrap>
+                          UTS
+                        </Typography>
+                        <Typography
+                          variant="subtitle2"
+                          noWrap
+                          sx={{ color: "black", textAlign: "center" }}>
+                          {coilDetails.uts || 0}
+                        </Typography>
+                      </Box>
 
-                  <Grid container spacing={3} sx={{ p: 2 }}>
-                    <Grid key={1} item xs={12} md={6}>
-                      <Card sx={{ display: 'flex', alignItems: 'center', p: 3, backgroundColor: theme.palette.primary.light }}>
-                        <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 1, alignItems: 'center' }}>
-                          <Typography variant="subtitle2" noWrap sx={{ color: 'black', textAlign: 'center' }}>
-                           Durga Steel Industries
-                          </Typography>
-                          <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 1, alignItems: 'center' }}>
-                            <Typography variant="body2" sx={{ color: 'black', textAlign: 'center' }} noWrap>
-                              Party
-                            </Typography>
-                          </Box>
-                        </Box>
-                      </Card>
-                    </Grid>
+                      <Box
+                        mt={1}
+                        display="flex"
+                        sx={{
+                          flexGrow: 1,
+                          minWidth: 0,
+                          pl: 1,
+                          pr: 1,
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                        }}>
+                        <Typography
+                          variant="body2"
+                          sx={{ color: "black", textAlign: "center" }}
+                          noWrap>
+                          Make
+                        </Typography>
+                        <Typography
+                          variant="subtitle2"
+                          noWrap
+                          sx={{ color: "black", textAlign: "center" }}>
+                          {coilDetails.make || "what is make"}
+                        </Typography>
+                      </Box>
+                      <Box
+                        mt={1}
+                        display="flex"
+                        sx={{
+                          flexGrow: 1,
+                          minWidth: 0,
+                          pl: 1,
+                          pr: 1,
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                        }}>
+                        <Typography
+                          variant="body2"
+                          sx={{ color: "black", textAlign: "center" }}
+                          noWrap>
+                          Item
+                        </Typography>
+                        <Typography
+                          variant="subtitle2"
+                          noWrap
+                          sx={{ color: "black", textAlign: "center" }}>
+                          {coilDetails.type}
+                        </Typography>
+                      </Box>
+                      <Box
+                        mt={1}
+                        display="flex"
+                        sx={{
+                          flexGrow: 1,
+                          minWidth: 0,
+                          pl: 1,
+                          pr: 1,
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                        }}>
+                        <Typography
+                          variant="body2"
+                          sx={{ color: "black", textAlign: "center" }}
+                          noWrap>
+                          Grade
+                        </Typography>
+                        <Typography
+                          variant="subtitle2"
+                          noWrap
+                          sx={{ color: "black", textAlign: "center" }}>
+                          {coilDetails.grade}
+                        </Typography>
+                      </Box>
+                      <Box
+                        mt={1}
+                        display="flex"
+                        sx={{
+                          flexGrow: 1,
+                          minWidth: 0,
+                          pl: 1,
+                          pr: 1,
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                        }}>
+                        <Typography
+                          variant="body2"
+                          sx={{ color: "black", textAlign: "center" }}
+                          noWrap>
+                          Sub Grade
+                        </Typography>
+                        <Typography
+                          variant="subtitle2"
+                          noWrap
+                          sx={{ color: "black", textAlign: "center" }}>
+                          {coilDetails.subGrade ? coilDetails.subGrade : "--"}
+                        </Typography>
+                      </Box>
+                    </Box>
+                  </Card>
 
-                    <Grid key={1} item xs={12} md={6}>
-                      <Card sx={{ display: 'flex', alignItems: 'center', p: 3, backgroundColor: theme.palette.primary.light }}>
-                        <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 2, alignItems: 'center' }}>
-                          <Typography variant="subtitle2" noWrap sx={{ color: 'black', textAlign: 'center' }}>
-                            {coilDetails.grossWeight} KG
-                          </Typography>
-                          <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 1, alignItems: 'center' }}>
-                            <Typography variant="body2" sx={{ color: 'black', textAlign: 'center' }} noWrap>
-                              Gross Weight
-                            </Typography>
-                          </Box>
-                        </Box>
-                      </Card>
-                    </Grid>
+                  <Card
+                    sx={{
+                      height: "100%",
+                      alignItems: "center",
+                      p: 2,
+                      m: 1,
+                      backgroundColor: theme.palette.primary.common,
+                    }}>
+                    <Typography fontSize={18} fontWeight={"bold"}>
+                      Dimension
+                    </Typography>
 
-                  </Grid>
-                  <Grid container spacing={2} sx={{ p: 2 }}>
-                    <Grid item xs={12} md={12}>
-                      <Card sx={{ p: 3, backgroundColor: theme.palette.primary.main }}>
-                        <Stack direction="column" spacing={1} >
+                    <Box mt={2} container xs={12} md={12}>
+                      <Box
+                        mt={1}
+                        display="flex"
+                        sx={{
+                          flexGrow: 1,
+                          minWidth: 0,
+                          pl: 1,
+                          pr: 1,
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                        }}>
+                        <Typography
+                          variant="body2"
+                          sx={{ color: "black", textAlign: "center" }}
+                          noWrap>
+                          Thickness
+                        </Typography>
+                        <Typography
+                          variant="subtitle2"
+                          noWrap
+                          sx={{ color: "black", textAlign: "center" }}>
+                          {coilDetails.thick || 0} mm
+                        </Typography>
+                      </Box>
+                      <Box
+                        mt={1}
+                        display="flex"
+                        sx={{
+                          flexGrow: 1,
+                          minWidth: 0,
+                          pl: 1,
+                          pr: 1,
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                        }}>
+                        <Typography
+                          variant="body2"
+                          sx={{ color: "black", textAlign: "center" }}
+                          noWrap>
+                          Width
+                        </Typography>
+                        <Typography
+                          variant="subtitle2"
+                          noWrap
+                          sx={{ color: "black", textAlign: "center" }}>
+                          {coilDetails.width || 0} mm
+                        </Typography>
+                      </Box>
 
-                          <Stack direction="row"
-                            justifyContent="space-around"
-                          >
-                            <Typography variant="body2" sx={{ color: 'white' }} noWrap>
-                              Current Weight
-                            </Typography>
+                      <Box
+                        mt={1}
+                        display="flex"
+                        sx={{
+                          flexGrow: 1,
+                          minWidth: 0,
+                          pl: 1,
+                          pr: 1,
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                        }}>
+                        <Typography
+                          variant="body2"
+                          sx={{ color: "black", textAlign: "center" }}
+                          noWrap>
+                          Gross Weight
+                        </Typography>
+                        <Typography
+                          variant="subtitle2"
+                          noWrap
+                          sx={{ color: "black", textAlign: "center" }}>
+                          {coilDetails.grossWeight} KG
+                        </Typography>
+                      </Box>
+                      <Box
+                        mt={1}
+                        display="flex"
+                        sx={{
+                          flexGrow: 1,
+                          minWidth: 0,
+                          pl: 1,
+                          pr: 1,
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                        }}>
+                        <Typography
+                          variant="body2"
+                          sx={{ color: "black", textAlign: "center" }}
+                          noWrap>
+                          Current Weight
+                        </Typography>
+                        <Typography
+                          variant="subtitle2"
+                          noWrap
+                          sx={{ color: "black", textAlign: "center" }}>
+                          <b>{coilDetails.currentWeight} KG</b>
+                        </Typography>
+                      </Box>
+                      <Box
+                        mt={1}
+                        display="flex"
+                        sx={{
+                          flexGrow: 1,
+                          minWidth: 0,
+                          pl: 1,
+                          pr: 1,
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                        }}>
+                        <Typography
+                          variant="body2"
+                          sx={{ color: "black", textAlign: "center" }}
+                          noWrap>
+                          Net Weight
+                        </Typography>
 
-
-                            <Typography variant="body2" sx={{ color: 'white' }} noWrap>
-                              <b>
-                                {coilDetails.currentWeight} KG
-                              </b>
-                            </Typography>
-
-                          </Stack>
-                        </Stack>
-                      </Card>
-                    </Grid>
-                  </Grid>
-
-                  <Grid container spacing={2} sx={{ p: 2 }}>
-                    <Grid item xs={12} md={12}>
-                      <Card sx={{ p: 3, backgroundColor: theme.palette.primary.main }}>
-                        <Stack direction="column" spacing={1} >
-
-                          <Stack direction="row"
-                            justifyContent="space-around"
-                          >
-                            <Typography variant="body2" sx={{ color: 'white' }} noWrap>
-                              Net Weight
-                            </Typography>
-
-
-                            <Typography variant="body2" sx={{ color: 'white' }} noWrap>
-                              <b>
-                                {coilDetails.netWeight} KG
-                              </b>
-                            </Typography>
-
-                          </Stack>
-                        </Stack>
-                      </Card>
-                    </Grid>
-                  </Grid>
-
-
-
-                  <Grid container spacing={2} sx={{ p: 2 }}>
-                    <Grid key={1} item xs={12} md={6}>
-                      <Card sx={{ display: 'flex', alignItems: 'center', p: 2, backgroundColor: theme.palette.primary.light }}>
-                        <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 1, alignItems: 'center' }}>
-                          <Typography variant="subtitle2" noWrap sx={{ color: 'black', textAlign: 'center' }}>
-                            {coilDetails.thick}
-                          </Typography>
-                          <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 1, alignItems: 'center' }}>
-                            <Typography variant="body2" sx={{ color: 'black', textAlign: 'center' }} noWrap>
-                              Thick in mm
-                            </Typography>
-                          </Box>
-                        </Box>
-                      </Card>
-                    </Grid>
-
-                    <Grid key={1} item xs={12} md={6}>
-                      <Card sx={{ display: 'flex', alignItems: 'center', p: 2, backgroundColor: theme.palette.primary.light }}>
-                        <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 2, alignItems: 'center' }}>
-                          <Typography variant="subtitle2" noWrap sx={{ color: 'black', textAlign: 'center' }}>
-                            {coilDetails.width}
-                          </Typography>
-                          <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 1, alignItems: 'center' }}>
-                            <Typography variant="body2" sx={{ color: 'black', textAlign: 'center' }} noWrap>
-                              Width in mm
-                            </Typography>
-                          </Box>
-                        </Box>
-                      </Card>
-                    </Grid>
-
-                  </Grid>
-
-
-                  <Grid container spacing={3} sx={{ p: 2 }}>
-                    <Grid key={1} item xs={12} md={6}>
-                      <Card sx={{ display: 'flex', alignItems: 'center', p: 2, backgroundColor: theme.palette.primary.light }}>
-                        <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 1, alignItems: 'center' }}>
-                          <Typography variant="subtitle2" noWrap sx={{ color: 'black', textAlign: 'center' }}>
-                            {coilDetails.make}
-                          </Typography>
-                          <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 1, alignItems: 'center' }}>
-                            <Typography variant="body2" sx={{ color: 'black', textAlign: 'center' }} noWrap>
-                              Make
-                            </Typography>
-                          </Box>
-                        </Box>
-                      </Card>
-                    </Grid>
-
-                    <Grid key={1} item xs={12} md={6}>
-                      <Card sx={{ display: 'flex', alignItems: 'center', p: 2, backgroundColor: theme.palette.primary.light }}>
-                        <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 2, alignItems: 'center' }}>
-                          <Typography variant="subtitle2" noWrap sx={{ color: 'black', textAlign: 'center' }}>
-                            {coilDetails.type}
-                          </Typography>
-                          <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 1, alignItems: 'center' }}>
-                            <Typography variant="body2" sx={{ color: 'black', textAlign: 'center' }} noWrap>
-                              Item
-                            </Typography>
-                          </Box>
-                        </Box>
-                      </Card>
-                    </Grid>
-
-                  </Grid>
-
-                  <Grid container spacing={3} sx={{ p: 2 }}>
-                    <Grid key={1} item xs={12} md={6}>
-                      <Card sx={{ display: 'flex', alignItems: 'center', p: 2, backgroundColor: theme.palette.primary.light }}>
-                        <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 1, alignItems: 'center' }}>
-                          <Typography variant="subtitle2" noWrap sx={{ color: 'black', textAlign: 'center' }}>
-                            {coilDetails.grade}
-                          </Typography>
-                          <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 1, alignItems: 'center' }}>
-                            <Typography variant="body2" sx={{ color: 'black', textAlign: 'center' }} noWrap>
-                              Grade
-                            </Typography>
-                          </Box>
-                        </Box>
-                      </Card>
-                    </Grid>
-
-                    <Grid key={1} item xs={12} md={6}>
-                      <Card sx={{ display: 'flex', alignItems: 'center', p: 2, backgroundColor: theme.palette.primary.light }}>
-                        <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 2, alignItems: 'center' }}>
-                          <Typography variant="subtitle2" noWrap sx={{ color: 'black', textAlign: 'center' }}>
-                            {coilDetails.subGrade ? coilDetails.subGrade : "--"}
-                          </Typography>
-                          <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 1, alignItems: 'center' }}>
-                            <Typography variant="body2" sx={{ color: 'black', textAlign: 'center' }} noWrap>
-                              Sub Grade
-                            </Typography>
-                          </Box>
-                        </Box>
-                      </Card>
-                    </Grid>
-                    
-                    <Grid key={1} item xs={12} md={6}>
-                      <Card sx={{ display: 'flex', alignItems: 'center', p: 2, backgroundColor: theme.palette.primary.light }}>
-                        <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 2, alignItems: 'center' }}>
-                          <Typography variant="subtitle2" noWrap sx={{ color: 'black', textAlign: 'center' }}>
-                          {new Date(coilDetails.addedDate).toLocaleDateString()} - {new Date(coilDetails.addedDate).toLocaleTimeString()}
-
-                          </Typography>
-                          <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 1, alignItems: 'center' }}>
-                            <Typography variant="body2" sx={{ color: 'black', textAlign: 'center' }} noWrap>
-                              Inward Date
-                            </Typography>
-                          </Box>
-                        </Box>
-                      </Card>
-                    </Grid>
-
-                    <Grid key={1} item xs={12} md={6}>
-                      <Card sx={{ display: 'flex', alignItems: 'center', p: 2, backgroundColor: theme.palette.primary.light }}>
-                        <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 2, alignItems: 'center' }}>
-                          <Typography variant="subtitle2" noWrap sx={{ color: 'black', textAlign: 'center' }}>
-                            {coilDetails.vehicleNumber}
-                          </Typography>
-                          <Box sx={{ flexGrow: 1, minWidth: 0, pl: 2, pr: 1, alignItems: 'center' }}>
-                            <Typography variant="body2" sx={{ color: 'black', textAlign: 'center' }} noWrap>
-                             Vehicle Number
-                            </Typography>
-                          </Box>
-                        </Box>
-                      </Card>
-                    </Grid>
-
-                  </Grid>
-
-
+                        <Typography
+                          variant="subtitle2"
+                          noWrap
+                          sx={{ color: "black", textAlign: "center" }}>
+                          <b>{coilDetails.netWeight} KG</b>
+                        </Typography>
+                      </Box>
+                    </Box>
+                  </Card>
                 </Grid>
               </Grid>
+              <Card
+                sx={{
+                  alignItems: "center",
+                  p: 2,
+                  m: 1,
+                  backgroundColor: theme.palette.primary.common,
+                }}>
+                <Typography fontSize={18} fontWeight={"bold"}>
+                  Additional
+                </Typography>
+
+                <Box mt={2} container xs={12} md={12}>
+                  <Box
+                    mt={1}
+                    display="flex"
+                    sx={{
+                      flexGrow: 1,
+                      minWidth: 0,
+                      pl: 1,
+                      pr: 1,
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                    }}>
+                    <Typography
+                      variant="body2"
+                      sx={{ color: "black", textAlign: "center" }}
+                      noWrap>
+                      Inward Date
+                    </Typography>
+                    <Typography
+                      variant="subtitle2"
+                      noWrap
+                      sx={{ color: "black", textAlign: "center" }}>
+                      {new Date(coilDetails.addedDate).toLocaleDateString()} -{" "}
+                      {new Date(coilDetails.addedDate).toLocaleTimeString()}
+                    </Typography>
+                  </Box>
+                  <Box
+                    mt={1}
+                    display="flex"
+                    sx={{
+                      flexGrow: 1,
+                      minWidth: 0,
+                      pl: 1,
+                      pr: 1,
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                    }}>
+                    <Typography
+                      variant="body2"
+                      sx={{ color: "black", textAlign: "center" }}
+                      noWrap>
+                      Vehicle Number
+                    </Typography>
+                    <Typography
+                      variant="subtitle2"
+                      noWrap
+                      sx={{ color: "black", textAlign: "center" }}>
+                      {coilDetails.vehicleNumber}
+                    </Typography>
+                  </Box>
+
+                  <Box
+                    mt={1}
+                    display="flex"
+                    sx={{
+                      flexGrow: 1,
+                      minWidth: 0,
+                      pl: 1,
+                      pr: 1,
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                    }}>
+                    <Typography
+                      variant="body2"
+                      sx={{ color: "black", textAlign: "center" }}
+                      noWrap>
+                      Coil Purpose
+                    </Typography>
+                    <Typography
+                      variant="subtitle2"
+                      noWrap
+                      sx={{ color: "black", textAlign: "center" }}>
+                      {coilDetails.purpose || "Purpose"}
+                    </Typography>
+                  </Box>
+                </Box>
+              </Card>
+              <Card
+                sx={{
+                  height: "100%",
+                  flexGrow: 1,
+                  alignItems: "center",
+                  p: 2,
+                  backgroundColor: theme.palette.primary.light,
+                  cursor: "pointer",
+                }}
+                onClick={downloadPDF}>
+                <Stack
+                  flexDirection={"row"}
+                  justifyContent="center"
+                  alignItems="center"
+                  gap={1}>
+                  <Icon
+                    icon="carbon:generate-pdf"
+                    color="darkgreen"
+                    fontSize={25}
+                  />
+                  <Typography
+                    variant="body2"
+                    noWrap
+                    sx={{
+                      color: "darkgreen",
+                      fontWeight: "bold",
+                      textAlign: "center",
+                      textTransform: "uppercase",
+                    }}>
+                    Download Coil PDF
+                  </Typography>
+                </Stack>
+              </Card>
             </Card>
-
-
-
-
           </>
         )}
 
@@ -403,6 +569,6 @@ export default function CoilDetails() {
 
         {error && <Typography variant="h6">404 Coil not found</Typography>}
       </Container>
-    </Page >
+    </Page>
   );
 }

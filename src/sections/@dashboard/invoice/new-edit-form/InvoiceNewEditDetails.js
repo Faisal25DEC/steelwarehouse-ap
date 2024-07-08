@@ -1,21 +1,21 @@
-import sum from 'lodash/sum';
-import { useCallback, useEffect, useState } from 'react';
+import sum from "lodash/sum";
+import { useCallback, useEffect, useState } from "react";
 // form
-import { useFormContext, useFieldArray } from 'react-hook-form';
+import { useFormContext, useFieldArray } from "react-hook-form";
 // @mui
-import { Box, Stack, Button, Divider, Typography, InputAdornment, MenuItem } from '@mui/material';
-import { useDispatch, useSelector } from 'react-redux';
+import { Box, Stack, Button, Divider, Typography, InputAdornment, MenuItem } from "@mui/material";
+import { useDispatch, useSelector } from "react-redux";
 // utils
-import { fNumber, fCurrency } from '../../../../utils/formatNumber';
+import { fNumber, fCurrency } from "../../../../utils/formatNumber";
 // components
-import Iconify from '../../../../components/Iconify';
-import { RHFSelect, RHFTextField } from '../../../../components/hook-form';
+import Iconify from "../../../../components/Iconify";
+import { RHFSelect, RHFTextField } from "../../../../components/hook-form";
 
 export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, setItemDetails, isSubmitted }) {
   const { control, setValue, watch, resetField } = useFormContext();
   const { fields, append, remove } = useFieldArray({
     control,
-    name: 'items',
+    name: "items",
   });
 
   const [subGradeList, setsubGradeList] = useState([]);
@@ -25,15 +25,15 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
 
   const handleAdd = () => {
     append({
-      item: '',
-      makeID: '',
-      gradeID: '',
-      subGradeID: '',
+      item: "",
+      makeID: "",
+      gradeID: "",
+      subGradeID: "",
       qty: 1,
-      length: '',
-      width: '',
-      thick: '',
-      wt: ''
+      length: "",
+      width: "",
+      thick: "",
+      wt: "",
     });
   };
   const handleRemove = (index) => {
@@ -48,12 +48,13 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
   );
 
   const handleSelectGrade = (index, gradeID) => {
-    const gradeData = gradeList.filter(grade => grade.id === gradeID);
+    const gradeData = gradeList.filter((grade) => grade.id === gradeID);
+
     if (gradeData) {
       subGradeList[index] = gradeData[0].subGradeResponseList;
       setsubGradeList(subGradeList);
     }
-  }
+  };
 
   const handleSelectService = useCallback(
     (index, id, type) => {
@@ -61,45 +62,44 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
     },
     [setValue, values.items]
   );
+
   const calculateWT = (index) => {
     const itemDetails = values.items[index];
     if (itemDetails.length && itemDetails.qty && itemDetails.thick && itemDetails.width) {
-      handleSelectService(index,Math.round((((itemDetails.length /1000) * itemDetails.thick *(itemDetails.width / 1000) * 7.85)*(itemDetails.qty/1000))*10000000)/10000000, 'wt');
+      handleSelectService(index, Math.round((itemDetails.length / 1000) * itemDetails.thick * (itemDetails.width / 1000) * 7.85 * (itemDetails.qty / 1000) * 10000000) / 10000000, "wt");
     }
-  }
+  };
+
+  useEffect(() => {
+    if (values?.items?.length > 0) {
+      values.items.forEach((_, i) => {
+        calculateWT(i);
+      });
+    }
+  }, [values.items]);
 
   return (
     <Box sx={{ p: 3 }}>
-      <Typography variant="h6" sx={{ color: 'text.disabled', mb: 1 }}>
+      <Typography variant="h6" sx={{ color: "text.disabled", mb: 1 }}>
         Item Details:
       </Typography>
 
-      <Stack divider={<Divider flexItem sx={{ borderStyle: 'dashed' }} />} spacing={3}>
+      <Stack divider={<Divider flexItem sx={{ borderStyle: "dashed" }} />} spacing={3}>
         {fields.map((item, index) => (
           <Box key={index}>
-            <Typography sx={{ color: 'text.disabled', mb:3 }} > Item No. {index + 1}</Typography>
+            <Typography sx={{ color: "text.disabled", mb: 3 }}> Item No. {index + 1}</Typography>
             <Stack key={item.id} alignItems="flex-end" spacing={2.5}>
-
-              <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ width: 1 }}>
-
-                <RHFSelect
-                  required
-                  error={isSubmitted && values.items[index].makeID === ""}
-                  helperText={isSubmitted && values.items[index].makeID === "" ? "Select Make" : ""}
-                  name={`items[${index}].makeID`}
-                  size="small"
-                  label="Make"
-                  InputLabelProps={{ shrink: true }}
-                  SelectProps={{ native: false, sx: { textTransform: 'capitalize' } }}>
+              <Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ width: 1 }}>
+                <RHFSelect required error={isSubmitted && values.items[index].makeID === ""} helperText={isSubmitted && values.items[index].makeID === "" ? "Select Make" : ""} name={`items[${index}].makeID`} size="small" label="Make" InputLabelProps={{ shrink: true }} SelectProps={{ native: false, sx: { textTransform: "capitalize" } }}>
                   <MenuItem
                     value=""
                     onClick={() => handleClearService(index)}
                     sx={{
                       mx: 1,
                       borderRadius: 0.75,
-                      typography: 'body2',
-                      fontStyle: 'italic',
-                      color: 'text.secondary',
+                      typography: "body2",
+                      fontStyle: "italic",
+                      color: "text.secondary",
                     }}
                   >
                     None
@@ -109,13 +109,13 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
                     <MenuItem
                       key={option.id}
                       value={option.id}
-                      onClick={() => handleSelectService(index, option.id, 'makeID')}
+                      onClick={() => handleSelectService(index, option.id, "makeID")}
                       sx={{
                         mx: 1,
                         my: 0.5,
                         borderRadius: 0.75,
-                        typography: 'body2',
-                        textTransform: 'capitalize',
+                        typography: "body2",
+                        textTransform: "capitalize",
                       }}
                     >
                       {option.name}
@@ -123,27 +123,16 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
                   ))}
                 </RHFSelect>
 
-                <RHFSelect
-                  required
-                  error={isSubmitted && values.items[index].typeID === ""}
-                  helperText={isSubmitted && values.items[index].typeID === "" ? "Select Item" : ""}
-
-                  name={`items[${index}].typeID`}
-                  size="small"
-                  label="Item"
-                  InputLabelProps={{ shrink: true }}
-                  SelectProps={{ native: false, sx: { textTransform: 'capitalize' } }}
-
-                >
+                <RHFSelect required error={isSubmitted && values.items[index].typeID === ""} helperText={isSubmitted && values.items[index].typeID === "" ? "Select Item" : ""} name={`items[${index}].typeID`} size="small" label="Item" InputLabelProps={{ shrink: true }} SelectProps={{ native: false, sx: { textTransform: "capitalize" } }}>
                   <MenuItem
                     value=""
                     onClick={() => handleClearService(index)}
                     sx={{
                       mx: 1,
                       borderRadius: 0.75,
-                      typography: 'body2',
-                      fontStyle: 'italic',
-                      color: 'text.secondary',
+                      typography: "body2",
+                      fontStyle: "italic",
+                      color: "text.secondary",
                     }}
                   >
                     None
@@ -155,13 +144,13 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
                     <MenuItem
                       key={option.id}
                       value={option.id}
-                      onClick={() => handleSelectService(index, option.id, 'typeID')}
+                      onClick={() => handleSelectService(index, option.id, "typeID")}
                       sx={{
                         mx: 1,
                         my: 0.5,
                         borderRadius: 0.75,
-                        typography: 'body2',
-                        textTransform: 'capitalize',
+                        typography: "body2",
+                        textTransform: "capitalize",
                       }}
                     >
                       {option.name}
@@ -169,27 +158,16 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
                   ))}
                 </RHFSelect>
 
-                <RHFSelect
-                  required
-                  error={isSubmitted && values.items[index].gradeID === ""}
-                  helperText={isSubmitted && values.items[index].gradeID === "" ? "Select Grade" : ""}
-
-                  name={`items[${index}].gradeID`}
-                  size="small"
-                  label="Grade"
-                  InputLabelProps={{ shrink: true }}
-                  SelectProps={{ native: false, sx: { textTransform: 'capitalize' } }}
-
-                >
+                <RHFSelect required error={isSubmitted && values.items[index].gradeID === ""} helperText={isSubmitted && values.items[index].gradeID === "" ? "Select Grade" : ""} name={`items[${index}].gradeID`} size="small" label="Grade" InputLabelProps={{ shrink: true }} SelectProps={{ native: false, sx: { textTransform: "capitalize" } }}>
                   <MenuItem
                     value=""
                     onClick={() => handleClearService(index)}
                     sx={{
                       mx: 1,
                       borderRadius: 0.75,
-                      typography: 'body2',
-                      fontStyle: 'italic',
-                      color: 'text.secondary',
+                      typography: "body2",
+                      fontStyle: "italic",
+                      color: "text.secondary",
                     }}
                   >
                     None
@@ -197,41 +175,35 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
 
                   <Divider />
 
-                  {gradeList.length !== 0 && gradeList.map((option) => (
-                    <MenuItem
-                      key={option.id}
-                      value={option.id}
-                      onClick={() => handleSelectGrade(index, option.id, 'gradeID')}
-                      // onClick={() => setGrade(index, option.name)}
-                      sx={{
-                        mx: 1,
-                        my: 0.5,
-                        borderRadius: 0.75,
-                        typography: 'body2',
-                        textTransform: 'capitalize',
-                      }}
-                    >
-                      {option.name}
-                    </MenuItem>
-                  ))}
+                  {gradeList.length !== 0 &&
+                    gradeList.map((option) => (
+                      <MenuItem
+                        key={option.id}
+                        value={option.id}
+                        onClick={() => handleSelectGrade(index, option.id, "gradeID")}
+                        // onClick={() => setGrade(index, option.name)}
+                        sx={{
+                          mx: 1,
+                          my: 0.5,
+                          borderRadius: 0.75,
+                          typography: "body2",
+                          textTransform: "capitalize",
+                        }}
+                      >
+                        {option.name}
+                      </MenuItem>
+                    ))}
                 </RHFSelect>
-                <RHFSelect
-                  name={`items[${index}].subGradeID`}
-                  size="small"
-                  label="Sub Grade"
-                  InputLabelProps={{ shrink: true }}
-                  SelectProps={{ native: false, sx: { textTransform: 'capitalize' } }}
-
-                >
+                <RHFSelect name={`items[${index}].subGradeID`} size="small" label="Sub Grade" InputLabelProps={{ shrink: true }} SelectProps={{ native: false, sx: { textTransform: "capitalize" } }}>
                   <MenuItem
                     value=""
                     onClick={() => handleClearService(index)}
                     sx={{
                       mx: 1,
                       borderRadius: 0.75,
-                      typography: 'body2',
-                      fontStyle: 'italic',
-                      color: 'text.secondary',
+                      typography: "body2",
+                      fontStyle: "italic",
+                      color: "text.secondary",
                     }}
                   >
                     None
@@ -243,23 +215,21 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
                     <MenuItem
                       key={option.id}
                       value={option.id}
-                      onClick={() => handleSelectGrade(index, option.id, 'subGradeID')}
+                      onClick={() => handleSelectGrade(index, option.id, "subGradeID")}
                       sx={{
                         mx: 1,
                         my: 0.5,
                         borderRadius: 0.75,
-                        typography: 'body2',
-                        textTransform: 'capitalize',
+                        typography: "body2",
+                        textTransform: "capitalize",
                       }}
                     >
                       {option.name}
                     </MenuItem>
                   ))}
                 </RHFSelect>
-
-
               </Stack>
-              <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ width: 1 }}>
+              <Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ width: 1 }}>
                 <RHFTextField
                   size="small"
                   required
@@ -269,16 +239,16 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
                   name={`items[${index}].thick`}
                   label="Thickness (mm)"
                   onChange={(e) => {
-                    handleSelectService(index, e.target.value*1, 'thick')
-                    calculateWT(index)
+                    handleSelectService(index, e.target.value * 1, "thick");
+                    calculateWT(index);
                   }}
                   InputLabelProps={{ shrink: true }}
                 />
                 <RHFTextField
                   required
-                  onChange={(e) =>{ 
-                    handleSelectService(index, e.target.value*1, 'length')
-                    calculateWT(index)
+                  onChange={(e) => {
+                    handleSelectService(index, e.target.value * 1, "length");
+                    calculateWT(index);
                   }}
                   error={isSubmitted && !values.items[index].length}
                   helperText={isSubmitted && !values.items[index].length ? "Length is Required !" : ""}
@@ -292,10 +262,9 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
                 />
                 <RHFTextField
                   required
-                  onChange={(e) =>{
-                    handleSelectService(index, e.target.value*1, 'width')  
-                     calculateWT(index)
-                    
+                  onChange={(e) => {
+                    handleSelectService(index, e.target.value * 1, "width");
+                    calculateWT(index);
                   }}
                   error={isSubmitted && !values.items[index].width}
                   helperText={isSubmitted && !values.items[index].width ? "Width is Required !" : ""}
@@ -309,31 +278,22 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
 
                 <RHFTextField
                   required
-                  onChange={(e) =>{
-                    handleSelectService(index, e.target.value*1, 'qty')  
-                    calculateWT(index)
-                    
-                 }}
+                  onChange={(e) => {
+                    handleSelectService(index, e.target.value * 1, "qty");
+                    calculateWT(index);
+                  }}
                   error={isSubmitted && !values.items[index].qty}
                   helperText={isSubmitted && !values.items[index].qty ? "Quantity is Required!" : ""}
                   size="small"
                   type="number"
                   name={`items[${index}].qty`}
                   label="Quantity"
-
                   InputLabelProps={{ shrink: true }}
-
                 />
 
-                <RHFTextField
-                  disabled
-                  size="small"
-                  name={`items[${index}].wt`}
-                  label="Net Wt in MT"
-                  value={values.items[index].wt ? values.items[index].wt : "--"}
-                />
+                <RHFTextField disabled size="small" name={`items[${index}].wt`} label="Net Wt in MT" value={values.items[index].wt ? values.items[index].wt : "--"} />
 
-                 {/* <RHFTextField
+                {/* <RHFTextField
                 disabled
                 size="small"
                 name={`items[${index}].total`}
@@ -346,33 +306,21 @@ export default function InvoiceNewEditDetails({ makeList, itemList, gradeList, s
                 sx={{ maxWidth: { md: 96 } }}
               /> */}
 
-                <Button
-                  size="small"
-                  color="error"
-                  startIcon={<Iconify icon="eva:trash-2-outline" />}
-                  onClick={() => handleRemove(index)}
-                >
+                <Button size="small" color="error" startIcon={<Iconify icon="eva:trash-2-outline" />} onClick={() => handleRemove(index)}>
                   Remove
                 </Button>
               </Stack>
             </Stack>
           </Box>
-
         ))}
       </Stack>
-      <Divider sx={{ my: 3, borderStyle: 'dashed' }} />
+      <Divider sx={{ my: 3, borderStyle: "dashed" }} />
 
-      <Stack
-        spacing={2}
-        direction={{ xs: 'column-reverse', md: 'row' }}
-        alignItems={{ xs: 'flex-start', md: 'center' }}
-      >
+      <Stack spacing={2} direction={{ xs: "column-reverse", md: "row" }} alignItems={{ xs: "flex-start", md: "center" }}>
         <Button size="small" startIcon={<Iconify icon="eva:plus-fill" />} onClick={handleAdd} sx={{ flexShrink: 0 }}>
           Add new detail
         </Button>
       </Stack>
-
-
     </Box>
   );
 }

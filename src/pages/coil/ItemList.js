@@ -46,7 +46,11 @@ import {
 
 import LoadingScreen from "../../components/LoadingScreen";
 import { useDispatch, useSelector } from "../../redux/store";
-import { getCoilItemList, updateCoilItemStatus , updateCoilItemList} from "../../redux/slices/coil";
+import {
+  getCoilItemList,
+  updateCoilItemStatus,
+  updateCoilItemList,
+} from "../../redux/slices/coil";
 // routes
 import { PATH_COIL } from "../../routes/paths";
 // hooks
@@ -130,7 +134,7 @@ export default function ItemList() {
 
   const onSubmit = async (data) => {
     try {
-      const response = await axios.post("product/type", data);
+      const response = await axios.post("/product/type", data);
       if (response.status === 201) {
         enqueueSnackbar("Item added successfully!");
         handleClose();
@@ -140,10 +144,10 @@ export default function ItemList() {
           variant: "error",
         });
       }
-     
     } catch (error) {
       setError("afterSubmit", { ...error, message: error.message });
-    } 
+      console.log(error);
+    }
   };
 
   const onSubmit1 = async () => {
@@ -181,7 +185,8 @@ export default function ItemList() {
 
   const [filterRole, setFilterRole] = useState("all");
 
-  const { currentTab: filterStatus, onChangeTab: onChangeFilterStatus } = useTabs("all");
+  const { currentTab: filterStatus, onChangeTab: onChangeFilterStatus } =
+    useTabs("all");
 
   const dataFiltered = applySortFilter({
     itemList,
@@ -200,10 +205,10 @@ export default function ItemList() {
 
   return (
     <>
-      <Page title='Item: List'>
+      <Page title="Item: List">
         <Container maxWidth={themeStretch ? false : "lg"}>
           <Button
-            variant='contained'
+            variant="contained"
             onClick={handleOpen}
             sx={{ mb: 5 }}
             startIcon={<Iconify icon={"eva:plus-fill"} />}
@@ -229,7 +234,10 @@ export default function ItemList() {
 
                     <TableBody>
                       {dataFiltered
-                        .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                        .slice(
+                          page * rowsPerPage,
+                          page * rowsPerPage + rowsPerPage
+                        )
                         .map((row) => (
                           <CoilSettingTableRow
                             key={row.id}
@@ -245,7 +253,11 @@ export default function ItemList() {
 
                       <TableEmptyRows
                         height={denseHeight}
-                        emptyRows={emptyRows(page, rowsPerPage, itemList.length)}
+                        emptyRows={emptyRows(
+                          page,
+                          rowsPerPage,
+                          itemList.length
+                        )}
                       />
 
                       <TableNoData isNotFound={isNotFound} />
@@ -258,7 +270,7 @@ export default function ItemList() {
             <Box sx={{ position: "relative" }}>
               <TablePagination
                 rowsPerPageOptions={[25, 50, 100]}
-                component='div'
+                component="div"
                 count={dataFiltered.length}
                 rowsPerPage={rowsPerPage}
                 page={page}
@@ -268,7 +280,7 @@ export default function ItemList() {
 
               <FormControlLabel
                 control={<Switch checked={dense} onChange={onChangeDense} />}
-                label='Dense'
+                label="Dense"
                 sx={{ px: 3, py: 1.5, top: 0, position: { md: "absolute" } }}
               />
             </Box>
@@ -276,27 +288,31 @@ export default function ItemList() {
         </Container>
       </Page>
 
-      <Dialog open={open} onClose={handleClose} fullWidth='100%'>
+      <Dialog open={open} onClose={handleClose} fullWidth="100%">
         <>
           <DialogTitle>Add Item</DialogTitle>
 
           <DialogContent>
             <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
               <Stack spacing={3} sx={{ mt: 3 }}>
-                <RHFTextField name='name' required label='Enter Item Name'  />
+                <RHFTextField name="name" required label="Enter Item Name" />
 
                 <RHFTextField
-                  name='description'
+                  name="description"
                   multiline
                   rows={4}
-                  label='Enter Item Description'
+                  label="Enter Item Description"
                 />
               </Stack>
               <DialogActions>
-                <Button onClick={handleClose} color='inherit'>
+                <Button onClick={handleClose} color="inherit">
                   Cancel
                 </Button>
-                <LoadingButton type='submit' variant='contained' loading={isSubmitting}>
+                <LoadingButton
+                  type="submit"
+                  variant="contained"
+                  loading={isSubmitting}
+                >
                   Save Item
                 </LoadingButton>
               </DialogActions>
@@ -304,7 +320,7 @@ export default function ItemList() {
           </DialogContent>
         </>
       </Dialog>
-      <Dialog open={openEdit} onClose={handleClose} fullWidth='100%'>
+      <Dialog open={openEdit} onClose={handleClose} fullWidth="100%">
         <>
           <DialogTitle>Edit Item</DialogTitle>
 
@@ -312,27 +328,31 @@ export default function ItemList() {
             <FormProvider methods={methods} onSubmit={onSubmit1}>
               <Stack spacing={3} sx={{ mt: 3 }}>
                 <RHFTextField
-                  name='name'
+                  name="name"
                   required
-                  label='Enter Item Name'
+                  label="Enter Item Name"
                   onChange={(e) => setItemName(e.target.value)}
                   value={itemName}
                 />
 
                 <RHFTextField
-                  name='description'
+                  name="description"
                   multiline
                   rows={4}
-                  label='Enter Item Description'
+                  label="Enter Item Description"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                 />
               </Stack>
               <DialogActions>
-                <Button onClick={handleClose} color='inherit'>
+                <Button onClick={handleClose} color="inherit">
                   Cancel
                 </Button>
-                <LoadingButton type='submit' variant='contained' loading={isSubmitting}>
+                <LoadingButton
+                  type="submit"
+                  variant="contained"
+                  loading={isSubmitting}
+                >
                   Save Item
                 </LoadingButton>
               </DialogActions>
@@ -346,7 +366,13 @@ export default function ItemList() {
 
 // ----------------------------------------------------------------------
 
-function applySortFilter({ itemList, comparator, filterName, filterStatus, filterRole }) {
+function applySortFilter({
+  itemList,
+  comparator,
+  filterName,
+  filterStatus,
+  filterRole,
+}) {
   const stabilizedThis = itemList.map((el, index) => [el, index]);
 
   stabilizedThis.sort((a, b) => {
