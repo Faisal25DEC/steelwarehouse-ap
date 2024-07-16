@@ -1,0 +1,94 @@
+{
+  "date": 1720436969889,
+  "status": 2,
+  "purpose": 1,
+  "priority": 1,
+  "deliveryDate": 1720609583000,
+  "customerName": "wa",
+  "lastUpdate": 1720436969889,
+  "addedEmpName": "Syed Nawaz",
+  "modifiedEmpName": "Syed Nawaz",
+  "deliveryAddress": {
+    "type": 1,
+    "street1": "ss",
+    "street2": "sss",
+    "city": "ss",
+    "state": "ss",
+    "pinCode": 433,
+    "id": 1
+  },
+  "billingAddress": {
+    "type": 1,
+    "street1": "ss",
+    "street2": "sss",
+    "city": "ss",
+    "state": "ss",
+    "pinCode": 433,
+    "id": 1
+  },
+  "orderItemResponseList": [
+    {
+      "thick": 5,
+      "width": 1500,
+      "length": 6300,
+      "qty": 4,
+      "make": "TATA",
+      "grade": "new grade",
+      "subGrade": null,
+      "type": "tools",
+      "id": 12,
+      "status": 1,
+      "items": [
+        {
+          "thick": 5,
+          "width": 1500,
+          "length": 6300,
+          "qty": 4,
+          "make": "TATA",
+          "grade": "new grade",
+          "subGrade": null,
+          "type": "tools",
+          "coidId": 12
+        },
+        {
+          "thick": 5,
+          "width": 1500,
+          "length": 6300,
+          "qty": 4,
+          "make": "TATA",
+          "grade": "new grade",
+          "subGrade": null,
+          "type": "tools",
+          "coidId": 12
+        }
+      ]
+    },
+    {
+      "thick": 4,
+      "width": 1600,
+      "length": 4400,
+      "qty": 4,
+      "make": "TATA 2",
+      "grade": "new grade",
+      "subGrade": null,
+      "type": "MS",
+      "id": 13
+    },
+    {
+      "thick": 4,
+      "width": 1500,
+      "length": 6300,
+      "qty": 2,
+      "make": "TATA",
+      "grade": "new grade",
+      "subGrade": null,
+      "type": "MS",
+      "id": 14
+    }
+  ],
+  "assignedEmpID": 1,
+  "assignedEmpName": "Syed Nawaz",
+  "assignedMachineID": 1,
+  "assignedMachineName": "Machine 1",
+  "id": 10
+}

@@ -12,6 +12,7 @@ import {
   Container,
   Typography,
   Stack,
+  Button,
 } from "@mui/material";
 import { Icon } from "@iconify/react";
 import { TabContext, TabList, TabPanel } from "@mui/lab";
@@ -74,15 +75,32 @@ export default function CoilDetails() {
   return (
     <Page title="Coil: Coil Details">
       <Container maxWidth={themeStretch ? false : "lg"}>
-        <HeaderBreadcrumbs
-          heading="Coil Details"
-          links={[
-            { name: "List", href: PATH_COIL.list },
-            {
-              name: "Details",
-            },
-          ]}
-        />
+        <Stack
+          direction="row"
+          alignItems="center"
+          justifyContent="space-between"
+        >
+          <HeaderBreadcrumbs
+            heading="Coil Details"
+            links={[
+              { name: "List", href: PATH_COIL.list },
+              {
+                name: "Details",
+              },
+            ]}
+          />
+          <Button
+            size="large"
+            variant="contained"
+            color="primary"
+            onClick={downloadPDF}
+          >
+            <Stack direction="row" spacing={1} alignItems={"center"}>
+              <Icon icon="carbon:generate-pdf" fontSize={25} />
+              <Typography variant="button">Download</Typography>
+            </Stack>
+          </Button>
+        </Stack>
         {!isLoading && (
           <>
             <Card>
@@ -91,476 +109,502 @@ export default function CoilDetails() {
                   <ProductDetailsCarousel product={coilImages} />
                 </Grid>
                 <Grid item xs={12} md={7} lg={6}>
-                  <Card
-                    sx={{
-                      alignItems: "center",
-                      p: 2,
-                      m: 1,
-                      backgroundColor: theme.palette.primary.common,
-                    }}>
-                    <Typography fontSize={18} fontWeight={"bold"}>
-                      Information
-                    </Typography>
+                  <Stack>
+                    <Card
+                      sx={{
+                        alignItems: "center",
+                        p: 2,
+                        m: 1,
+                        backgroundColor: theme.palette.primary.common,
+                      }}
+                    >
+                      <Typography fontSize={18} fontWeight={"bold"}>
+                        Information
+                      </Typography>
 
-                    <Box mt={2} container xs={12} md={12}>
-                      <Box
-                        mt={1}
-                        display="flex"
-                        sx={{
-                          flexGrow: 1,
-                          minWidth: 0,
-                          pl: 1,
-                          pr: 1,
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                        }}>
-                        <Typography
-                          variant="body2"
-                          sx={{ color: "black", textAlign: "center" }}
-                          noWrap>
-                          Coil Number
-                        </Typography>
-                        <Typography
-                          variant="subtitle2"
-                          noWrap
-                          sx={{ color: "black", textAlign: "center" }}>
-                          {coilDetails.coilNumber ||
-                            "12333333333333333312313131313131313"}
-                        </Typography>
-                      </Box>
-                      <Box
-                        mt={1}
-                        display="flex"
-                        sx={{
-                          flexGrow: 1,
-                          minWidth: 0,
-                          pl: 1,
-                          pr: 1,
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                        }}>
-                        <Typography
-                          variant="body2"
-                          sx={{ color: "black", textAlign: "center" }}
-                          noWrap>
-                          Party
-                        </Typography>
-                        <Typography
-                          variant="subtitle2"
-                          noWrap
-                          sx={{ color: "black", textAlign: "center" }}>
-                          Durga Steel Industries
-                        </Typography>
-                      </Box>
+                      <Box mt={2} container xs={12} md={12}>
+                        <Box
+                          mt={1}
+                          display="flex"
+                          sx={{
+                            flexGrow: 1,
+                            minWidth: 0,
+                            pl: 1,
+                            pr: 1,
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                          }}
+                        >
+                          <Typography
+                            variant="body2"
+                            sx={{ color: "black", textAlign: "center" }}
+                            noWrap
+                          >
+                            Coil Number
+                          </Typography>
+                          <Typography
+                            variant="subtitle2"
+                            noWrap
+                            sx={{ color: "black", textAlign: "center" }}
+                          >
+                            {coilDetails.coilNumber ||
+                              "12333333333333333312313131313131313"}
+                          </Typography>
+                        </Box>
+                        <Box
+                          mt={1}
+                          display="flex"
+                          sx={{
+                            flexGrow: 1,
+                            minWidth: 0,
+                            pl: 1,
+                            pr: 1,
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                          }}
+                        >
+                          <Typography
+                            variant="body2"
+                            sx={{ color: "black", textAlign: "center" }}
+                            noWrap
+                          >
+                            Party
+                          </Typography>
+                          <Typography
+                            variant="subtitle2"
+                            noWrap
+                            sx={{ color: "black", textAlign: "center" }}
+                          >
+                            Durga Steel Industries
+                          </Typography>
+                        </Box>
 
-                      <Box
-                        mt={1}
-                        display="flex"
-                        sx={{
-                          flexGrow: 1,
-                          minWidth: 0,
-                          pl: 1,
-                          pr: 1,
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                        }}>
-                        <Typography
-                          variant="body2"
-                          sx={{ color: "black", textAlign: "center" }}
-                          noWrap>
-                          YS
-                        </Typography>
-                        <Typography
-                          variant="subtitle2"
-                          noWrap
-                          sx={{ color: "black", textAlign: "center" }}>
-                          {coilDetails.ys || 0}
-                        </Typography>
-                      </Box>
-                      <Box
-                        mt={1}
-                        display="flex"
-                        sx={{
-                          flexGrow: 1,
-                          minWidth: 0,
-                          pl: 1,
-                          pr: 1,
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                        }}>
-                        <Typography
-                          variant="body2"
-                          sx={{ color: "black", textAlign: "center" }}
-                          noWrap>
-                          UTS
-                        </Typography>
-                        <Typography
-                          variant="subtitle2"
-                          noWrap
-                          sx={{ color: "black", textAlign: "center" }}>
-                          {coilDetails.uts || 0}
-                        </Typography>
-                      </Box>
+                        <Box
+                          mt={1}
+                          display="flex"
+                          sx={{
+                            flexGrow: 1,
+                            minWidth: 0,
+                            pl: 1,
+                            pr: 1,
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                          }}
+                        >
+                          <Typography
+                            variant="body2"
+                            sx={{ color: "black", textAlign: "center" }}
+                            noWrap
+                          >
+                            YS
+                          </Typography>
+                          <Typography
+                            variant="subtitle2"
+                            noWrap
+                            sx={{ color: "black", textAlign: "center" }}
+                          >
+                            {coilDetails.ys || 0}
+                          </Typography>
+                        </Box>
+                        <Box
+                          mt={1}
+                          display="flex"
+                          sx={{
+                            flexGrow: 1,
+                            minWidth: 0,
+                            pl: 1,
+                            pr: 1,
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                          }}
+                        >
+                          <Typography
+                            variant="body2"
+                            sx={{ color: "black", textAlign: "center" }}
+                            noWrap
+                          >
+                            UTS
+                          </Typography>
+                          <Typography
+                            variant="subtitle2"
+                            noWrap
+                            sx={{ color: "black", textAlign: "center" }}
+                          >
+                            {coilDetails.uts || 0}
+                          </Typography>
+                        </Box>
 
-                      <Box
-                        mt={1}
-                        display="flex"
-                        sx={{
-                          flexGrow: 1,
-                          minWidth: 0,
-                          pl: 1,
-                          pr: 1,
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                        }}>
-                        <Typography
-                          variant="body2"
-                          sx={{ color: "black", textAlign: "center" }}
-                          noWrap>
-                          Make
-                        </Typography>
-                        <Typography
-                          variant="subtitle2"
-                          noWrap
-                          sx={{ color: "black", textAlign: "center" }}>
-                          {coilDetails.make || "what is make"}
-                        </Typography>
+                        <Box
+                          mt={1}
+                          display="flex"
+                          sx={{
+                            flexGrow: 1,
+                            minWidth: 0,
+                            pl: 1,
+                            pr: 1,
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                          }}
+                        >
+                          <Typography
+                            variant="body2"
+                            sx={{ color: "black", textAlign: "center" }}
+                            noWrap
+                          >
+                            Make
+                          </Typography>
+                          <Typography
+                            variant="subtitle2"
+                            noWrap
+                            sx={{ color: "black", textAlign: "center" }}
+                          >
+                            {coilDetails.make || "what is make"}
+                          </Typography>
+                        </Box>
+                        <Box
+                          mt={1}
+                          display="flex"
+                          sx={{
+                            flexGrow: 1,
+                            minWidth: 0,
+                            pl: 1,
+                            pr: 1,
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                          }}
+                        >
+                          <Typography
+                            variant="body2"
+                            sx={{ color: "black", textAlign: "center" }}
+                            noWrap
+                          >
+                            Item
+                          </Typography>
+                          <Typography
+                            variant="subtitle2"
+                            noWrap
+                            sx={{ color: "black", textAlign: "center" }}
+                          >
+                            {coilDetails.type}
+                          </Typography>
+                        </Box>
+                        <Box
+                          mt={1}
+                          display="flex"
+                          sx={{
+                            flexGrow: 1,
+                            minWidth: 0,
+                            pl: 1,
+                            pr: 1,
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                          }}
+                        >
+                          <Typography
+                            variant="body2"
+                            sx={{ color: "black", textAlign: "center" }}
+                            noWrap
+                          >
+                            Grade
+                          </Typography>
+                          <Typography
+                            variant="subtitle2"
+                            noWrap
+                            sx={{ color: "black", textAlign: "center" }}
+                          >
+                            {coilDetails.grade}
+                          </Typography>
+                        </Box>
+                        <Box
+                          mt={1}
+                          display="flex"
+                          sx={{
+                            flexGrow: 1,
+                            minWidth: 0,
+                            pl: 1,
+                            pr: 1,
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                          }}
+                        >
+                          <Typography
+                            variant="body2"
+                            sx={{ color: "black", textAlign: "center" }}
+                            noWrap
+                          >
+                            Sub Grade
+                          </Typography>
+                          <Typography
+                            variant="subtitle2"
+                            noWrap
+                            sx={{ color: "black", textAlign: "center" }}
+                          >
+                            {coilDetails.subGrade ? coilDetails.subGrade : "--"}
+                          </Typography>
+                        </Box>
                       </Box>
-                      <Box
-                        mt={1}
-                        display="flex"
-                        sx={{
-                          flexGrow: 1,
-                          minWidth: 0,
-                          pl: 1,
-                          pr: 1,
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                        }}>
-                        <Typography
-                          variant="body2"
-                          sx={{ color: "black", textAlign: "center" }}
-                          noWrap>
-                          Item
-                        </Typography>
-                        <Typography
-                          variant="subtitle2"
-                          noWrap
-                          sx={{ color: "black", textAlign: "center" }}>
-                          {coilDetails.type}
-                        </Typography>
-                      </Box>
-                      <Box
-                        mt={1}
-                        display="flex"
-                        sx={{
-                          flexGrow: 1,
-                          minWidth: 0,
-                          pl: 1,
-                          pr: 1,
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                        }}>
-                        <Typography
-                          variant="body2"
-                          sx={{ color: "black", textAlign: "center" }}
-                          noWrap>
-                          Grade
-                        </Typography>
-                        <Typography
-                          variant="subtitle2"
-                          noWrap
-                          sx={{ color: "black", textAlign: "center" }}>
-                          {coilDetails.grade}
-                        </Typography>
-                      </Box>
-                      <Box
-                        mt={1}
-                        display="flex"
-                        sx={{
-                          flexGrow: 1,
-                          minWidth: 0,
-                          pl: 1,
-                          pr: 1,
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                        }}>
-                        <Typography
-                          variant="body2"
-                          sx={{ color: "black", textAlign: "center" }}
-                          noWrap>
-                          Sub Grade
-                        </Typography>
-                        <Typography
-                          variant="subtitle2"
-                          noWrap
-                          sx={{ color: "black", textAlign: "center" }}>
-                          {coilDetails.subGrade ? coilDetails.subGrade : "--"}
-                        </Typography>
-                      </Box>
-                    </Box>
-                  </Card>
+                    </Card>
 
-                  <Card
-                    sx={{
-                      height: "100%",
-                      alignItems: "center",
-                      p: 2,
-                      m: 1,
-                      backgroundColor: theme.palette.primary.common,
-                    }}>
-                    <Typography fontSize={18} fontWeight={"bold"}>
-                      Dimension
-                    </Typography>
+                    <Card
+                      sx={{
+                        height: "100%",
+                        alignItems: "center",
+                        p: 2,
+                        m: 1,
+                        backgroundColor: theme.palette.primary.common,
+                      }}
+                    >
+                      <Typography fontSize={18} fontWeight={"bold"}>
+                        Dimension
+                      </Typography>
 
-                    <Box mt={2} container xs={12} md={12}>
-                      <Box
-                        mt={1}
-                        display="flex"
-                        sx={{
-                          flexGrow: 1,
-                          minWidth: 0,
-                          pl: 1,
-                          pr: 1,
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                        }}>
-                        <Typography
-                          variant="body2"
-                          sx={{ color: "black", textAlign: "center" }}
-                          noWrap>
-                          Thickness
-                        </Typography>
-                        <Typography
-                          variant="subtitle2"
-                          noWrap
-                          sx={{ color: "black", textAlign: "center" }}>
-                          {coilDetails.thick || 0} mm
-                        </Typography>
-                      </Box>
-                      <Box
-                        mt={1}
-                        display="flex"
-                        sx={{
-                          flexGrow: 1,
-                          minWidth: 0,
-                          pl: 1,
-                          pr: 1,
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                        }}>
-                        <Typography
-                          variant="body2"
-                          sx={{ color: "black", textAlign: "center" }}
-                          noWrap>
-                          Width
-                        </Typography>
-                        <Typography
-                          variant="subtitle2"
-                          noWrap
-                          sx={{ color: "black", textAlign: "center" }}>
-                          {coilDetails.width || 0} mm
-                        </Typography>
-                      </Box>
+                      <Box mt={2} container xs={12} md={12}>
+                        <Box
+                          mt={1}
+                          display="flex"
+                          sx={{
+                            flexGrow: 1,
+                            minWidth: 0,
+                            pl: 1,
+                            pr: 1,
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                          }}
+                        >
+                          <Typography
+                            variant="body2"
+                            sx={{ color: "black", textAlign: "center" }}
+                            noWrap
+                          >
+                            Thickness
+                          </Typography>
+                          <Typography
+                            variant="subtitle2"
+                            noWrap
+                            sx={{ color: "black", textAlign: "center" }}
+                          >
+                            {coilDetails.thick || 0} mm
+                          </Typography>
+                        </Box>
+                        <Box
+                          mt={1}
+                          display="flex"
+                          sx={{
+                            flexGrow: 1,
+                            minWidth: 0,
+                            pl: 1,
+                            pr: 1,
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                          }}
+                        >
+                          <Typography
+                            variant="body2"
+                            sx={{ color: "black", textAlign: "center" }}
+                            noWrap
+                          >
+                            Width
+                          </Typography>
+                          <Typography
+                            variant="subtitle2"
+                            noWrap
+                            sx={{ color: "black", textAlign: "center" }}
+                          >
+                            {coilDetails.width || 0} mm
+                          </Typography>
+                        </Box>
 
-                      <Box
-                        mt={1}
-                        display="flex"
-                        sx={{
-                          flexGrow: 1,
-                          minWidth: 0,
-                          pl: 1,
-                          pr: 1,
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                        }}>
-                        <Typography
-                          variant="body2"
-                          sx={{ color: "black", textAlign: "center" }}
-                          noWrap>
-                          Gross Weight
-                        </Typography>
-                        <Typography
-                          variant="subtitle2"
-                          noWrap
-                          sx={{ color: "black", textAlign: "center" }}>
-                          {coilDetails.grossWeight} KG
-                        </Typography>
-                      </Box>
-                      <Box
-                        mt={1}
-                        display="flex"
-                        sx={{
-                          flexGrow: 1,
-                          minWidth: 0,
-                          pl: 1,
-                          pr: 1,
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                        }}>
-                        <Typography
-                          variant="body2"
-                          sx={{ color: "black", textAlign: "center" }}
-                          noWrap>
-                          Current Weight
-                        </Typography>
-                        <Typography
-                          variant="subtitle2"
-                          noWrap
-                          sx={{ color: "black", textAlign: "center" }}>
-                          <b>{coilDetails.currentWeight} KG</b>
-                        </Typography>
-                      </Box>
-                      <Box
-                        mt={1}
-                        display="flex"
-                        sx={{
-                          flexGrow: 1,
-                          minWidth: 0,
-                          pl: 1,
-                          pr: 1,
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                        }}>
-                        <Typography
-                          variant="body2"
-                          sx={{ color: "black", textAlign: "center" }}
-                          noWrap>
-                          Net Weight
-                        </Typography>
+                        <Box
+                          mt={1}
+                          display="flex"
+                          sx={{
+                            flexGrow: 1,
+                            minWidth: 0,
+                            pl: 1,
+                            pr: 1,
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                          }}
+                        >
+                          <Typography
+                            variant="body2"
+                            sx={{ color: "black", textAlign: "center" }}
+                            noWrap
+                          >
+                            Gross Weight
+                          </Typography>
+                          <Typography
+                            variant="subtitle2"
+                            noWrap
+                            sx={{ color: "black", textAlign: "center" }}
+                          >
+                            {coilDetails.grossWeight} KG
+                          </Typography>
+                        </Box>
+                        <Box
+                          mt={1}
+                          display="flex"
+                          sx={{
+                            flexGrow: 1,
+                            minWidth: 0,
+                            pl: 1,
+                            pr: 1,
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                          }}
+                        >
+                          <Typography
+                            variant="body2"
+                            sx={{ color: "black", textAlign: "center" }}
+                            noWrap
+                          >
+                            Current Weight
+                          </Typography>
+                          <Typography
+                            variant="subtitle2"
+                            noWrap
+                            sx={{ color: "black", textAlign: "center" }}
+                          >
+                            <b>{coilDetails.currentWeight} KG</b>
+                          </Typography>
+                        </Box>
+                        <Box
+                          mt={1}
+                          display="flex"
+                          sx={{
+                            flexGrow: 1,
+                            minWidth: 0,
+                            pl: 1,
+                            pr: 1,
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                          }}
+                        >
+                          <Typography
+                            variant="body2"
+                            sx={{ color: "black", textAlign: "center" }}
+                            noWrap
+                          >
+                            Net Weight
+                          </Typography>
 
-                        <Typography
-                          variant="subtitle2"
-                          noWrap
-                          sx={{ color: "black", textAlign: "center" }}>
-                          <b>{coilDetails.netWeight} KG</b>
-                        </Typography>
+                          <Typography
+                            variant="subtitle2"
+                            noWrap
+                            sx={{ color: "black", textAlign: "center" }}
+                          >
+                            <b>{coilDetails.netWeight} KG</b>
+                          </Typography>
+                        </Box>
                       </Box>
-                    </Box>
-                  </Card>
+                    </Card>
+                    <Card
+                      sx={{
+                        height: "100%",
+                        alignItems: "center",
+                        p: 2,
+                        m: 1,
+                        backgroundColor: theme.palette.primary.common,
+                      }}
+                    >
+                      <Typography fontSize={18} fontWeight={"bold"}>
+                        Additional Details
+                      </Typography>
+
+                      <Box mt={2} container xs={12} md={12}>
+                        <Box
+                          mt={1}
+                          display="flex"
+                          sx={{
+                            flexGrow: 1,
+                            minWidth: 0,
+                            pl: 1,
+                            pr: 1,
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                          }}
+                        >
+                          <Typography
+                            variant="body2"
+                            sx={{ color: "black", textAlign: "center" }}
+                            noWrap
+                          >
+                            Inward Date
+                          </Typography>
+                          <Typography
+                            variant="subtitle2"
+                            noWrap
+                            sx={{ color: "black", textAlign: "center" }}
+                          >
+                            {new Date(
+                              coilDetails.addedDate
+                            ).toLocaleDateString()}{" "}
+                            -{" "}
+                            {new Date(
+                              coilDetails.addedDate
+                            ).toLocaleTimeString()}
+                          </Typography>
+                        </Box>
+                        <Box
+                          mt={1}
+                          display="flex"
+                          sx={{
+                            flexGrow: 1,
+                            minWidth: 0,
+                            pl: 1,
+                            pr: 1,
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                          }}
+                        >
+                          <Typography
+                            variant="body2"
+                            sx={{ color: "black", textAlign: "center" }}
+                            noWrap
+                          >
+                            Vehicle Number
+                          </Typography>
+                          <Typography
+                            variant="subtitle2"
+                            noWrap
+                            sx={{ color: "black", textAlign: "center" }}
+                          >
+                            {coilDetails.vehicleNumber}
+                          </Typography>
+                        </Box>
+
+                        <Box
+                          mt={1}
+                          display="flex"
+                          sx={{
+                            flexGrow: 1,
+                            minWidth: 0,
+                            pl: 1,
+                            pr: 1,
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                          }}
+                        >
+                          <Typography
+                            variant="body2"
+                            sx={{ color: "black", textAlign: "center" }}
+                            noWrap
+                          >
+                            Coil Purpose
+                          </Typography>
+                          <Typography
+                            variant="subtitle2"
+                            noWrap
+                            sx={{ color: "black", textAlign: "center" }}
+                          >
+                            {coilDetails.purpose || "Purpose"}
+                          </Typography>
+                        </Box>
+                      </Box>
+                    </Card>
+                  </Stack>
                 </Grid>
               </Grid>
-              <Card
-                sx={{
-                  alignItems: "center",
-                  p: 2,
-                  m: 1,
-                  backgroundColor: theme.palette.primary.common,
-                }}>
-                <Typography fontSize={18} fontWeight={"bold"}>
-                  Additional
-                </Typography>
-
-                <Box mt={2} container xs={12} md={12}>
-                  <Box
-                    mt={1}
-                    display="flex"
-                    sx={{
-                      flexGrow: 1,
-                      minWidth: 0,
-                      pl: 1,
-                      pr: 1,
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                    }}>
-                    <Typography
-                      variant="body2"
-                      sx={{ color: "black", textAlign: "center" }}
-                      noWrap>
-                      Inward Date
-                    </Typography>
-                    <Typography
-                      variant="subtitle2"
-                      noWrap
-                      sx={{ color: "black", textAlign: "center" }}>
-                      {new Date(coilDetails.addedDate).toLocaleDateString()} -{" "}
-                      {new Date(coilDetails.addedDate).toLocaleTimeString()}
-                    </Typography>
-                  </Box>
-                  <Box
-                    mt={1}
-                    display="flex"
-                    sx={{
-                      flexGrow: 1,
-                      minWidth: 0,
-                      pl: 1,
-                      pr: 1,
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                    }}>
-                    <Typography
-                      variant="body2"
-                      sx={{ color: "black", textAlign: "center" }}
-                      noWrap>
-                      Vehicle Number
-                    </Typography>
-                    <Typography
-                      variant="subtitle2"
-                      noWrap
-                      sx={{ color: "black", textAlign: "center" }}>
-                      {coilDetails.vehicleNumber}
-                    </Typography>
-                  </Box>
-
-                  <Box
-                    mt={1}
-                    display="flex"
-                    sx={{
-                      flexGrow: 1,
-                      minWidth: 0,
-                      pl: 1,
-                      pr: 1,
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                    }}>
-                    <Typography
-                      variant="body2"
-                      sx={{ color: "black", textAlign: "center" }}
-                      noWrap>
-                      Coil Purpose
-                    </Typography>
-                    <Typography
-                      variant="subtitle2"
-                      noWrap
-                      sx={{ color: "black", textAlign: "center" }}>
-                      {coilDetails.purpose || "Purpose"}
-                    </Typography>
-                  </Box>
-                </Box>
-              </Card>
-              <Card
-                sx={{
-                  height: "100%",
-                  flexGrow: 1,
-                  alignItems: "center",
-                  p: 2,
-                  backgroundColor: theme.palette.primary.light,
-                  cursor: "pointer",
-                }}
-                onClick={downloadPDF}>
-                <Stack
-                  flexDirection={"row"}
-                  justifyContent="center"
-                  alignItems="center"
-                  gap={1}>
-                  <Icon
-                    icon="carbon:generate-pdf"
-                    color="darkgreen"
-                    fontSize={25}
-                  />
-                  <Typography
-                    variant="body2"
-                    noWrap
-                    sx={{
-                      color: "darkgreen",
-                      fontWeight: "bold",
-                      textAlign: "center",
-                      textTransform: "uppercase",
-                    }}>
-                    Download Coil PDF
-                  </Typography>
-                </Stack>
-              </Card>
             </Card>
           </>
         )}
