@@ -69,10 +69,7 @@ export default function CollapsableItem(props) {
   }, [status]);
 
   //? Placeholder data
-  const selectedItemsRef = useRef([
-    { ID: 32, qty: 2 },
-    { ID: 31, qty: 2 },
-  ]);
+  const selectedItemsRef = useRef([]);
 
   useEffect(() => {
     if (selectedItemsRef.current) {
