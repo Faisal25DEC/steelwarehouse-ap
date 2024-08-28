@@ -61,7 +61,7 @@ const SelectedSuggestItems = ({ suggestedItems, selectedItems }) => {
           <TableRow key={item.id}>
             <TableCell align="left" sx={{ textTransform: "capitalize" }}>
               <Typography variant="subtitle2" noWrap>
-                {item.coilNumber}
+                {item.coilNo}
               </Typography>
             </TableCell>
             <TableCell align="left" sx={{ textTransform: "capitalize" }}>

@@ -58,7 +58,7 @@ export default function CollapsableItem(props) {
   const [hasSelectedItemsChanged, setHasSelectedItemsChanged] = useState(false);
   const [isOrderItemEditable, setIsOrderItemEditable] = useState(false);
 
-  const status = 1;
+  const { status } = item;
 
   useEffect(() => {
     if (status === itemStatus.DRAFT) {
@@ -348,7 +348,7 @@ export default function CollapsableItem(props) {
               {orderSuggestItem.length !== 0 ? (
                 <>
                   <Typography variant="h6" sx={{ m: 2, mt: 0 }}>
-                    Suggested Items
+                    {isOrderEditable ? "Selected Items" : "Suggested Items"}
                   </Typography>
                   {isOrderItemEditable ? (
                     <>
@@ -490,8 +490,8 @@ export default function CollapsableItem(props) {
                     </>
                   ) : (
                     <SelectedSuggestItems
-                      selectedItems={selectedItems}
-                      suggestedItems={orderSuggestItem}
+                      selectedItems={item?.mappedProductList}
+                      suggestedItems={item?.mappedProductList}
                     />
                   )}
                 </>
