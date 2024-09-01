@@ -44,6 +44,7 @@ import Scrollbar from "../../../components/Scrollbar";
 import useResponsive from "../../../hooks/useResponsive";
 import { fDate } from "../../../utils/formatTime";
 import {
+  itemStatus,
   orderPriority,
   orderPurpose,
   orderStatus,
@@ -120,7 +121,7 @@ export default function OrderDetails({ order }) {
 
   //? Set isOrderEditable to false when order status is not draft
   useEffect(() => {
-    if (order && order.status !== orderStatus.DRAFT) {
+    if (order && order.status !== orderStatus.VERIFIED) {
       setIsOrderEditable(false);
     }
   }, [order]);
@@ -537,23 +538,27 @@ export default function OrderDetails({ order }) {
                       axios={axios}
                       getDataOfItems={getDataOfItems}
                       isOrderEditable={isOrderEditable}
+                      orderStatusValue={status}
                     />
                   ))}
 
-                  <RowResultStyle>
-                    <TableCell>&nbsp;</TableCell>
-                    <TableCell>&nbsp;</TableCell>
-                    <TableCell>
-                      <Typography variant="h6">Total</Typography>
-                    </TableCell>
+                  {(status === orderStatus.VERIFIED ||
+                    status === orderStatus.PLANNED) && (
+                    <RowResultStyle>
+                      <TableCell>&nbsp;</TableCell>
+                      <TableCell>&nbsp;</TableCell>
+                      <TableCell>
+                        <Typography variant="h6">Total</Typography>
+                      </TableCell>
 
-                    <TableCell variant="h6">
-                      <Typography variant="h6"> {getTotalQty()}</Typography>
-                    </TableCell>
-                    <TableCell align="left" width="fit-content">
-                      <Typography variant="h6">{getTotalWt()} MT</Typography>
-                    </TableCell>
-                  </RowResultStyle>
+                      <TableCell variant="h6">
+                        <Typography variant="h6"> {getTotalQty()}</Typography>
+                      </TableCell>
+                      <TableCell align="left" width="fit-content">
+                        <Typography variant="h6">{getTotalWt()} MT</Typography>
+                      </TableCell>
+                    </RowResultStyle>
+                  )}
                 </TableBody>
               </Table>
             </TableContainer>

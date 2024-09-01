@@ -26,7 +26,11 @@ import Iconify from "../../../components/Iconify";
 import cssStyles from "../../../utils/cssStyles";
 import Label from "../../../components/Label";
 import areArraysEqual from "src/utils/areArraysEqual";
-import { itemStatus } from "src/pages/sale/SaleConstants";
+import {
+  itemStatus,
+  mappedItemStatus,
+  orderStatus,
+} from "src/pages/sale/SaleConstants";
 import SelectedSuggestItems from "./SelectedSuggestItems";
 // ----------------------------------------------------------------------
 
@@ -36,11 +40,19 @@ CollapsableItem.propTypes = {
   item: PropTypes.object,
   getDataOfItems: PropTypes.func,
   isOrderEditable: PropTypes.bool,
+  orderStatus: PropTypes.number,
 };
 
 export default function CollapsableItem(props) {
-  const { orderId, index, item, getDataOfItems, axios, isOrderEditable } =
-    props;
+  const {
+    orderId,
+    index,
+    item,
+    getDataOfItems,
+    axios,
+    isOrderEditable,
+    orderStatusValue,
+  } = props;
   // const theme = useTheme();
   const dispatch = useDispatch();
 
@@ -61,7 +73,10 @@ export default function CollapsableItem(props) {
   const { status } = item;
 
   useEffect(() => {
-    if (status === itemStatus.DRAFT) {
+    if (
+      orderStatusValue === orderStatus.VERIFIED &&
+      status === itemStatus.DRAFT
+    ) {
       setIsOrderItemEditable(true);
     } else {
       setIsOrderItemEditable(false);
@@ -157,7 +172,7 @@ export default function CollapsableItem(props) {
           //   enqueueSnackbar("Department added successfully!");
 
           setOrderSuggestItem(response.data);
-
+          // setIsOrderItemEditable(true);
           setData(response.data);
         }
       } catch (error) {
@@ -268,19 +283,21 @@ export default function CollapsableItem(props) {
       <TableRow>
         <TableCell>
           {/*  {orderSuggestItem.length !== 0 ? (  */}
-          <IconButton
-            size="small"
-            color={open ? "primary" : "default"}
-            onClick={() => CollapsibleTableRow()}
-          >
-            <Iconify
-              icon={
-                open
-                  ? "eva:arrow-ios-upward-fill"
-                  : "eva:arrow-ios-downward-fill"
-              }
-            />
-          </IconButton>
+          {isOrderItemEditable && (
+            <IconButton
+              size="small"
+              color={open ? "primary" : "default"}
+              onClick={() => CollapsibleTableRow()}
+            >
+              <Iconify
+                icon={
+                  open
+                    ? "eva:arrow-ios-upward-fill"
+                    : "eva:arrow-ios-downward-fill"
+                }
+              />
+            </IconButton>
+          )}
           {/*  ) : (
             ""
          )}  */}
@@ -348,7 +365,9 @@ export default function CollapsableItem(props) {
               {orderSuggestItem.length !== 0 ? (
                 <>
                   <Typography variant="h6" sx={{ m: 2, mt: 0 }}>
-                    {isOrderEditable ? "Selected Items" : "Suggested Items"}
+                    {!isOrderItemEditable
+                      ? "Selected Items"
+                      : "Suggested Items"}
                   </Typography>
                   {isOrderItemEditable ? (
                     <>
