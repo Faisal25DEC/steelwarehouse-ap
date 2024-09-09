@@ -41,7 +41,7 @@ const SelectedSuggestItems = ({ suggestedItems, selectedItems }) => {
       setSelectedItemsList(selectedItemsList);
     }
   }, [suggestedItems, selectedItems]);
-
+  console.log("orderSugges", suggestedItems);
   return (
     <Table>
       <TableHead>

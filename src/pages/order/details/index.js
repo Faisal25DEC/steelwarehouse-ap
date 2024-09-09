@@ -53,6 +53,7 @@ import CollapsableItem from "./CollapsableItem";
 import OrderListDialog from "./OrderListDialog";
 
 import axios from "../../../utils/axios";
+import OrderStatusChangeButton from "./_components/order-status-change-buttton/order-status-change-button";
 
 // ----------------------------------------------------------------------
 
@@ -294,18 +295,9 @@ export default function OrderDetails({ order }) {
               </Box>
             </Grid>
 
-            {status === orderStatus.DRAFT && (
-              <Grid item xs={12} sm={2} sx={{ mb: 2 }}>
-                <LoadingButton
-                  size="medium"
-                  variant="contained"
-                  // loading={loadingSend && isSubmitting}
-                  onClick={verified}
-                >
-                  Mark as verified
-                </LoadingButton>
-              </Grid>
-            )}
+            <Grid item xs={12} sm={2} sx={{ mb: 2 }}>
+              <OrderStatusChangeButton order={order} status={status} />
+            </Grid>
           </Grid>
 
           <Divider sx={{ mb: 2, borderStyle: "ridge" }} />

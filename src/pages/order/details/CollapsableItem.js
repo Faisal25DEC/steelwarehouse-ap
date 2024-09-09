@@ -278,26 +278,34 @@ export default function CollapsableItem(props) {
     }
   };
 
+  console.log(
+    "orderSuggestItem",
+    orderSuggestItem,
+    isLoading,
+    isOrderEditable,
+    isOrderItemEditable
+  );
+
   return (
     <>
       <TableRow>
         <TableCell>
           {/*  {orderSuggestItem.length !== 0 ? (  */}
-          {isOrderItemEditable && (
-            <IconButton
-              size="small"
-              color={open ? "primary" : "default"}
-              onClick={() => CollapsibleTableRow()}
-            >
-              <Iconify
-                icon={
-                  open
-                    ? "eva:arrow-ios-upward-fill"
-                    : "eva:arrow-ios-downward-fill"
-                }
-              />
-            </IconButton>
-          )}
+
+          <IconButton
+            size="small"
+            color={open ? "primary" : "default"}
+            onClick={() => CollapsibleTableRow()}
+          >
+            <Iconify
+              icon={
+                open
+                  ? "eva:arrow-ios-upward-fill"
+                  : "eva:arrow-ios-downward-fill"
+              }
+            />
+          </IconButton>
+
           {/*  ) : (
             ""
          )}  */}

@@ -5,6 +5,29 @@ export const orderStatus = {
   PROCESSING: 4,
   PROCESSED: 5,
 };
+export const orderStatusMapping = {
+  1: {
+    color: "warning",
+    text: "Draft",
+  },
+  2: {
+    color: "primary",
+    text: "Verified",
+  },
+  3: {
+    color: "primary",
+    text: "Planned",
+  },
+  4: {
+    color: "success",
+    text: "Processing",
+  },
+  5: {
+    color: "success",
+    text: "Processed",
+  },
+};
+
 export const itemStatus = {
   DRAFT: 1,
   PLANNED: 2,
